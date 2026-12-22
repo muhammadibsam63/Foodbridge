@@ -13,7 +13,10 @@ import { formatDateTime } from '@/utils/format';
 // One-time pickup verification. The organization enters the donor's 6-digit code
 // or opens the QR link (?token=). Each code/token can be used exactly once.
 export async function POST(req) {
-  const auth = await requireUser(['welfare']);
+  const auth = await requireUser(
+    ['welfare'],
+    'Only the assigned welfare organization can verify this pickup. Sign in with the welfare organization account whose request was accepted for this donation.'
+  );
   if (auth.response) return auth.response;
 
   // Limited attempts per organization make guessing a 6-digit code impractical.

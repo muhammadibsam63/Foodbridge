@@ -25,7 +25,7 @@ export async function POST(req) {
     const generic = 'Incorrect email or password.';
     let user = await User.findOne({ email }).select('+passwordHash');
     // A simple username can be used instead of the full email address
-    // (for example "muhammadibsam321" for "muhammadibsam321@gmail.com").
+    // (for example "ayesha" for "ayesha@example.com").
     if (!user && !email.includes('@')) {
       const pattern = new RegExp(`^${email.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}@`);
       const matches = await User.find({ email: pattern }).select('+passwordHash').limit(2);

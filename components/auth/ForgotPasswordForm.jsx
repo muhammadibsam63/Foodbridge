@@ -142,7 +142,7 @@ export default function ForgotPasswordForm() {
             label="Email address"
             type="email"
             autoComplete="email"
-            placeholder="you@example.com"
+            placeholder="Enter your registered email address"
             icon={faEnvelope}
             disabled={isSubmitting}
             error={errors.email?.message}

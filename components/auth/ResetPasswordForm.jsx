@@ -18,6 +18,7 @@ import {
   ErrorBanner,
   PasswordChecklist,
   PasswordField,
+  PasswordStrength,
   StatusMedallion,
   useAuthEntrance,
 } from './authUi';
@@ -39,6 +40,7 @@ export default function ResetPasswordForm({ token = '' }) {
   const [formError, setFormError] = useState('');
   const [linkInvalid, setLinkInvalid] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [success, setSuccess] = useState(false);
 
   useAuthEntrance(rootRef, [success, linkInvalid]);
@@ -162,7 +164,7 @@ export default function ResetPasswordForm({ token = '' }) {
               id="reset-password"
               label="New password"
               autoComplete="new-password"
-              placeholder="New password"
+              placeholder="Enter your new password"
               icon={faLock}
               disabled={isSubmitting}
               show={showPassword}
@@ -170,17 +172,18 @@ export default function ResetPasswordForm({ token = '' }) {
               error={errors.password?.message}
               {...register('password')}
             />
+            <PasswordStrength value={passwordValue} />
             <PasswordChecklist value={passwordValue} />
           </div>
           <PasswordField
             id="reset-confirm"
             label="Confirm new password"
             autoComplete="new-password"
-            placeholder="Repeat new password"
+            placeholder="Re-enter your new password"
             icon={faKey}
             disabled={isSubmitting}
-            show={showPassword}
-            onToggleShow={() => setShowPassword((v) => !v)}
+            show={showConfirmPassword}
+            onToggleShow={() => setShowConfirmPassword((v) => !v)}
             error={errors.confirmPassword?.message}
             {...register('confirmPassword')}
           />

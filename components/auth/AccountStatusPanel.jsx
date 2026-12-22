@@ -14,6 +14,7 @@ import {
   faShieldHalved,
 } from '@fortawesome/free-solid-svg-icons';
 import { apiFetch } from '@/utils/api';
+import { ROLE_HOME } from '@/lib/constants';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
@@ -128,7 +129,7 @@ export default function AccountStatusPanel({ status = '' }) {
                   Checking your session…
                 </Button>
               ) : user ? (
-                <Button href={user.role === 'welfare' ? '/welfare/profile' : '/login'} className="h-12 flex-1 rounded-2xl">
+                <Button href={user.role === 'welfare' ? '/welfare/profile' : ROLE_HOME[user.role] || '/'} className="h-12 flex-1 rounded-2xl">
                   {user.role === 'welfare' ? 'See my live status' : 'Open my dashboard'}
                   <Icon icon={faArrowRight} className="h-4 w-4" />
                 </Button>

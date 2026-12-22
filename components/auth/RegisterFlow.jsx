@@ -40,6 +40,7 @@ import {
   ErrorBanner,
   PasswordChecklist,
   PasswordField,
+  PasswordStrength,
   SelectField,
   StatusMedallion,
   StepProgress,
@@ -156,6 +157,7 @@ export default function RegisterFlow({ initialType = null }) {
   const [furthest, setFurthest] = useState(initialType ? 2 : 1);
   const [formError, setFormError] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [done, setDone] = useState(null);
 
   useAuthEntrance(rootRef);
@@ -446,7 +448,7 @@ export default function RegisterFlow({ initialType = null }) {
                   id="register-name"
                   label={isWelfare ? 'Your full name' : 'Full name'}
                   autoComplete="name"
-                  placeholder="e.g. Ayesha Khan"
+                  placeholder="Enter your full name"
                   icon={faUser}
                   disabled={isSubmitting}
                   error={errors.name?.message}
@@ -457,7 +459,7 @@ export default function RegisterFlow({ initialType = null }) {
                   label={isWelfare ? 'Account email' : 'Email address'}
                   type="email"
                   autoComplete="email"
-                  placeholder={isWelfare ? 'team@organization.org' : 'you@example.com'}
+                  placeholder={isWelfare ? 'Enter your organization email address' : 'Enter your email address'}
                   icon={faEnvelope}
                   disabled={isSubmitting}
                   error={errors.email?.message}
@@ -468,7 +470,7 @@ export default function RegisterFlow({ initialType = null }) {
                     id="register-password"
                     label="Password"
                     autoComplete="new-password"
-                    placeholder="Create a password"
+                    placeholder="Create a strong password"
                     icon={faLock}
                     disabled={isSubmitting}
                     show={showPassword}
@@ -476,17 +478,18 @@ export default function RegisterFlow({ initialType = null }) {
                     error={errors.password?.message}
                     {...register('password')}
                   />
+                  <PasswordStrength value={values.password || ''} />
                   <PasswordChecklist value={values.password || ''} />
                 </div>
                 <PasswordField
                   id="register-confirm"
                   label="Confirm password"
                   autoComplete="new-password"
-                  placeholder="Repeat password"
+                  placeholder="Re-enter your password"
                   icon={faLock}
                   disabled={isSubmitting}
-                  show={showPassword}
-                  onToggleShow={() => setShowPassword((v) => !v)}
+                  show={showConfirmPassword}
+                  onToggleShow={() => setShowConfirmPassword((v) => !v)}
                   error={errors.confirmPassword?.message}
                   {...register('confirmPassword')}
                 />
@@ -514,7 +517,7 @@ export default function RegisterFlow({ initialType = null }) {
                     label="Mobile number"
                     inputMode="tel"
                     autoComplete="tel"
-                    placeholder="0300 1234567"
+                    placeholder="Enter your mobile number, e.g. 0300 1234567"
                     icon={faPhone}
                     disabled={isSubmitting}
                     error={errors.phone?.message}
@@ -542,7 +545,7 @@ export default function RegisterFlow({ initialType = null }) {
                   label="Kitchen / business address"
                   optional
                   autoComplete="street-address"
-                  placeholder="Street, building"
+                  placeholder="Enter your street and building (optional)"
                   icon={faLocationDot}
                   disabled={isSubmitting}
                   hint="You can add or change this later from your profile."
@@ -562,7 +565,7 @@ export default function RegisterFlow({ initialType = null }) {
                 <TextField
                   id="org-name"
                   label="Organization name"
-                  placeholder="e.g. Al-Khidmat Community Kitchen"
+                  placeholder="Enter your organization name"
                   icon={faBuilding}
                   disabled={isSubmitting}
                   error={errors.orgName?.message}
@@ -572,7 +575,7 @@ export default function RegisterFlow({ initialType = null }) {
                   <TextField
                     id="org-reg"
                     label="Registration number"
-                    placeholder="NGO / trust / society number"
+                    placeholder="Enter your NGO, trust or society registration number"
                     icon={faIdCard}
                     disabled={isSubmitting}
                     error={errors.regNumber?.message}
@@ -581,7 +584,7 @@ export default function RegisterFlow({ initialType = null }) {
                   <TextField
                     id="org-contact"
                     label="Contact person"
-                    placeholder="Person managing collections"
+                    placeholder="Enter the name of the person managing collections"
                     icon={faUser}
                     disabled={isSubmitting}
                     error={errors.contactPerson?.message}
@@ -594,7 +597,7 @@ export default function RegisterFlow({ initialType = null }) {
                     label="Organization phone"
                     inputMode="tel"
                     autoComplete="tel"
-                    placeholder="0300 1234567"
+                    placeholder="Enter your mobile number, e.g. 0300 1234567"
                     icon={faPhone}
                     disabled={isSubmitting}
                     error={errors.phone?.message}
@@ -607,7 +610,7 @@ export default function RegisterFlow({ initialType = null }) {
                     min="1"
                     step="1"
                     inputMode="numeric"
-                    placeholder="e.g. 200"
+                    placeholder="Enter meals you can serve per day, e.g. 200"
                     icon={faUsers}
                     disabled={isSubmitting}
                     error={errors.capacityPerDay?.message}
@@ -634,7 +637,7 @@ export default function RegisterFlow({ initialType = null }) {
                   <TextField
                     id="org-address"
                     label="Organization address"
-                    placeholder="Street, building, landmark"
+                    placeholder="Enter street, building and a nearby landmark"
                     icon={faLocationDot}
                     disabled={isSubmitting}
                     error={errors.address?.message}
@@ -647,7 +650,7 @@ export default function RegisterFlow({ initialType = null }) {
                   optional
                   type="url"
                   inputMode="url"
-                  placeholder="https://…"
+                  placeholder="Enter your website address, e.g. https://example.org"
                   icon={faGlobe}
                   disabled={isSubmitting}
                   error={errors.website?.message}
@@ -657,7 +660,7 @@ export default function RegisterFlow({ initialType = null }) {
                   id="org-description"
                   label="About your organization"
                   rows={3}
-                  placeholder="Who you serve, where you operate, how you distribute food…"
+                  placeholder="Tell us who you serve, where you operate and how you distribute food"
                   disabled={isSubmitting}
                   error={errors.description?.message}
                   {...register('description')}

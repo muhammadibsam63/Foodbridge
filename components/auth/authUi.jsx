@@ -279,6 +279,49 @@ export function PasswordChecklist({ value = '' }) {
   );
 }
 
+/** Simple password strength meter (basic English). Pairs with PasswordChecklist. */
+export function PasswordStrength({ value = '' }) {
+  const checks = [
+    value.length >= 8,
+    value.length >= 12,
+    /[A-Za-z]/.test(value) && /\d/.test(value),
+    (/[a-z]/.test(value) && /[A-Z]/.test(value)) || /[^A-Za-z0-9]/.test(value),
+  ];
+  const score = value ? Math.max(1, checks.filter(Boolean).length) : 0;
+  const levels = [
+    { label: 'Enter a password', bar: 'bg-line', text: 'text-muted' },
+    { label: 'Weak password', bar: 'bg-danger', text: 'text-danger' },
+    { label: 'Fair password', bar: 'bg-warn', text: 'text-[#8A5A00]' },
+    { label: 'Good password', bar: 'bg-fresh', text: 'text-emerald' },
+    { label: 'Strong password', bar: 'bg-forest', text: 'text-forest' },
+  ];
+  const level = levels[score];
+  return (
+    <div className="mt-2.5" aria-live="polite">
+      <div
+        className="flex gap-1.5"
+        role="meter"
+        aria-label="Password strength"
+        aria-valuemin={0}
+        aria-valuemax={4}
+        aria-valuenow={score}
+        aria-valuetext={level.label}
+      >
+        {[1, 2, 3, 4].map((segment) => (
+          <span
+            key={segment}
+            className={cn('h-1.5 flex-1 rounded-full transition-colors duration-300', segment <= score ? level.bar : 'bg-line')}
+          />
+        ))}
+      </div>
+      <p className={cn('mt-1.5 text-[12.5px] font-semibold', level.text)}>
+        {value ? `Password strength: ${level.label.replace(' password', '')}` : level.label}
+        {value && score < 3 ? <span className="font-medium text-muted"> — use 12+ characters with letters and numbers.</span> : null}
+      </p>
+    </div>
+  );
+}
+
 export function StepProgress({ steps, current, furthest, onSelect }) {
   return (
     <ol className="flex items-start" aria-label="Registration progress">

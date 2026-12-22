@@ -74,10 +74,12 @@ async function main() {
   /* ------------------------------ Users ------------------------------ */
 
   const hash = (password) => bcrypt.hash(password, 10);
-  const [adminHash, donorHash, welfareHash] = await Promise.all([
+  const [adminHash, donorHash, welfareHash, donor2Hash, org2Hash] = await Promise.all([
     hash(DEMO.admin.password),
     hash(DEMO.donor.password),
     hash(DEMO.orgApproved.password),
+    hash(DEMO.donor2.password),
+    hash(DEMO.orgApproved2.password),
   ]);
 
   const ids = {
@@ -111,8 +113,8 @@ async function main() {
   const users = [
     user({ _id: ids.admin, name: 'FoodBridge Admin', email: DEMO.admin.email, role: 'admin', passwordHash: adminHash, createdAt: ago(180 * DAY) }),
     user({ _id: ids.donor1, name: 'Shahzain', email: DEMO.donor.email, role: 'donor', passwordHash: donorHash, createdAt: ago(160 * DAY) }),
-    user({ _id: ids.donor2, name: 'Bilal Ahmed', email: DEMO.donor2.email, role: 'donor', passwordHash: donorHash, createdAt: ago(140 * DAY) }),
-    user({ _id: ids.donor3, name: 'Ayesha Khan', email: DEMO.donor3.email, role: 'donor', passwordHash: donorHash, createdAt: ago(120 * DAY) }),
+    user({ _id: ids.donor2, name: 'Bilal Ahmed', email: DEMO.donor2.email, role: 'donor', passwordHash: donor2Hash, createdAt: ago(140 * DAY) }),
+    user({ _id: ids.donor3, name: 'Ayesha Khan', email: DEMO.donor3.email, role: 'donor', passwordHash: donor2Hash, createdAt: ago(120 * DAY) }),
     user({
       _id: ids.donorSuspended,
       name: 'Kashif Mehmood',
@@ -125,9 +127,9 @@ async function main() {
       suspendedAt: ago(6 * DAY),
     }),
     user({ _id: ids.org1, name: 'Muhammad Ali', email: DEMO.orgApproved.email, role: 'welfare', passwordHash: welfareHash, createdAt: ago(34 * DAY) }),
-    user({ _id: ids.org2, name: 'Imran Qureshi', email: DEMO.orgApproved2.email, role: 'welfare', passwordHash: welfareHash, createdAt: ago(30 * DAY) }),
-    user({ _id: ids.org3, name: 'Hina Tariq', email: DEMO.orgPending.email, role: 'welfare', passwordHash: welfareHash, createdAt: ago(10 * HOUR) }),
-    user({ _id: ids.org4, name: 'Usman Ali', email: DEMO.orgRejected.email, role: 'welfare', passwordHash: welfareHash, createdAt: ago(4 * DAY) }),
+    user({ _id: ids.org2, name: 'Imran Qureshi', email: DEMO.orgApproved2.email, role: 'welfare', passwordHash: org2Hash, createdAt: ago(30 * DAY) }),
+    user({ _id: ids.org3, name: 'Hina Tariq', email: DEMO.orgPending.email, role: 'welfare', passwordHash: org2Hash, createdAt: ago(10 * HOUR) }),
+    user({ _id: ids.org4, name: 'Usman Ali', email: DEMO.orgRejected.email, role: 'welfare', passwordHash: org2Hash, createdAt: ago(4 * DAY) }),
   ];
 
   await User.insertMany(users, { timestamps: false });
