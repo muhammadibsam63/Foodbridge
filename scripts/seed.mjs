@@ -36,7 +36,7 @@ const randomCode = () => String(crypto.randomInt(100000, 1000000));
 const randomToken = () => crypto.randomBytes(24).toString('hex');
 
 const DEMO = {
-  admin: { email: 'admin@foodbridge.pk', password: 'Admin@1234' },
+  admin: { email: 'muhammadibsam321@gmail.com', password: 'ibsam321' },
   donor: { email: 'donor@foodbridge.pk', password: 'Donor@1234' },
   donor2: { email: 'donor2@foodbridge.pk', password: 'Donor@1234' },
   donor3: { email: 'donor3@foodbridge.pk', password: 'Donor@1234' },

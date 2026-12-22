@@ -73,7 +73,7 @@ All of these accounts come from `npm run seed` and are **sample data, not real p
 
 | Role | Email | Password | What to try |
 | --- | --- | --- | --- |
-| Admin | `admin@foodbridge.pk` | `Admin@1234` | Verification queue, analytics, AI insights, reports, activity log, settings. |
+| Admin | `muhammadibsam321@gmail.com` | `ibsam321` | Verification queue, analytics, AI insights, reports, activity log, settings. |
 | Donor (restaurant) | `donor@foodbridge.pk` | `Donor@1234` | Has live listings, incoming pending requests, a **ready-for-pickup donation with an active one-time code and QR**, and history. |
 | Donor (bakery) | `donor2@foodbridge.pk` | `Donor@1234` | Has an accepted donation waiting to be marked ready and a picked-up donation waiting for distribution. |
 | Donor (household) | `donor3@foodbridge.pk` | `Donor@1234` | Has a pending request on a ration-pack donation. |
@@ -188,7 +188,7 @@ Guardrails: the model only explains numbers given to it, never certifies food as
 5. **Donor**: **Incoming Requests** → approve the request. Mention that other pending requests are closed automatically.
 6. **Pickup**: as the donor open **Pickup Status** → **Mark ready** → show the 6-digit code and QR. Log in as the organization → **Pickup Verification** → enter the code → success. Show that a second attempt is rejected.
 7. **Distribution**: as the organization open **Distribution History** → **Record distribution** → the donation becomes **Completed**.
-8. **Admin**: log in as `admin@foodbridge.pk` → **Overview** → **Organization Verification** (approve or reject `Rehmat Food Bank`) → **Analytics** → **Reports** (download a CSV) → **AI Insights** → **Activity Logs**.
+8. **Admin**: log in as `muhammadibsam321@gmail.com` → **Overview** → **Organization Verification** (approve or reject `Rehmat Food Bank`) → **Analytics** → **Reports** (download a CSV) → **AI Insights** → **Activity Logs**.
 9. **Social impact**: open the public **Impact** page and show the updated numbers.
 
 If no AI key is configured, steps that use AI show a clear "AI not configured" state instead of failing silently.

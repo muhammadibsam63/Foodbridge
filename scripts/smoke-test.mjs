@@ -97,7 +97,7 @@ async function main() {
   const anonAdminPage = await anon.req('GET', '/admin', undefined, { redirect: 'manual' });
   check('Anonymous /admin redirects to login', [307, 302, 303].includes(anonAdminPage.status), `status ${anonAdminPage.status}`);
 
-  const csrf = await anon.req('POST', '/api/auth/login', { email: 'admin@foodbridge.pk', password: 'Admin@1234' }, { origin: 'http://evil.example' });
+  const csrf = await anon.req('POST', '/api/auth/login', { email: 'muhammadibsam321@gmail.com', password: 'ibsam321' }, { origin: 'http://evil.example' });
   check('Cross-origin POST is blocked (CSRF)', csrf.status === 403, `status ${csrf.status}`);
 
   const badFormat = await anon.req('POST', '/api/auth/login', { email: 'not-an-email', password: 'x' });
@@ -107,7 +107,7 @@ async function main() {
   const badPassword = await anon.req('POST', '/api/auth/login', { email: 'donor@foodbridge.pk', password: 'WrongPassword1' });
   check('Wrong password returns 401 with a generic message', badPassword.status === 401 && /Incorrect email or password/.test(badPassword.data?.error || ''));
 
-  const adminLogin = await admin.req('POST', '/api/auth/login', { email: 'admin@foodbridge.pk', password: 'Admin@1234' });
+  const adminLogin = await admin.req('POST', '/api/auth/login', { email: 'muhammadibsam321@gmail.com', password: 'ibsam321' });
   check('Admin login works', adminLogin.status === 200 && adminLogin.data?.user?.role === 'admin' && adminLogin.data?.redirectTo === '/admin');
   const donorLogin = await donor.req('POST', '/api/auth/login', { email: 'donor@foodbridge.pk', password: 'Donor@1234' });
   check('Donor login works', donorLogin.status === 200 && donorLogin.data?.user?.role === 'donor');
