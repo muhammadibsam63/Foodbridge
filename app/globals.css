@@ -1,0 +1,28 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+:root{--brand:#138A52;--dark:#075B39}
+html{scroll-behavior:smooth}
+body{background:#F7FAF8;color:#18251E;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.font-display{font-family:"Plus Jakarta Sans",Inter,sans-serif}
+::selection{background:#DDF5E8}
+:focus-visible{outline:2px solid #138A52;outline-offset:2px;border-radius:4px}
+input,select,textarea{font-size:16px}
+@media(min-width:768px){input,select,textarea{font-size:14px}}
+.field{@apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 transition focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10;}
+.label{@apply mb-1.5 block text-[13px] font-semibold text-ink;}
+.err{@apply mt-1.5 text-[13px] font-medium text-danger;}
+.card{@apply rounded-2xl border border-line bg-white shadow-card;}
+.btn{@apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-60;}
+.btn-primary{@apply btn bg-brand text-white shadow-card hover:bg-brand-dark;}
+.btn-dark{@apply btn bg-brand-dark text-white hover:bg-brand-deep;}
+.btn-ghost{@apply btn border border-line bg-white text-ink hover:border-brand/40 hover:text-brand-dark;}
+.btn-soft{@apply btn bg-brand-mint text-brand-dark hover:bg-brand-mint/70;}
+.chip{@apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset;}
+.skeleton{@apply animate-pulse rounded-xl bg-brand-mint/60;}
+.table-wrap{@apply overflow-x-auto rounded-2xl border border-line bg-white shadow-card;}
+table.fb{width:100%;border-collapse:collapse;font-size:14px}
+table.fb th{text-align:left;padding:12px 16px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#718078;background:#F7FAF8;border-bottom:1px solid #E5ECE7;white-space:nowrap}
+table.fb td{padding:14px 16px;border-bottom:1px solid #EEF3EF;vertical-align:middle}
+table.fb tr:last-child td{border-bottom:none}
+table.fb tbody tr{transition:background .15s}
+table.fb tbody tr:hover{background:#F7FAF8}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
