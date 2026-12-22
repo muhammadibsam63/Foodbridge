@@ -30,6 +30,7 @@ import {
   faRightFromBracket,
   faShieldHalved,
   faTruckFast,
+  faUserPen,
   faUsers,
   faWandMagicSparkles,
   faXmark,
@@ -66,7 +67,7 @@ const NAVIGATION = {
     {
       group: 'Account',
       items: [
-        { href: '/donor/profile', label: 'Profile Settings', icon: faGear, exact: true },
+        { href: '/donor/profile', label: 'Edit Profile', icon: faUserPen, exact: true },
         { href: '/donor/notifications', label: 'Notifications', icon: faBell, badge: 'notifications', exact: true },
       ],
     },
@@ -92,7 +93,7 @@ const NAVIGATION = {
     {
       group: 'Account',
       items: [
-        { href: '/welfare/profile', label: 'Organization Profile', icon: faBuilding, exact: true },
+        { href: '/welfare/profile', label: 'Edit Profile', icon: faUserPen, exact: true },
         { href: '/welfare/notifications', label: 'Notifications', icon: faBell, badge: 'notifications', exact: true },
       ],
     },
@@ -126,6 +127,7 @@ const NAVIGATION = {
       items: [
         { href: '/admin/notifications', label: 'Notifications', icon: faBell, badge: 'notifications', exact: true },
         { href: '/admin/activity', label: 'Activity Logs', icon: faClockRotateLeft, exact: true },
+        { href: '/admin/profile', label: 'Edit Profile', icon: faUserPen, exact: true },
         { href: '/admin/settings', label: 'System Settings', icon: faGear, exact: true },
       ],
     },
@@ -141,7 +143,7 @@ const SEARCH_TARGET = {
 const PROFILE_LINK = {
   donor: '/donor/profile',
   welfare: '/welfare/profile',
-  admin: '/admin/settings',
+  admin: '/admin/profile',
 };
 
 function itemMatches(item, pathname) {
@@ -406,6 +408,14 @@ export default function DashboardShell({ role, user, children }) {
               <p className="truncate text-sm font-semibold text-white">{user?.name}</p>
               <p className="truncate text-xs text-white/55">{user?.email}</p>
             </div>
+            <Link
+              href={PROFILE_LINK[role] || '#'}
+              className="shrink-0 rounded-lg p-2 text-white/60 transition hover:bg-white/10 hover:text-white"
+              aria-label="Edit profile"
+              title="Edit profile"
+            >
+              <Icon icon={faUserPen} className="h-4 w-4" />
+            </Link>
             <button
               type="button"
               onClick={signOut}
@@ -580,11 +590,21 @@ export default function DashboardShell({ role, user, children }) {
                   <Link
                     href={PROFILE_LINK[role] || '#'}
                     onClick={() => setProfileOpen(false)}
-                    className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-ink transition hover:bg-canvas"
+                    className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold text-forest transition hover:bg-mint/60"
                   >
-                    <Icon icon={faGear} className="h-4 w-4 text-muted" />
-                    {role === 'donor' ? 'Profile settings' : role === 'welfare' ? 'Organization profile' : 'System settings'}
+                    <Icon icon={faUserPen} className="h-4 w-4 text-emerald" />
+                    Edit Profile
                   </Link>
+                  {role === 'admin' ? (
+                    <Link
+                      href="/admin/settings"
+                      onClick={() => setProfileOpen(false)}
+                      className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-ink transition hover:bg-canvas"
+                    >
+                      <Icon icon={faGear} className="h-4 w-4 text-muted" />
+                      System settings
+                    </Link>
+                  ) : null}
                   <Link
                     href={`/${role}/notifications`}
                     onClick={() => setProfileOpen(false)}

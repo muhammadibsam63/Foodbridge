@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
@@ -33,6 +34,7 @@ import ChangePasswordCard from '@/components/forms/ChangePasswordCard';
 
 export default function DonorProfilePage() {
   const toast = useToast();
+  const router = useRouter();
   const { data, loading, error, reload } = useFetch('/api/donor/profile');
   const [formError, setFormError] = useState('');
   const [resending, setResending] = useState(false);
@@ -69,6 +71,7 @@ export default function DonorProfilePage() {
       const res = await apiFetch('/api/donor/profile', { method: 'PATCH', body: values });
       toast.success('Profile saved', res.message);
       reload({ silent: true });
+      router.refresh();
     } catch (err) {
       if (err.fields) Object.entries(err.fields).forEach(([field, message]) => setError(field, { type: 'server', message }));
       setFormError(err.message);
@@ -93,7 +96,7 @@ export default function DonorProfilePage() {
   if (loading) {
     return (
       <div>
-        <PageHeader eyebrow="Profile settings" title="Profile settings" description="Keep your contact details and donor profile up to date." />
+        <PageHeader eyebrow="Profile settings" title="Edit Profile" description="Keep your contact details and donor profile up to date." />
         <div className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
           <div className="card space-y-4 p-6">
             <Skeleton className="h-14 w-2/3" />
@@ -112,7 +115,7 @@ export default function DonorProfilePage() {
   if (error || !data?.profile) {
     return (
       <div>
-        <PageHeader eyebrow="Profile settings" title="Profile settings" />
+        <PageHeader eyebrow="Profile settings" title="Edit Profile" />
         <ErrorCard message={error || 'Donor profile not found.'} onRetry={() => reload()} />
       </div>
     );
@@ -122,7 +125,7 @@ export default function DonorProfilePage() {
 
   return (
     <div>
-      <PageHeader eyebrow="Profile settings" title="Profile settings" description="Keep your contact details and donor profile up to date. This is also where you manage your password and email verification." />
+      <PageHeader eyebrow="Profile settings" title="Edit Profile" description="Keep your contact details and donor profile up to date. This is also where you manage your password and email verification." />
 
       <div className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr] xl:items-start">
         <Stagger className="space-y-6">

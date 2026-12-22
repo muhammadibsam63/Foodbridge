@@ -110,7 +110,7 @@ async function main() {
 
   const users = [
     user({ _id: ids.admin, name: 'FoodBridge Admin', email: DEMO.admin.email, role: 'admin', passwordHash: adminHash, createdAt: ago(180 * DAY) }),
-    user({ _id: ids.donor1, name: 'Sadia Rahman', email: DEMO.donor.email, role: 'donor', passwordHash: donorHash, createdAt: ago(160 * DAY) }),
+    user({ _id: ids.donor1, name: 'Shahzain', email: DEMO.donor.email, role: 'donor', passwordHash: donorHash, createdAt: ago(160 * DAY) }),
     user({ _id: ids.donor2, name: 'Bilal Ahmed', email: DEMO.donor2.email, role: 'donor', passwordHash: donorHash, createdAt: ago(140 * DAY) }),
     user({ _id: ids.donor3, name: 'Ayesha Khan', email: DEMO.donor3.email, role: 'donor', passwordHash: donorHash, createdAt: ago(120 * DAY) }),
     user({
@@ -124,7 +124,7 @@ async function main() {
       suspendedReason: 'Sample record: listed food without complete preparation details after a warning.',
       suspendedAt: ago(6 * DAY),
     }),
-    user({ _id: ids.org1, name: 'Fatima Siddiqui', email: DEMO.orgApproved.email, role: 'welfare', passwordHash: welfareHash, createdAt: ago(34 * DAY) }),
+    user({ _id: ids.org1, name: 'Muhammad Ali', email: DEMO.orgApproved.email, role: 'welfare', passwordHash: welfareHash, createdAt: ago(34 * DAY) }),
     user({ _id: ids.org2, name: 'Imran Qureshi', email: DEMO.orgApproved2.email, role: 'welfare', passwordHash: welfareHash, createdAt: ago(30 * DAY) }),
     user({ _id: ids.org3, name: 'Hina Tariq', email: DEMO.orgPending.email, role: 'welfare', passwordHash: welfareHash, createdAt: ago(10 * HOUR) }),
     user({ _id: ids.org4, name: 'Usman Ali', email: DEMO.orgRejected.email, role: 'welfare', passwordHash: welfareHash, createdAt: ago(4 * DAY) }),
@@ -203,7 +203,7 @@ async function main() {
       user: ids.org1,
       orgName: 'Al-Noor Community Kitchen',
       regNumber: 'KHI-WO-1001 (sample)',
-      contactPerson: 'Fatima Siddiqui',
+      contactPerson: 'Muhammad Ali',
       phone: '+92 300 1234567',
       website: '',
       description:
@@ -315,7 +315,7 @@ async function main() {
   const ORG1 = {
     name: 'Al-Noor Community Kitchen',
     user: ids.org1,
-    contactPerson: 'Fatima Siddiqui',
+    contactPerson: 'Muhammad Ali',
     phone: '+92 300 1234567',
     vehicle: 'Van / Pickup',
   };
@@ -982,10 +982,10 @@ async function main() {
     { actor: admin.id, actorName: admin.name, actorRole: 'admin', action: 'org.approve', entityType: 'WelfareOrganization', entityId: String(organizations[1]._id), description: `Approved organization "${ORG2.name}"`, meta: { orgName: ORG2.name }, createdAt: ago(24 * DAY) },
     { actor: admin.id, actorName: admin.name, actorRole: 'admin', action: 'user.suspend', entityType: 'User', entityId: String(ids.donorSuspended), description: 'Suspended donor account donor4@foodbridge.pk — reason: Sample record: listed food without complete preparation details after a warning.', meta: { targetRole: 'donor' }, createdAt: ago(6 * DAY) },
     { actor: admin.id, actorName: admin.name, actorRole: 'admin', action: 'org.reject', entityType: 'WelfareOrganization', entityId: String(organizations[3]._id), description: `Rejected organization "${organizations[3].orgName}" — The registration number could not be verified.`, meta: { orgName: organizations[3].orgName }, createdAt: ago(3 * DAY) },
-    { actor: ids.donor1, actorName: 'Sadia Rahman', actorRole: 'donor', action: 'donation.create', entityType: 'Donation', entityId: String(RD1._id), description: `Listed donation "Vegetable Pulao & Zeera Raita – 50 Servings"`, meta: {}, createdAt: ago(3 * HOUR) },
+    { actor: ids.donor1, actorName: 'Shahzain', actorRole: 'donor', action: 'donation.create', entityType: 'Donation', entityId: String(RD1._id), description: `Listed donation "Vegetable Pulao & Zeera Raita – 50 Servings"`, meta: {}, createdAt: ago(3 * HOUR) },
     { actor: ids.org2, actorName: 'Imran Qureshi', actorRole: 'welfare', action: 'request.create', entityType: 'DonationRequest', entityId: String(requests[0]._id), description: `Requested "Daal Chawal & Salad – 30 Servings" for ${ORG2.name}`, meta: {}, createdAt: ago(38 * MIN) },
-    { actor: ids.donor1, actorName: 'Sadia Rahman', actorRole: 'donor', action: 'donation.ready', entityType: 'Donation', entityId: String(RD1._id), description: `Marked "Vegetable Pulao & Zeera Raita – 50 Servings" ready for pickup`, meta: {}, createdAt: ago(25 * MIN) },
-    { actor: ids.org1, actorName: 'Fatima Siddiqui', actorRole: 'welfare', action: 'pickup.verify', entityType: 'PickupVerification', entityId: String(PU1._id), description: `Verified pickup of "Whole Wheat Bread & Buns – 15 kg"`, meta: { method: 'code' }, createdAt: ago(1 * HOUR) },
+    { actor: ids.donor1, actorName: 'Shahzain', actorRole: 'donor', action: 'donation.ready', entityType: 'Donation', entityId: String(RD1._id), description: `Marked "Vegetable Pulao & Zeera Raita – 50 Servings" ready for pickup`, meta: {}, createdAt: ago(25 * MIN) },
+    { actor: ids.org1, actorName: 'Muhammad Ali', actorRole: 'welfare', action: 'pickup.verify', entityType: 'PickupVerification', entityId: String(PU1._id), description: `Verified pickup of "Whole Wheat Bread & Buns – 15 kg"`, meta: { method: 'code' }, createdAt: ago(1 * HOUR) },
     { actor: null, actorName: 'System', actorRole: 'system', action: 'seed.data', entityType: 'System', entityId: 'demo', description: 'Loaded sample demo data for FoodBridge (not real operational data)', meta: {}, createdAt: now },
   ].map((l) => ({ _id: oid(), ip: '', userAgent: 'seed-script', ...l, updatedAt: l.createdAt }));
 

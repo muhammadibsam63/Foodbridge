@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -119,6 +120,7 @@ function VerificationCard({ org }) {
 
 export default function WelfareProfilePage() {
   const toast = useToast();
+  const router = useRouter();
   const { data, loading, error, reload } = useFetch('/api/welfare/profile');
   const [formError, setFormError] = useState('');
   const [docs, setDocs] = useState([]);
@@ -178,6 +180,7 @@ export default function WelfareProfilePage() {
       const res = await apiFetch('/api/welfare/profile', { method: 'PATCH', body: { ...values, documents: cleanDocs } });
       toast.success('Organization profile saved', res.message);
       reload({ silent: true });
+      router.refresh();
     } catch (err) {
       if (err.fields) {
         Object.entries(err.fields).forEach(([field, message]) => {
@@ -207,7 +210,7 @@ export default function WelfareProfilePage() {
   if (loading) {
     return (
       <div>
-        <PageHeader eyebrow="Organization profile" title="Organization profile" description="Keep your organization details current." />
+        <PageHeader eyebrow="Organization profile" title="Edit Profile" description="Keep your organization details current." />
         <div className="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
           <div className="card space-y-4 p-6">
             <Skeleton className="h-14 w-2/3" />
@@ -226,7 +229,7 @@ export default function WelfareProfilePage() {
   if (error || !data?.organization) {
     return (
       <div>
-        <PageHeader eyebrow="Organization profile" title="Organization profile" />
+        <PageHeader eyebrow="Organization profile" title="Edit Profile" />
         <ErrorCard message={error || 'Organization profile not found.'} onRetry={() => reload()} />
       </div>
     );
@@ -241,7 +244,7 @@ export default function WelfareProfilePage() {
     <div>
       <PageHeader
         eyebrow="Organization profile"
-        title="Organization profile"
+        title="Edit Profile"
         description="Keep your organization details current. Admins review these details for verification, and donors see your organization name after you request food."
       />
 

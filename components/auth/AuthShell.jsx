@@ -63,9 +63,9 @@ export default function AuthShell({ children }) {
   }, []);
 
   return (
-    <div ref={rootRef} className="grid min-h-screen bg-canvas lg:grid-cols-[1.02fr_1fr]">
+    <div ref={rootRef} className="grid min-h-dvh bg-canvas lg:h-dvh lg:grid-cols-[1.02fr_1fr] lg:overflow-hidden">
       {/* Desktop brand panel */}
-      <aside className="relative hidden overflow-hidden bg-forest-900 text-white lg:flex lg:flex-col lg:justify-between">
+      <aside className="relative hidden overflow-hidden bg-forest-900 text-white lg:flex lg:h-full lg:min-h-0 lg:flex-col lg:justify-between">
         <div className="absolute inset-0" aria-hidden="true">
           <Image src="/images/hero.jpg" alt="" fill priority sizes="52vw" className="object-cover opacity-45" />
           <div className="absolute inset-0 bg-gradient-to-br from-forest-900/95 via-forest/85 to-emerald-800/70" />
@@ -134,7 +134,7 @@ export default function AuthShell({ children }) {
       </aside>
 
       {/* Form side */}
-      <main className="relative flex min-w-0 flex-col overflow-x-clip">
+      <main className="relative flex min-h-dvh min-w-0 flex-col overflow-x-clip lg:h-full lg:min-h-0 lg:overflow-y-auto">
         {/* Compact mobile brand strip */}
         <div className="relative overflow-hidden bg-forest-900 text-white lg:hidden">
           <Image src="/images/hero.jpg" alt="" fill priority sizes="100vw" className="object-cover opacity-40" aria-hidden="true" />
