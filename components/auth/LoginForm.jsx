@@ -7,11 +7,8 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   faArrowRight,
-  faBuilding,
   faCircleInfo,
-  faCircleNotch,
   faEnvelope,
-  faHandHoldingHeart,
   faLeaf,
   faLock,
   faRightToBracket,
@@ -23,40 +20,6 @@ import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
 import { useToast } from '@/components/ui/Toast';
 import { AuthCard, ErrorBanner, PasswordField, TextField, useAuthEntrance } from './authUi';
-
-// Public one-tap demo accounts, shown below Sign In at the owner's explicit request.
-const DEMO_ACCOUNTS = [
-  {
-    role: 'admin',
-    label: 'Admin',
-    description: 'Full platform control & verification',
-    email: 'muhammadibsam321@gmail.com',
-    password: 'ibsam321',
-    icon: faShieldHalved,
-    iconClasses: 'bg-forest text-mint shadow-[0_8px_20px_-8px_rgba(7,92,66,0.7)]',
-    hoverClasses: 'hover:border-forest/40 hover:shadow-[0_16px_36px_-18px_rgba(7,92,66,0.45)]',
-  },
-  {
-    role: 'donor',
-    label: 'Donor',
-    description: 'List surplus food & approve requests',
-    email: 'donor@foodbridge.pk',
-    password: 'Donor@1234',
-    icon: faHandHoldingHeart,
-    iconClasses: 'bg-emerald text-white shadow-[0_8px_20px_-8px_rgba(18,134,90,0.8)]',
-    hoverClasses: 'hover:border-emerald/50 hover:shadow-[0_16px_36px_-18px_rgba(18,134,90,0.5)]',
-  },
-  {
-    role: 'welfare',
-    label: 'Welfare Organization',
-    description: 'Request food & manage pickups',
-    email: 'org@foodbridge.pk',
-    password: 'Welfare@1234',
-    icon: faBuilding,
-    iconClasses: 'bg-warn text-white shadow-[0_8px_20px_-8px_rgba(229,160,0,0.8)]',
-    hoverClasses: 'hover:border-warn/60 hover:shadow-[0_16px_36px_-18px_rgba(229,160,0,0.55)]',
-  },
-];
 
 const ROLE_AREAS = [
   { prefix: '/admin', label: 'admin dashboard' },
@@ -71,8 +34,6 @@ export default function LoginForm({ next = '' }) {
   const [formError, setFormError] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [checking, setChecking] = useState(true);
-  const [demoLoading, setDemoLoading] = useState('');
-  const [selectedDemo, setSelectedDemo] = useState('');
 
   useAuthEntrance(rootRef);
 
@@ -82,11 +43,10 @@ export default function LoginForm({ next = '' }) {
   const {
     register,
     handleSubmit,
-    setValue,
     formState: { errors, isSubmitting },
   } = useForm({ resolver: zodResolver(loginSchema), defaultValues: { email: '', password: '' } });
 
-  const busy = isSubmitting || checking || Boolean(demoLoading);
+  const busy = isSubmitting || checking;
 
   useEffect(() => {
     let active = true;
@@ -121,28 +81,6 @@ export default function LoginForm({ next = '' }) {
       await signIn(values);
     } catch (err) {
       setFormError(err.message);
-    }
-  }
-
-  async function handleDemoSignIn(account) {
-    if (busy) return;
-    setFormError('');
-    setSelectedDemo(account.role);
-    setDemoLoading(account.role);
-    setShowPassword(true);
-    setValue('email', account.email, { shouldDirty: true, shouldValidate: true });
-    setValue('password', account.password, { shouldDirty: true, shouldValidate: true });
-
-    // Brief pause so the filled email and password are clearly visible
-    // before the automatic sign-in begins.
-    await new Promise((resolve) => setTimeout(resolve, 550));
-
-    try {
-      await signIn({ email: account.email, password: account.password });
-    } catch (err) {
-      setFormError(err.message);
-      setDemoLoading('');
-      setSelectedDemo('');
     }
   }
 
@@ -232,84 +170,6 @@ export default function LoginForm({ next = '' }) {
               Secure sign-in · Protected session
             </p>
 
-            <div className="flex items-center gap-3 pt-1" aria-hidden="true">
-              <span className="h-px flex-1 bg-line" />
-              <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">or try a demo</span>
-              <span className="h-px flex-1 bg-line" />
-            </div>
-
-            <section aria-labelledby="demo-accounts-heading">
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <h2 id="demo-accounts-heading" className="font-display text-[17px] font-extrabold text-ink">
-                    Demo Accounts
-                  </h2>
-                  <p className="mt-0.5 text-[13px] text-muted">Tap any card — it fills the form and signs you in.</p>
-                </div>
-                <span className="shrink-0 rounded-full bg-mint px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-forest">
-                  One tap
-                </span>
-              </div>
-
-              <div className="mt-4 space-y-3">
-                {DEMO_ACCOUNTS.map((account) => {
-                  const isLoading = demoLoading === account.role;
-                  const isSelected = selectedDemo === account.role;
-                  return (
-                    <button
-                      key={account.role}
-                      type="button"
-                      onClick={() => handleDemoSignIn(account)}
-                      disabled={busy}
-                      aria-label={`Sign in as ${account.label} demo account`}
-                      aria-busy={isLoading}
-                      className={`group flex w-full min-w-0 items-center gap-3 rounded-2xl border bg-gradient-to-br from-white to-canvas p-3.5 text-left transition duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald/25 active:translate-y-0 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70 sm:gap-4 sm:p-[18px] ${account.hoverClasses} ${
-                        isSelected ? 'border-emerald ring-4 ring-emerald/15' : 'border-line'
-                      }`}
-                    >
-                      <span
-                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl transition duration-200 group-hover:scale-105 sm:h-12 sm:w-12 ${account.iconClasses}`}
-                      >
-                        <Icon icon={account.icon} className="h-6 w-6" />
-                      </span>
-
-                      <span className="min-w-0 flex-1">
-                        <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                          <span className="font-display text-[15px] font-extrabold leading-tight text-ink">
-                            {account.label}
-                          </span>
-                          <span className="hidden text-xs text-muted min-[420px]:inline">{account.description}</span>
-                        </span>
-                        <span className="mt-1.5 block truncate font-mono text-[11.5px] font-semibold leading-snug tracking-[-0.02em] text-forest min-[420px]:text-[12.5px]">
-                          {account.email}
-                        </span>
-                        <span className="block truncate font-mono text-[11.5px] leading-snug tracking-[-0.02em] text-muted min-[420px]:text-[12.5px]">
-                          {account.password}
-                        </span>
-                      </span>
-
-                      <span
-                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition duration-200 sm:h-9 sm:w-9 ${
-                          isLoading
-                            ? 'border-emerald bg-emerald text-white'
-                            : 'border-line bg-white text-muted group-hover:border-emerald group-hover:bg-emerald group-hover:text-white'
-                        }`}
-                        aria-hidden="true"
-                      >
-                        {isLoading ? (
-                          <Icon icon={faCircleNotch} className="h-4 w-4 animate-spin" />
-                        ) : (
-                          <Icon
-                            icon={faArrowRight}
-                            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                          />
-                        )}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
           </div>
         </AuthCard>
       </form>

@@ -37,11 +37,11 @@ const randomToken = () => crypto.randomBytes(24).toString('hex');
 
 const DEMO = {
   admin: { email: 'muhammadibsam321@gmail.com', password: 'ibsam321' },
-  donor: { email: 'donor@foodbridge.pk', password: 'Donor@1234' },
+  donor: { email: 'donor@gmail.com', password: 'donor321' },
   donor2: { email: 'donor2@foodbridge.pk', password: 'Donor@1234' },
   donor3: { email: 'donor3@foodbridge.pk', password: 'Donor@1234' },
   donorSuspended: { email: 'donor4@foodbridge.pk', password: 'Donor@1234' },
-  orgApproved: { email: 'org@foodbridge.pk', password: 'Welfare@1234' },
+  orgApproved: { email: 'welfareorganization@gmail.com', password: 'welfareorganization321' },
   orgApproved2: { email: 'org2@foodbridge.pk', password: 'Welfare@1234' },
   orgPending: { email: 'org3@foodbridge.pk', password: 'Welfare@1234' },
   orgRejected: { email: 'org4@foodbridge.pk', password: 'Welfare@1234' },
@@ -1037,7 +1037,7 @@ async function main() {
   console.log(`  Welfare (approved 2) ${DEMO.orgApproved2.email}           ${DEMO.orgApproved2.password}`);
   console.log(`  Welfare (pending)    ${DEMO.orgPending.email}            ${DEMO.orgPending.password}`);
   console.log(`  Welfare (rejected)   ${DEMO.orgRejected.email}            ${DEMO.orgRejected.password}`);
-  console.log('\nDemo pickup: log in as donor@foodbridge.pk and open Pickup Status to see the active one-time code and QR for a ready donation.');
+  console.log('\nDemo pickup: log in as donor@gmail.com and open Pickup Status to see the active one-time code and QR for a ready donation.');
   console.log('Reminder: FoodBridge does not certify food safety. ' + SAFETY_DISCLAIMER + '\n');
 }
 
