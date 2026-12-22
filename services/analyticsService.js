@@ -1,11 +1,11 @@
-import { connectDB } from '@/lib/mongodb';
-import Donation from '@/models/Donation';
-import DonationRequest from '@/models/DonationRequest';
-import User from '@/models/User';
-import WelfareOrganization from '@/models/WelfareOrganization';
-import PickupVerification from '@/models/PickupVerification';
-import { categoryLabel } from '@/lib/constants';
-import { expireStaleDonations } from '@/lib/lifecycle';
+import { connectDB } from '../lib/mongodb.js';
+import Donation from '../models/Donation.js';
+import DonationRequest from '../models/DonationRequest.js';
+import User from '../models/User.js';
+import WelfareOrganization from '../models/WelfareOrganization.js';
+import PickupVerification from '../models/PickupVerification.js';
+import { categoryLabel } from '../lib/constants.js';
+import { expireStaleDonations } from '../lib/lifecycle.js';
 
 const TZ = 'Asia/Karachi';
 

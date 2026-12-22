@@ -2,17 +2,21 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import mongoose from 'mongoose';
 import {
-  AlertTriangle,
-  ArrowLeft,
-  CalendarClock,
-  Clock,
-  Info,
-  MapPin,
-  Package,
-  Refrigerator,
-  ShieldCheck,
-  User,
-} from 'lucide-react';
+  faArrowLeft,
+  faBoxOpen,
+  faCalendarCheck,
+  faCircleCheck,
+  faCircleInfo,
+  faClock,
+  faHandHoldingHeart,
+  faLocationDot,
+  faQrcode,
+  faShieldHalved,
+  faTemperatureHalf,
+  faTriangleExclamation,
+  faTruckFast,
+  faUser,
+} from '@fortawesome/free-solid-svg-icons';
 import { connectDB } from '@/lib/mongodb';
 import Donation from '@/models/Donation';
 import UserModel from '@/models/User';
@@ -25,6 +29,10 @@ import { SAFETY_DISCLAIMER, STORAGE_MAP, categoryImage, categoryLabel, unitLabel
 import { areaCoords } from '@/lib/geo';
 import { publicDonation } from '@/lib/shapes';
 import { formatDateTime, formatQuantity, relativeTime, timeUntil } from '@/utils/format';
+import { cn } from '@/utils/cn';
+import Icon from '@/components/ui/Icon';
+import Stagger from '@/components/dashboard/Stagger';
+import { InfoTile, SectionCard } from '@/components/dashboard/blocks';
 import Badge, { StatusBadge } from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
 import FoodImage from '@/components/ui/FoodImage';
@@ -34,6 +42,13 @@ import RequestForm from '@/components/forms/RequestForm';
 export const dynamic = 'force-dynamic';
 
 export const metadata = { title: 'Food Details' };
+
+const REQUEST_STEPS = [
+  { icon: faHandHoldingHeart, title: 'Send a request', text: 'Tell the donor how much you can collect and your plan.' },
+  { icon: faCircleCheck, title: 'Donor accepts', text: 'The exact pickup address is shared with your organization only.' },
+  { icon: faQrcode, title: 'Verify at handover', text: 'Enter the donor one-time code or scan the QR.' },
+  { icon: faTruckFast, title: 'Record distribution', text: 'Close the loop with people served.' },
+];
 
 export default async function WelfareFoodDetailPage({ params }) {
   const { id } = await params;
@@ -59,15 +74,20 @@ export default async function WelfareFoodDetailPage({ params }) {
   if (closedForPublic) {
     return (
       <div>
-        <Link href="/welfare/browse" className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald hover:text-forest">
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to browse
+        <Link href="/welfare/browse" className="group mb-4 inline-flex min-h-10 items-center gap-1.5 rounded-lg text-sm font-semibold text-emerald transition hover:text-forest">
+          <Icon icon={faArrowLeft} className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" /> Back to browse
         </Link>
-        <div className="card p-10 text-center">
-          <h1 className="font-display text-xl font-extrabold text-ink">This donation is no longer available</h1>
+        <div className="card px-6 py-14 text-center">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-soft text-muted">
+            <Icon icon={faBoxOpen} className="h-6 w-6" />
+          </span>
+          <h1 className="mt-4 font-display text-xl font-extrabold text-ink">This donation is no longer available</h1>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">
             &quot;{donation.title}&quot; is no longer open for new requests. It may have been accepted, cancelled or expired.
           </p>
-          <Button href="/welfare/browse" className="mt-5">Browse live donations</Button>
+          <Button href="/welfare/browse" className="mt-5 min-h-11">
+            Browse live donations
+          </Button>
         </div>
       </div>
     );
@@ -85,49 +105,60 @@ export default async function WelfareFoodDetailPage({ params }) {
 
   return (
     <div>
-      <Link href="/welfare/browse" className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald hover:text-forest">
-        <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to browse
+      <Link href="/welfare/browse" className="group mb-4 inline-flex min-h-10 items-center gap-1.5 rounded-lg text-sm font-semibold text-emerald transition hover:text-forest">
+        <Icon icon={faArrowLeft} className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" /> Back to browse
       </Link>
 
       <div className="grid gap-6 xl:grid-cols-[1.12fr_0.88fr] xl:items-start">
-        <div className="space-y-6">
+        <Stagger className="space-y-6">
           <section className="card overflow-hidden">
             <div className="relative aspect-[16/9] bg-emerald-50">
               <FoodImage src={shaped.imageUrl || categoryImage(shaped.category)} alt={shaped.title} sizes="(max-width: 1280px) 100vw, 720px" priority />
+              <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-forest-900/55 to-transparent" aria-hidden="true" />
               <div className="absolute left-4 top-4 flex flex-wrap gap-2">
-                <Badge tone="dark" className="bg-forest/90 backdrop-blur">{categoryLabel(shaped.category)}</Badge>
+                <Badge tone="dark" className="bg-forest/90 backdrop-blur">
+                  {categoryLabel(shaped.category)}
+                </Badge>
                 {isLive ? <StatusBadge status={shaped.status} className="shadow-soft" /> : null}
               </div>
-            </div>
-            <div className="p-6">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <h1 className="font-display text-2xl font-extrabold leading-tight text-ink sm:text-[30px]">{shaped.title}</h1>
+              <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center gap-2 text-white">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur">
+                  <Icon icon={faBoxOpen} className="h-3.5 w-3.5" />
+                  {formatQuantity(shaped.quantity, unitLabel(shaped.quantityUnit))}
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur">
+                  <Icon icon={faLocationDot} className="h-3.5 w-3.5" />
+                  {shaped.pickupArea}, Karachi
+                </span>
                 {isLive ? (
-                  <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${closingSoon ? 'bg-[#FDF4DF] text-[#8A5A00]' : 'bg-mint text-forest'}`}>
-                    <Clock className="h-3.5 w-3.5" aria-hidden="true" /> {timeUntil(shaped.pickupWindowEnd)}
+                  <span
+                    className={cn(
+                      'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold backdrop-blur',
+                      closingSoon ? 'bg-[#FDF4DF] text-[#8A5A00]' : 'bg-mint text-forest'
+                    )}
+                  >
+                    <Icon icon={faClock} className="h-3.5 w-3.5" /> {timeUntil(shaped.pickupWindowEnd)}
                   </span>
-                ) : (
-                  <StatusBadge status={shaped.status} />
-                )}
+                ) : null}
+              </div>
+            </div>
+            <div className="p-5 sm:p-6">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <h1 className="min-w-0 font-display text-2xl font-extrabold leading-tight text-ink sm:text-[30px]">{shaped.title}</h1>
+                {!isLive ? <StatusBadge status={shaped.status} /> : null}
               </div>
               <p className="mt-1.5 text-xs text-muted">Listed {relativeTime(shaped.createdAt)} · Pickup area shown approximately</p>
 
-              <div className="mt-5 flex flex-wrap gap-2.5 text-sm">
-                <span className="inline-flex items-center gap-2 rounded-xl border border-line bg-canvas px-3 py-2 font-semibold text-ink">
-                  <Package className="h-4 w-4 text-emerald" aria-hidden="true" /> {formatQuantity(shaped.quantity, unitLabel(shaped.quantityUnit))}
-                </span>
-                <span className="inline-flex items-center gap-2 rounded-xl border border-line bg-canvas px-3 py-2 font-semibold text-ink">
-                  <Refrigerator className="h-4 w-4 text-emerald" aria-hidden="true" /> {STORAGE_MAP[shaped.storageConditions]}
-                </span>
-                <span className="inline-flex items-center gap-2 rounded-xl border border-line bg-canvas px-3 py-2 font-semibold text-ink">
-                  <MapPin className="h-4 w-4 text-emerald" aria-hidden="true" /> {shaped.pickupArea}
-                </span>
+              <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                <InfoTile icon={faBoxOpen} label="Quantity" value={formatQuantity(shaped.quantity, unitLabel(shaped.quantityUnit))} />
+                <InfoTile icon={faTemperatureHalf} label="Storage" value={STORAGE_MAP[shaped.storageConditions]} />
+                <InfoTile icon={faLocationDot} label="Pickup area" value={`${shaped.pickupArea}, Karachi`} />
               </div>
 
               <p className="mt-5 whitespace-pre-line text-[15px] leading-relaxed text-ink/85">{shaped.description}</p>
               {shaped.descriptionAiGenerated ? (
-                <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-canvas px-3 py-1 text-xs text-muted">
-                  <Info className="h-3.5 w-3.5" aria-hidden="true" /> Description drafted with AI and reviewed by the donor
+                <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-soft px-3 py-1 text-xs font-medium text-muted">
+                  <Icon icon={faCircleInfo} className="h-3.5 w-3.5 text-emerald" /> Description drafted with AI and reviewed by the donor
                 </p>
               ) : null}
 
@@ -139,43 +170,62 @@ export default async function WelfareFoodDetailPage({ params }) {
               ) : null}
 
               <div className="mt-5 flex items-start gap-3 rounded-2xl border border-[#F6E3B4] bg-[#FDF8EA] p-4 text-sm leading-relaxed text-[#7a5200]">
-                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-                <p><strong className="font-bold">Not safety-certified.</strong> {SAFETY_DISCLAIMER} Inspect the food before you accept it at handover.</p>
+                <Icon icon={faTriangleExclamation} className="mt-0.5 h-5 w-5 shrink-0" />
+                <p>
+                  <strong className="font-bold">Not safety-certified.</strong> {SAFETY_DISCLAIMER} Inspect the food before you accept it at handover.
+                </p>
               </div>
             </div>
           </section>
 
           <div className="grid gap-5 sm:grid-cols-2">
-            <section className="card p-6">
-              <h2 className="flex items-center gap-2 text-[15px] font-bold text-ink">
-                <CalendarClock className="h-4 w-4 text-emerald" aria-hidden="true" /> Timing
-              </h2>
-              <dl className="mt-4 space-y-3 text-sm">
-                <div><dt className="text-xs font-medium uppercase tracking-wide text-muted">Prepared</dt><dd className="mt-0.5 font-medium text-ink">{formatDateTime(shaped.preparationAt)}</dd></div>
-                <div><dt className="text-xs font-medium uppercase tracking-wide text-muted">Pickup opens</dt><dd className="mt-0.5 font-medium text-ink">{formatDateTime(shaped.pickupWindowStart)}</dd></div>
-                <div><dt className="text-xs font-medium uppercase tracking-wide text-muted">Pickup closes</dt><dd className="mt-0.5 font-medium text-ink">{formatDateTime(shaped.pickupWindowEnd)}</dd></div>
+            <SectionCard icon={faCalendarCheck} title="Timing" description="All times are Pakistan Standard Time">
+              <dl className="space-y-3.5 text-sm">
+                <div className="flex items-start justify-between gap-3 border-b border-line pb-3">
+                  <dt className="text-muted">Prepared</dt>
+                  <dd className="text-right font-semibold text-ink">{formatDateTime(shaped.preparationAt)}</dd>
+                </div>
+                <div className="flex items-start justify-between gap-3 border-b border-line pb-3">
+                  <dt className="text-muted">Pickup opens</dt>
+                  <dd className="text-right font-semibold text-ink">{formatDateTime(shaped.pickupWindowStart)}</dd>
+                </div>
+                <div className="flex items-start justify-between gap-3">
+                  <dt className="text-muted">Pickup closes</dt>
+                  <dd className="text-right font-semibold text-ink">
+                    {formatDateTime(shaped.pickupWindowEnd)}
+                    {isLive ? <span className={cn('block text-xs font-bold', closingSoon ? 'text-[#8A5A00]' : 'text-forest')}>{timeUntil(shaped.pickupWindowEnd)}</span> : null}
+                  </dd>
+                </div>
               </dl>
-            </section>
-            <section className="card p-6">
-              <h2 className="flex items-center gap-2 text-[15px] font-bold text-ink">
-                <User className="h-4 w-4 text-emerald" aria-hidden="true" /> Donor
-              </h2>
-              <p className="mt-4 text-sm font-bold text-ink">{shaped.donorName}</p>
-              <p className="text-xs text-muted">{shaped.donorType ? `${shaped.donorType} · Karachi` : 'Karachi'}</p>
-              <p className="mt-4 text-[13px] leading-relaxed text-muted">
-                {revealed ? 'Exact pickup address:' : 'The exact pickup address is shared here after the donor accepts your request.'}
-              </p>
-              {revealed ? <p className="mt-1 text-sm font-semibold text-ink">{donation.pickupAddress}</p> : null}
-            </section>
+            </SectionCard>
+
+            <SectionCard icon={faUser} title="Donor" description="Shared details for this listing">
+              <p className="text-sm font-bold text-ink">{shaped.donorName}</p>
+              <p className="mt-0.5 text-xs text-muted">{shaped.donorType ? `${shaped.donorType} · Karachi` : 'Karachi'}</p>
+              <div className="mt-4 rounded-2xl border border-line bg-soft/60 p-3.5">
+                <p className="flex items-start gap-2 text-[13px] leading-relaxed text-muted">
+                  <Icon icon={faLocationDot} className="mt-0.5 h-4 w-4 shrink-0 text-emerald" />
+                  {revealed ? (
+                    <span>
+                      Exact pickup address: <strong className="font-semibold text-ink">{donation.pickupAddress}</strong>
+                    </span>
+                  ) : (
+                    'The exact pickup address is shared here after the donor accepts your request.'
+                  )}
+                </p>
+              </div>
+            </SectionCard>
           </div>
 
           <section className="card overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-6 py-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-gradient-to-r from-soft/80 to-white px-5 py-4 sm:px-6">
               <div>
-                <h2 className="text-[15px] font-bold text-ink">Approximate pickup area</h2>
-                <p className="text-xs text-muted">Map circle shows the area, not the exact address</p>
+                <h2 className="font-display text-[17px] font-bold text-ink">Approximate pickup area</h2>
+                <p className="mt-0.5 text-xs text-muted">Map circle shows the area, not the exact address</p>
               </div>
-              <Badge tone="mint"><MapPin className="h-3.5 w-3.5" aria-hidden="true" /> {shaped.pickupArea}</Badge>
+              <Badge tone="mint">
+                <Icon icon={faLocationDot} className="h-3.5 w-3.5" /> {shaped.pickupArea}
+              </Badge>
             </div>
             {coords ? (
               <div className="p-4">
@@ -185,67 +235,103 @@ export default async function WelfareFoodDetailPage({ params }) {
               <p className="px-6 py-8 text-sm text-muted">Map preview is not available for this area.</p>
             )}
           </section>
-        </div>
+        </Stagger>
 
         <aside className="space-y-5 xl:sticky xl:top-24">
-          <section className="card p-6">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="h-5 w-5 text-emerald" aria-hidden="true" />
-              <h2 className="font-display text-lg font-bold text-ink">Request this donation</h2>
-            </div>
-
-            {!approved ? (
-              <div className="mt-4">
-                <div className="rounded-xl border border-[#F6E3B4] bg-[#FDF8EA] p-4 text-sm leading-relaxed text-[#7a5200]">
-                  {org?.verificationStatus === 'rejected'
-                    ? 'Your organization verification was rejected. Update your profile and resubmit it for review before requesting food.'
-                    : 'Your organization is waiting for admin verification. You can request food as soon as an admin approves your profile.'}
-                </div>
-                <Button href="/welfare/profile" variant="outline" className="mt-4 w-full">Open organization profile</Button>
-              </div>
-            ) : myRequest ? (
-              <div className="mt-4">
-                <p className="text-sm leading-relaxed text-muted">
-                  Your organization sent a request for this donation. You will get a notification when the donor responds.
-                </p>
-                <div className="mt-4 flex items-center justify-between rounded-xl border border-line bg-canvas px-4 py-3">
-                  <span className="text-sm font-medium text-ink">Request status</span>
-                  <StatusBadge status={myRequest.status} />
-                </div>
-                {myRequest.donorResponseNote ? (
-                  <p className="mt-3 rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-[13px] leading-relaxed text-muted">
-                    <span className="font-semibold text-ink">Donor note: </span>{myRequest.donorResponseNote}
-                  </p>
-                ) : null}
-                <Button href={myRequest.status === 'approved' ? '/welfare/accepted' : '/welfare/requests'} className="mt-4 w-full">
-                  {myRequest.status === 'approved' ? 'Open accepted donations' : 'View my requests'}
-                </Button>
-              </div>
-            ) : !isLive ? (
-              <p className="mt-4 rounded-xl border border-line bg-canvas p-4 text-sm leading-relaxed text-muted">
-                This donation is no longer open for new requests.
+          <section className="card overflow-hidden">
+            <div className="bg-gradient-to-br from-forest to-emerald px-6 py-5 text-white">
+              <p className="eyebrow !text-mint">
+                <Icon icon={faShieldHalved} className="h-3.5 w-3.5" /> Verified handover
               </p>
-            ) : (
-              <div className="mt-4">
-                <p className="text-sm leading-relaxed text-muted">
-                  Requesting as <strong className="font-semibold text-ink">{org.orgName}</strong>. The donor reviews every
-                  request. If accepted, the exact pickup address is shared with your organization only.
-                </p>
-                <div className="mt-5">
-                  <RequestForm
-                    donationId={String(donation._id)}
-                    maxQuantity={donation.quantity}
-                    unit={donation.quantityUnit}
-                    defaults={{ pickupContactName: org.contactPerson, pickupContactPhone: org.phone }}
-                  />
+              <h2 className="mt-1.5 font-display text-xl font-extrabold text-white">Request this donation</h2>
+              <p className="mt-1 text-[13px] leading-relaxed text-white/80">
+                {formatQuantity(shaped.quantity, unitLabel(shaped.quantityUnit))} · {shaped.pickupArea}
+                {isLive ? ` · ${timeUntil(shaped.pickupWindowEnd)}` : ''}
+              </p>
+            </div>
+            <div className="p-5 sm:p-6">
+              {!approved ? (
+                <div>
+                  <div className="rounded-2xl border border-[#F6E3B4] bg-[#FDF8EA] p-4 text-sm leading-relaxed text-[#7a5200]">
+                    <p className="flex items-start gap-2.5">
+                      <Icon icon={faShieldHalved} className="mt-0.5 h-4 w-4 shrink-0" />
+                      {org?.verificationStatus === 'rejected'
+                        ? 'Your organization verification was rejected. Update your profile and resubmit it for review before requesting food.'
+                        : 'Your organization is waiting for admin verification. You can request food as soon as an admin approves your profile.'}
+                    </p>
+                  </div>
+                  <Button href="/welfare/profile" variant="outline" className="mt-4 min-h-11 w-full">
+                    Open organization profile
+                  </Button>
                 </div>
-              </div>
-            )}
+              ) : myRequest ? (
+                <div>
+                  <p className="text-sm leading-relaxed text-muted">
+                    Your organization sent a request for this donation. You will get a notification when the donor responds.
+                  </p>
+                  <div className="mt-4 flex items-center justify-between rounded-2xl border border-line bg-soft/60 px-4 py-3">
+                    <span className="text-sm font-semibold text-ink">Request status</span>
+                    <StatusBadge status={myRequest.status} />
+                  </div>
+                  {myRequest.donorResponseNote ? (
+                    <p className="mt-3 rounded-2xl border border-line bg-canvas px-4 py-3 text-[13px] leading-relaxed text-muted">
+                      <span className="font-semibold text-ink">Donor note: </span>
+                      {myRequest.donorResponseNote}
+                    </p>
+                  ) : null}
+                  <Button href={myRequest.status === 'approved' ? '/welfare/accepted' : '/welfare/requests'} className="mt-4 min-h-11 w-full">
+                    {myRequest.status === 'approved' ? 'Open accepted donations' : 'View my requests'}
+                  </Button>
+                </div>
+              ) : !isLive ? (
+                <p className="rounded-2xl border border-line bg-canvas p-4 text-sm leading-relaxed text-muted">
+                  This donation is no longer open for new requests.
+                </p>
+              ) : (
+                <div>
+                  <p className="text-sm leading-relaxed text-muted">
+                    Requesting as <strong className="font-semibold text-ink">{org.orgName}</strong>. The donor reviews every
+                    request. If accepted, the exact pickup address is shared with your organization only.
+                  </p>
+                  <div className="mt-5">
+                    <RequestForm
+                      donationId={String(donation._id)}
+                      maxQuantity={donation.quantity}
+                      unit={donation.quantityUnit}
+                      defaults={{ pickupContactName: org.contactPerson, pickupContactPhone: org.phone }}
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
           </section>
 
-          <p className="rounded-2xl border border-line bg-white px-4 py-3.5 text-[12px] leading-relaxed text-muted">
-            Pickup verification uses a one-time 6-digit code or QR token from the donor. Each code works once.
-          </p>
+          <section className="card p-5 sm:p-6">
+            <h2 className="font-display text-[15px] font-bold text-ink">How requesting works</h2>
+            <ol className="mt-4 space-y-4">
+              {REQUEST_STEPS.map((step, index) => (
+                <li key={step.title} className="relative flex gap-3.5">
+                  {index < REQUEST_STEPS.length - 1 ? (
+                    <span className="absolute left-[17px] top-10 h-[calc(100%-28px)] w-px bg-line" aria-hidden="true" />
+                  ) : null}
+                  <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-mint text-forest">
+                    <Icon icon={step.icon} className="h-4 w-4" />
+                  </span>
+                  <div className="min-w-0 pb-1">
+                    <p className="text-sm font-bold text-ink">
+                      <span className="num mr-1.5 text-emerald">{index + 1}.</span>
+                      {step.title}
+                    </p>
+                    <p className="mt-0.5 text-[13px] leading-relaxed text-muted">{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-4 flex items-start gap-2 rounded-2xl border border-line bg-canvas px-3.5 py-3 text-[12px] leading-relaxed text-muted">
+              <Icon icon={faQrcode} className="mt-0.5 h-4 w-4 shrink-0 text-emerald" />
+              Pickup verification uses a one-time 6-digit code or QR token from the donor. Each code works once.
+            </p>
+          </section>
         </aside>
       </div>
     </div>

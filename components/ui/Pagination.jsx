@@ -1,4 +1,5 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';
+import Icon from './Icon';
 import { cn } from '@/utils/cn';
 
 function pageList(page, totalPages) {
@@ -32,7 +33,7 @@ export default function Pagination({ page = 1, totalPages = 1, onChange, classNa
         className="btn h-9 w-9 border border-line bg-white text-ink transition hover:border-emerald/40 disabled:opacity-40"
         aria-label="Previous page"
       >
-        <ChevronLeft className="h-4 w-4" />
+        <Icon icon={faChevronLeft} className="h-3.5 w-3.5" />
       </button>
       {items.map((item, index) =>
         item === '…' ? (
@@ -61,7 +62,7 @@ export default function Pagination({ page = 1, totalPages = 1, onChange, classNa
         className="btn h-9 w-9 border border-line bg-white text-ink transition hover:border-emerald/40 disabled:opacity-40"
         aria-label="Next page"
       >
-        <ChevronRight className="h-4 w-4" />
+        <Icon icon={faChevronRight} className="h-3.5 w-3.5" />
       </button>
     </nav>
   );

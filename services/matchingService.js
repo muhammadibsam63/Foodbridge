@@ -1,7 +1,7 @@
-import WelfareOrganization from '@/models/WelfareOrganization';
-import DonationRequest from '@/models/DonationRequest';
-import { categoryLabel, STORAGE_MAP } from '@/lib/constants';
-import { coordsForDonation, coordsForOrganization, haversineKm, formatDistance } from '@/lib/geo';
+import WelfareOrganization from '../models/WelfareOrganization.js';
+import DonationRequest from '../models/DonationRequest.js';
+import { categoryLabel, STORAGE_MAP } from '../lib/constants.js';
+import { coordsForDonation, coordsForOrganization, haversineKm, formatDistance } from '../lib/geo.js';
 
 export async function completedPickupsByOrg(orgUserIds) {
   if (!orgUserIds.length) return new Map();

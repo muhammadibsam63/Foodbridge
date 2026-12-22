@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
-import { Plus } from 'lucide-react';
+import { useId, useState } from 'react';
+import { faPlus } from '@fortawesome/free-solid-svg-icons';
+import Icon from '@/components/ui/Icon';
 import { cn } from '@/utils/cn';
 
 export const FAQ_ITEMS = [
@@ -35,40 +36,64 @@ export const FAQ_ITEMS = [
   },
 ];
 
+// Accessible accordion: real buttons, aria-expanded/controls, labelled regions,
+// keyboard friendly, smooth height animation that respects reduced motion.
 export default function Faq({ items = FAQ_ITEMS }) {
   const [open, setOpen] = useState(0);
+  const baseId = useId().replace(/[^a-zA-Z0-9]/g, '');
 
   return (
-    <div className="mx-auto max-w-3xl divide-y divide-line overflow-hidden rounded-3xl border border-line bg-white">
+    <div className="mx-auto max-w-3xl space-y-3">
       {items.map((item, index) => {
         const isOpen = open === index;
+        const buttonId = `faq-${baseId}-button-${index}`;
+        const panelId = `faq-${baseId}-panel-${index}`;
         return (
-          <div key={item.q}>
-            <button
-              type="button"
-              onClick={() => setOpen(isOpen ? -1 : index)}
-              className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition hover:bg-canvas/60 sm:px-7"
-              aria-expanded={isOpen}
-            >
-              <span className="text-[15px] font-semibold text-ink sm:text-base">{item.q}</span>
-              <span
-                className={cn(
-                  'flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition duration-300',
-                  isOpen ? 'rotate-45 border-forest bg-forest text-white' : 'border-line bg-white text-muted'
-                )}
-                aria-hidden="true"
+          <div
+            key={item.q}
+            className={cn(
+              'overflow-hidden rounded-3xl border bg-white transition duration-300',
+              isOpen ? 'border-emerald/30 shadow-lift' : 'border-line shadow-card hover:border-emerald/25'
+            )}
+          >
+            <h3>
+              <button
+                type="button"
+                id={buttonId}
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                onClick={() => setOpen(isOpen ? -1 : index)}
+                className="flex w-full items-center gap-4 px-5 py-5 text-left transition hover:bg-soft/70 sm:px-7"
               >
-                <Plus className="h-4 w-4" />
-              </span>
-            </button>
+                <span
+                  className={cn(
+                    'num hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl font-display text-sm font-extrabold sm:flex',
+                    isOpen ? 'bg-forest text-white' : 'bg-mint text-forest'
+                  )}
+                  aria-hidden="true"
+                >
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span className="flex-1 text-[15px] font-bold text-ink sm:text-base">{item.q}</span>
+                <span
+                  className={cn(
+                    'flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition duration-300',
+                    isOpen ? 'rotate-45 border-forest bg-forest text-white' : 'border-line bg-white text-muted'
+                  )}
+                  aria-hidden="true"
+                >
+                  <Icon icon={faPlus} className="h-4 w-4" />
+                </span>
+              </button>
+            </h3>
             <div
-              className={cn(
-                'grid transition-all duration-300 ease-out',
-                isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-              )}
+              id={panelId}
+              role="region"
+              aria-labelledby={buttonId}
+              className={cn('grid transition-all duration-300 ease-out', isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0')}
             >
               <div className="overflow-hidden">
-                <p className="px-5 pb-6 text-[15px] leading-relaxed text-muted sm:px-7">{item.a}</p>
+                <p className="px-5 pb-6 text-[15px] leading-relaxed text-muted sm:px-7 sm:pl-[76px]">{item.a}</p>
               </div>
             </div>
           </div>

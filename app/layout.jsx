@@ -1,4 +1,5 @@
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import '@fortawesome/fontawesome-svg-core/styles.css';
 import './globals.css';
 import { ToastProvider } from '@/components/ui/Toast';
 
@@ -26,7 +27,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#075B39',
+  themeColor: '#075C42',
   width: 'device-width',
   initialScale: 1,
 };

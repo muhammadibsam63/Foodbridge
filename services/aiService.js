@@ -1,13 +1,13 @@
-import { generateText, generateJson } from '@/lib/gemini';
+import { generateText, generateJson } from '../lib/gemini.js';
 import {
   APP_NAME,
   CATEGORY_MAP,
   STORAGE_MAP,
   categoryLabel,
   SAFETY_DISCLAIMER,
-} from '@/lib/constants';
-import { checkDonationTiming, maxAgeHours } from '@/lib/foodSafety';
-import { formatDateTime } from '@/utils/format';
+} from '../lib/constants.js';
+import { checkDonationTiming, maxAgeHours } from '../lib/foodSafety.js';
+import { formatDateTime } from '../utils/format.js';
 
 const ASSISTANT_SYSTEM = `You are the ${APP_NAME} Assistant, a helpful and careful assistant for a food donation platform in Karachi, Pakistan.
 ${APP_NAME} connects food donors (restaurants, hotels, caterers, households) with verified welfare organizations.

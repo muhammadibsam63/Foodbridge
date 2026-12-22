@@ -2,26 +2,30 @@
 
 import Link from 'next/link';
 import {
-  Activity,
-  ArrowRight,
-  CheckCircle2,
-  Clock,
-  Inbox,
-  Package,
-  PieChart,
-  PlusCircle,
-  TrendingUp,
-  UtensilsCrossed,
-} from 'lucide-react';
+  faArrowTrendUp,
+  faBoxOpen,
+  faChartPie,
+  faCircleCheck,
+  faClock,
+  faHandHoldingHeart,
+  faInbox,
+  faListCheck,
+  faPlus,
+  faQrcode,
+  faUtensils,
+} from '@fortawesome/free-solid-svg-icons';
 import { useFetch } from '@/hooks/useFetch';
 import { categoryImage } from '@/lib/constants';
 import { formatQuantity, relativeTime } from '@/utils/format';
+import Icon from '@/components/ui/Icon';
 import PageHeader from '@/components/dashboard/PageHeader';
 import StatCard from '@/components/dashboard/StatCard';
+import Stagger from '@/components/dashboard/Stagger';
+import { AlertBanner, ErrorCard, QuickAction, SectionCard, ViewAllLink } from '@/components/dashboard/blocks';
 import Button from '@/components/ui/Button';
 import { StatusBadge } from '@/components/ui/Badge';
 import EmptyState from '@/components/ui/EmptyState';
-import { PageLoader, StatSkeleton } from '@/components/ui/Skeleton';
+import { StatSkeleton } from '@/components/ui/Skeleton';
 import FoodImage from '@/components/ui/FoodImage';
 import { CategoryDonut, DonationTrendChart } from '@/components/charts/Charts';
 
@@ -31,24 +35,25 @@ export default function DonorOverviewPage() {
   if (loading) {
     return (
       <div>
-        <PageHeader title="Overview" description="Track your food donations, requests and pickup activity in one place." />
+        <PageHeader eyebrow="Donor workspace" title="Welcome back" description="Track your food donations, requests and pickup activity in one place." />
         <StatSkeleton count={4} />
         <div className="mt-5 grid gap-5 lg:grid-cols-2">
-          <div className="card h-[360px] p-6"><div className="skeleton h-full w-full" /></div>
-          <div className="card h-[360px] p-6"><div className="skeleton h-full w-full" /></div>
+          <div className="card h-[360px] p-6">
+            <div className="skeleton h-full w-full" />
+          </div>
+          <div className="card h-[360px] p-6">
+            <div className="skeleton h-full w-full" />
+          </div>
         </div>
       </div>
     );
   }
 
-  if (error) {
+  if (error || !data?.stats) {
     return (
       <div>
-        <PageHeader title="Overview" />
-        <div className="card p-10 text-center">
-          <p className="text-sm text-danger">{error}</p>
-          <Button variant="outline" className="mt-4" onClick={() => reload()}>Try again</Button>
-        </div>
+        <PageHeader eyebrow="Donor workspace" title="Welcome back" />
+        <ErrorCard message={error || 'Your donor summary could not be loaded.'} onRetry={() => reload()} />
       </div>
     );
   }
@@ -63,31 +68,61 @@ export default function DonorOverviewPage() {
     <div>
       <PageHeader
         eyebrow="Donor workspace"
-        title="Welcome back to your donor overview"
-        description="Track your food donations, pending requests and completed pickups in one place."
+        title="Welcome back"
+        description="Track your food donations, pending requests and completed pickups in one place. Every listing here is real activity from your account."
       >
-        <Button href="/donor/donations/new">
-          <PlusCircle className="h-4 w-4" aria-hidden="true" />
+        <Button href="/donor/donations/new" size="lg" className="min-h-12">
+          <Icon icon={faPlus} className="h-4 w-4" />
           Add Food Donation
         </Button>
       </PageHeader>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Total donations" value={stats.totalDonations} icon={Package} hint={`${stats.draftDonations} saved as draft`} href="/donor/donations" />
-        <StatCard label="Active donations" value={stats.activeDonations} icon={UtensilsCrossed} tone="white" hint="Open, accepted or awaiting distribution" href="/donor/donations" />
-        <StatCard label="Completed donations" value={stats.completedDonations} icon={CheckCircle2} tone="forest" hint="Verified pickups with recorded distribution" href="/donor/history" />
-        <StatCard label="Pending requests" value={stats.pendingRequests} icon={Inbox} tone={stats.pendingRequests > 0 ? 'amber' : 'mint'} hint={stats.pendingRequests > 0 ? 'Organizations are waiting for your decision' : 'No requests need your attention'} href="/donor/requests" />
-      </div>
+      {stats.pendingRequests > 0 ? (
+        <AlertBanner
+          className="mb-6"
+          tone="amber"
+          icon={faInbox}
+          title={`${stats.pendingRequests} request${stats.pendingRequests === 1 ? '' : 's'} waiting for your decision`}
+          action={
+            <Button href="/donor/requests" size="sm" className="min-h-10">
+              Review requests
+            </Button>
+          }
+        >
+          Welfare organizations asked for your food. Accepting one request closes the others for that donation.
+        </AlertBanner>
+      ) : null}
+
+      <Stagger className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <StatCard label="Total donations" value={stats.totalDonations} icon={faBoxOpen} hint={`${stats.draftDonations} saved as draft`} href="/donor/donations" />
+        <StatCard label="Active donations" value={stats.activeDonations} icon={faUtensils} tone="white" hint="Open, accepted or awaiting distribution" href="/donor/donations" />
+        <StatCard label="Completed donations" value={stats.completedDonations} icon={faCircleCheck} tone="forest" hint="Verified pickups with recorded distribution" href="/donor/history" />
+        <StatCard
+          label="Pending requests"
+          value={stats.pendingRequests}
+          icon={faInbox}
+          tone={stats.pendingRequests > 0 ? 'amber' : 'mint'}
+          hint={stats.pendingRequests > 0 ? 'Organizations are waiting for your decision' : 'No requests need your attention'}
+          href="/donor/requests"
+        />
+      </Stagger>
+
+      <Stagger className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4" stagger={0.05}>
+        <QuickAction href="/donor/donations/new" icon={faHandHoldingHeart} title="Add a donation" description="List surplus food in minutes" tone="forest" />
+        <QuickAction href="/donor/requests" icon={faInbox} title="Incoming requests" description={stats.pendingRequests > 0 ? `${stats.pendingRequests} waiting for you` : 'Review organization requests'} tone={stats.pendingRequests > 0 ? 'amber' : 'mint'} />
+        <QuickAction href="/donor/pickups" icon={faQrcode} title="Pickup status" description="Mark ready and show your code" />
+        <QuickAction href="/donor/history" icon={faListCheck} title="Donation history" description="Completed and closed listings" tone="white" />
+      </Stagger>
 
       {stats.totalDonations === 0 ? (
         <EmptyState
           className="mt-6"
-          icon={UtensilsCrossed}
+          icon={faUtensils}
           title="You have not listed any food yet"
           description="When you have surplus food, create a donation with the quantity, preparation time and pickup window. Verified welfare organizations can then request it."
           action={
-            <Button href="/donor/donations/new">
-              <PlusCircle className="h-4 w-4" aria-hidden="true" />
+            <Button href="/donor/donations/new" size="lg" className="min-h-12">
+              <Icon icon={faPlus} className="h-4 w-4" />
               Create your first donation
             </Button>
           }
@@ -95,101 +130,81 @@ export default function DonorOverviewPage() {
       ) : (
         <>
           <div className="mt-6 grid gap-5 lg:grid-cols-[1.3fr_0.7fr]">
-            <section className="card p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h2 className="flex items-center gap-2 font-display text-lg font-bold text-ink">
-                    <TrendingUp className="h-[18px] w-[18px] text-emerald" aria-hidden="true" />
-                    Donation performance
-                  </h2>
-                  <p className="mt-0.5 text-xs text-muted">Donations you listed and completed, last 6 months</p>
-                </div>
-                <Link href="/donor/history" className="text-[13px] font-semibold text-emerald hover:text-forest">View history</Link>
-              </div>
+            <SectionCard
+              icon={faArrowTrendUp}
+              title="Donation performance"
+              description="Donations you listed and completed, last 6 months"
+              action={<ViewAllLink href="/donor/history" label="View history" />}
+            >
               {hasMonthly ? (
-                <div className="mt-4">
-                  <DonationTrendChart data={monthly} height={290} listedName="Listed" secondaryName="Completed" />
-                </div>
+                <DonationTrendChart data={monthly} height={290} listedName="Listed" secondaryName="Completed" />
               ) : (
-                <EmptyState className="mt-5 border-0 bg-canvas" icon={TrendingUp} title="No monthly data yet" description="Performance appears after your first donation is listed." />
+                <EmptyState className="border-0 bg-canvas" icon={faArrowTrendUp} title="No monthly data yet" description="Performance appears after your first donation is listed." />
               )}
-            </section>
+            </SectionCard>
 
-            <section className="card p-6">
-              <h2 className="flex items-center gap-2 font-display text-lg font-bold text-ink">
-                <PieChart className="h-[18px] w-[18px] text-emerald" aria-hidden="true" />
-                Your food categories
-              </h2>
-              <p className="mt-0.5 text-xs text-muted">What you donate most</p>
+            <SectionCard icon={faChartPie} title="Your food categories" description="What you donate most">
               {categoryData.length ? (
-                <div className="mt-3">
-                  <CategoryDonut data={categoryData} height={290} />
-                </div>
+                <CategoryDonut data={categoryData} height={290} />
               ) : (
-                <EmptyState className="mt-5 border-0 bg-canvas" icon={PieChart} title="No categories yet" description="Publish a donation to see your category mix." />
+                <EmptyState className="border-0 bg-canvas" icon={faChartPie} title="No categories yet" description="Publish a donation to see your category mix." />
               )}
-            </section>
+            </SectionCard>
           </div>
 
-          <div className="mt-5 grid gap-5 lg:grid-cols-[1.3fr_0.7fr]">
-            <section className="card overflow-hidden">
-              <div className="flex items-center justify-between border-b border-line px-5 py-4">
-                <h2 className="font-display text-lg font-bold text-ink">Recent donations</h2>
-                <Link href="/donor/donations" className="inline-flex items-center gap-1 text-[13px] font-semibold text-emerald hover:text-forest">
-                  View all <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              </div>
+          <div className="mt-5 grid gap-5 lg:grid-cols-[1.3fr_0.7fr] lg:items-start">
+            <SectionCard title="Recent donations" description="Your latest listings and their status" action={<ViewAllLink href="/donor/donations" />} bodyClassName="p-0 sm:p-0">
               {recentDonations.length ? (
                 <ul className="divide-y divide-line">
                   {recentDonations.map((d) => (
                     <li key={d._id}>
-                      <Link href={`/donor/donations/${d._id}`} className="flex items-center gap-4 px-5 py-3.5 transition hover:bg-canvas">
+                      <Link href={`/donor/donations/${d._id}`} className="group flex min-h-[72px] items-center gap-4 px-5 py-3.5 transition hover:bg-soft/70 sm:px-6">
                         <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-emerald-50">
                           <FoodImage src={d.imageUrl || categoryImage(d.category)} alt={d.title} sizes="48px" />
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm font-semibold text-ink">{d.title}</span>
-                          <span className="mt-0.5 block text-xs text-muted">
+                          <span className="block truncate text-sm font-semibold text-ink group-hover:text-forest">{d.title}</span>
+                          <span className="mt-0.5 block truncate text-xs text-muted">
                             {formatQuantity(d.quantity, d.quantityUnit)} · {d.pickupArea}
                             {d.pendingRequestsCount > 0 ? ` · ${d.pendingRequestsCount} pending request${d.pendingRequestsCount === 1 ? '' : 's'}` : ''}
                           </span>
                         </span>
+                        {d.pendingRequestsCount > 0 ? (
+                          <span className="num hidden shrink-0 rounded-full bg-[#FDF4DF] px-2.5 py-1 text-[11px] font-bold text-[#8A5A00] sm:inline">
+                            {d.pendingRequestsCount} waiting
+                          </span>
+                        ) : null}
                         <StatusBadge status={d.status} />
                       </Link>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="px-5 py-8 text-center text-sm text-muted">No recent donations.</p>
+                <p className="px-6 py-10 text-center text-sm text-muted">No recent donations.</p>
               )}
-            </section>
+            </SectionCard>
 
-            <section className="card overflow-hidden">
-              <div className="border-b border-line px-5 py-4">
-                <h2 className="flex items-center gap-2 font-display text-lg font-bold text-ink">
-                  <Activity className="h-[18px] w-[18px] text-emerald" aria-hidden="true" />
-                  Recent activity
-                </h2>
-              </div>
+            <SectionCard icon={faClock} title="Recent activity" description="Latest actions on your account" bodyClassName="p-0 sm:p-0">
               {data.recentActivity?.length ? (
-                <ul className="divide-y divide-line">
+                <ol className="relative divide-y divide-line">
                   {data.recentActivity.map((item) => (
-                    <li key={item._id} className="flex items-start gap-3 px-5 py-3.5">
-                      <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald" aria-hidden="true" />
+                    <li key={item._id} className="flex items-start gap-3.5 px-5 py-3.5 sm:px-6">
+                      <span className="relative mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mint text-forest">
+                        <span className="h-2 w-2 rounded-full bg-emerald" aria-hidden="true" />
+                      </span>
                       <div className="min-w-0 flex-1">
                         <p className="text-[13px] leading-snug text-ink">{item.description}</p>
-                        <p className="mt-1 flex items-center gap-1 text-[11px] text-muted">
-                          <Clock className="h-3 w-3" aria-hidden="true" />
-                          {relativeTime(item.createdAt)}
-                        </p>
+                        <p className="mt-1 text-[11px] text-muted">{relativeTime(item.createdAt)}</p>
                       </div>
                     </li>
                   ))}
-                </ul>
+                </ol>
               ) : (
-                <p className="px-5 py-8 text-center text-sm text-muted">Activity appears here as you list and manage donations.</p>
+                <p className="px-6 py-10 text-center text-sm leading-relaxed text-muted">
+                  Activity appears here as you list and manage donations.
+                </p>
               )}
-            </section>
+            </SectionCard>
           </div>
         </>
       )}

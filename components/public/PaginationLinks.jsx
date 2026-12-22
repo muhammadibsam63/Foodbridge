@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';
+import Icon from '@/components/ui/Icon';
 import { cn } from '@/utils/cn';
 
 function buildHref(basePath, params, page) {
@@ -34,20 +35,26 @@ export default function PaginationLinks({ page = 1, totalPages = 1, basePath, pa
     prev = p;
   }
 
+  const baseBtn =
+    'btn h-10 min-w-10 rounded-xl px-3 text-sm transition active:scale-95';
+  const idleBtn = 'border border-line bg-white text-ink shadow-soft hover:border-emerald/40 hover:text-forest';
+
   return (
     <nav className={cn('flex flex-wrap items-center justify-center gap-1.5', className)} aria-label="Pagination">
       {page > 1 ? (
-        <Link href={buildHref(basePath, params, page - 1)} className="btn h-9 w-9 border border-line bg-white text-ink hover:border-emerald/40" aria-label="Previous page">
-          <ChevronLeft className="h-4 w-4" />
+        <Link href={buildHref(basePath, params, page - 1)} className={cn(baseBtn, idleBtn)} aria-label="Previous page">
+          <Icon icon={faChevronLeft} className="h-3.5 w-3.5" />
+          <span className="hidden sm:inline">Previous</span>
         </Link>
       ) : (
-        <span className="btn h-9 w-9 border border-line bg-white text-ink opacity-40" aria-hidden="true">
-          <ChevronLeft className="h-4 w-4" />
+        <span className={cn(baseBtn, idleBtn, 'cursor-not-allowed opacity-40')} aria-hidden="true">
+          <Icon icon={faChevronLeft} className="h-3.5 w-3.5" />
+          <span className="hidden sm:inline">Previous</span>
         </span>
       )}
       {rendered.map((item, index) =>
         item === 'gap' ? (
-          <span key={`gap-${index}`} className="px-1.5 text-sm text-muted">
+          <span key={`gap-${index}`} className="px-1.5 text-sm text-muted" aria-hidden="true">
             …
           </span>
         ) : (
@@ -55,19 +62,26 @@ export default function PaginationLinks({ page = 1, totalPages = 1, basePath, pa
             key={item}
             href={buildHref(basePath, params, item)}
             aria-current={item === page ? 'page' : undefined}
-            className={cn('btn h-9 min-w-9 px-3 text-sm', item === page ? 'bg-forest text-white' : 'border border-line bg-white text-ink hover:border-emerald/40')}
+            aria-label={`Page ${item}`}
+            className={cn(
+              baseBtn,
+              'num',
+              item === page ? 'bg-forest font-bold text-white shadow-lift' : idleBtn
+            )}
           >
             {item}
           </Link>
         )
       )}
       {page < totalPages ? (
-        <Link href={buildHref(basePath, params, page + 1)} className="btn h-9 w-9 border border-line bg-white text-ink hover:border-emerald/40" aria-label="Next page">
-          <ChevronRight className="h-4 w-4" />
+        <Link href={buildHref(basePath, params, page + 1)} className={cn(baseBtn, idleBtn)} aria-label="Next page">
+          <span className="hidden sm:inline">Next</span>
+          <Icon icon={faChevronRight} className="h-3.5 w-3.5" />
         </Link>
       ) : (
-        <span className="btn h-9 w-9 border border-line bg-white text-ink opacity-40" aria-hidden="true">
-          <ChevronRight className="h-4 w-4" />
+        <span className={cn(baseBtn, idleBtn, 'cursor-not-allowed opacity-40')} aria-hidden="true">
+          <span className="hidden sm:inline">Next</span>
+          <Icon icon={faChevronRight} className="h-3.5 w-3.5" />
         </span>
       )}
     </nav>

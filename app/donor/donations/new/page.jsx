@@ -1,6 +1,9 @@
 import { connectDB } from '@/lib/mongodb';
 import DonorProfile from '@/models/DonorProfile';
 import { getCurrentUser } from '@/lib/auth';
+import Link from 'next/link';
+import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
+import Icon from '@/components/ui/Icon';
 import PageHeader from '@/components/dashboard/PageHeader';
 import DonationForm from '@/components/forms/DonationForm';
 
@@ -15,6 +18,10 @@ export default async function NewDonationPage() {
 
   return (
     <div>
+      <Link href="/donor/donations" className="group mb-4 inline-flex min-h-10 items-center gap-1.5 rounded-lg text-sm font-semibold text-emerald transition hover:text-forest">
+        <Icon icon={faArrowLeft} className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
+        Back to my donations
+      </Link>
       <PageHeader
         eyebrow="New donation"
         title="Add a food donation"

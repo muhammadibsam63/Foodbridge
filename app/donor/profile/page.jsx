@@ -3,16 +3,31 @@
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { AlertCircle, BadgeCheck, MailCheck, Save, UserRound } from 'lucide-react';
+import {
+  faCircleCheck,
+  faEnvelope,
+  faFloppyDisk,
+  faLocationDot,
+  faLock,
+  faPhone,
+  faShieldHalved,
+  faStore,
+  faTriangleExclamation,
+  faUser,
+} from '@fortawesome/free-solid-svg-icons';
 import { useFetch } from '@/hooks/useFetch';
 import { apiFetch } from '@/utils/api';
 import { donorProfileUpdateSchema } from '@/lib/validation';
 import { AREA_NAMES, DONOR_TYPES } from '@/lib/constants';
-import { formatDate } from '@/utils/format';
+import { formatDate, initials } from '@/utils/format';
+import Icon from '@/components/ui/Icon';
 import PageHeader from '@/components/dashboard/PageHeader';
+import Stagger from '@/components/dashboard/Stagger';
+import { ErrorCard, FormAlert, SectionCard } from '@/components/dashboard/blocks';
 import Button from '@/components/ui/Button';
 import Badge from '@/components/ui/Badge';
-import { PageLoader } from '@/components/ui/Skeleton';
+import { Input, Select, Textarea } from '@/components/ui/primitives';
+import { Skeleton } from '@/components/ui/Skeleton';
 import { useToast } from '@/components/ui/Toast';
 import ChangePasswordCard from '@/components/forms/ChangePasswordCard';
 
@@ -28,6 +43,7 @@ export default function DonorProfilePage() {
     handleSubmit,
     reset,
     setError,
+    watch,
     formState: { errors, isSubmitting, isDirty },
   } = useForm({
     resolver: zodResolver(donorProfileUpdateSchema),
@@ -56,6 +72,7 @@ export default function DonorProfilePage() {
     } catch (err) {
       if (err.fields) Object.entries(err.fields).forEach(([field, message]) => setError(field, { type: 'server', message }));
       setFormError(err.message);
+      toast.error('Could not save profile', err.message);
     }
   }
 
@@ -73,139 +90,191 @@ export default function DonorProfilePage() {
     }
   }
 
-  if (loading) return <PageLoader label="Loading profile…" />;
-  if (error) {
+  if (loading) {
     return (
-      <div className="card p-10 text-center">
-        <p className="text-sm text-danger">{error}</p>
-        <Button variant="outline" className="mt-4" onClick={() => reload()}>Try again</Button>
+      <div>
+        <PageHeader eyebrow="Profile settings" title="Profile settings" description="Keep your contact details and donor profile up to date." />
+        <div className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
+          <div className="card space-y-4 p-6">
+            <Skeleton className="h-14 w-2/3" />
+            <Skeleton className="h-11 w-full" />
+            <Skeleton className="h-11 w-full" />
+            <Skeleton className="h-24 w-full rounded-2xl" />
+          </div>
+          <div className="card h-64 p-6">
+            <Skeleton className="h-full w-full" />
+          </div>
+        </div>
       </div>
     );
   }
 
+  if (error || !data?.profile) {
+    return (
+      <div>
+        <PageHeader eyebrow="Profile settings" title="Profile settings" />
+        <ErrorCard message={error || 'Donor profile not found.'} onRetry={() => reload()} />
+      </div>
+    );
+  }
+
+  const displayName = watch('name') || data.account?.name || 'Donor';
+
   return (
     <div>
-      <PageHeader eyebrow="Profile settings" title="Profile settings" description="Keep your contact details and donor profile up to date." />
+      <PageHeader eyebrow="Profile settings" title="Profile settings" description="Keep your contact details and donor profile up to date. This is also where you manage your password and email verification." />
 
       <div className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr] xl:items-start">
-        <div className="space-y-6">
-          <section className="card p-6">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-mint text-forest">
-                <UserRound className="h-[18px] w-[18px]" aria-hidden="true" />
-              </span>
-              <div>
-                <h2 className="font-display text-lg font-bold text-ink">Donor profile</h2>
-                <p className="text-xs text-muted">Members since {formatDate(data.account?.memberSince)}</p>
+        <Stagger className="space-y-6">
+          <section className="card overflow-hidden">
+            <div className="relative bg-gradient-to-br from-forest-900 via-forest to-emerald px-6 py-6 text-white">
+              <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-fresh/25 blur-3xl" aria-hidden="true" />
+              <div className="relative flex flex-wrap items-center gap-4">
+                <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-3xl bg-white/15 font-display text-xl font-extrabold ring-1 ring-white/30 backdrop-blur">
+                  {initials(displayName) || 'D'}
+                </span>
+                <div className="min-w-0">
+                  <h2 className="truncate font-display text-xl font-extrabold text-white">{displayName}</h2>
+                  <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-white/80">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Icon icon={faStore} className="h-3.5 w-3.5" /> {watch('donorType') || data.profile.donorType}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Icon icon={faLocationDot} className="h-3.5 w-3.5" /> {watch('area') || data.profile.area}, Karachi
+                    </span>
+                    <span>Member since {formatDate(data.account?.memberSince)}</span>
+                  </p>
+                </div>
+                <span className="ml-auto">
+                  {data.account?.emailVerified ? (
+                    <Badge tone="mint">
+                      <Icon icon={faCircleCheck} className="h-3.5 w-3.5" /> Email verified
+                    </Badge>
+                  ) : (
+                    <Badge tone="amber">Email not verified</Badge>
+                  )}
+                </span>
               </div>
             </div>
 
-            {formError ? (
-              <div className="mt-4 flex items-start gap-2 rounded-xl border border-[#F7CCCC] bg-[#FDECEC] px-3.5 py-3 text-sm text-[#B42E2E]" role="alert">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                <p>{formError}</p>
-              </div>
-            ) : null}
-
-            <form onSubmit={handleSubmit(onSubmit)} className="mt-5 space-y-5" noValidate>
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="pf-name" className="field-label">Full name</label>
-                  <input id="pf-name" {...register('name')} className={`field-input ${errors.name ? 'field-input-error' : ''}`} />
-                  {errors.name ? <p className="field-error">{errors.name.message}</p> : null}
-                </div>
-                <div>
-                  <label htmlFor="pf-type" className="field-label">Donor type</label>
-                  <select id="pf-type" {...register('donorType')} className={`field-input ${errors.donorType ? 'field-input-error' : ''}`}>
+            <form onSubmit={handleSubmit(onSubmit)} className="p-5 sm:p-6" noValidate>
+              <FormAlert message={formError} className="mb-5" />
+              <div className="space-y-5">
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <Input id="pf-name" label="Full name" icon={faUser} error={errors.name?.message} {...register('name')} />
+                  <Select id="pf-type" label="Donor type" error={errors.donorType?.message} {...register('donorType')}>
                     {DONOR_TYPES.map((type) => (
-                      <option key={type} value={type}>{type}</option>
+                      <option key={type} value={type}>
+                        {type}
+                      </option>
                     ))}
-                  </select>
-                  {errors.donorType ? <p className="field-error">{errors.donorType.message}</p> : null}
+                  </Select>
                 </div>
-              </div>
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="pf-phone" className="field-label">Mobile number</label>
-                  <input id="pf-phone" inputMode="tel" {...register('phone')} className={`field-input ${errors.phone ? 'field-input-error' : ''}`} />
-                  {errors.phone ? <p className="field-error">{errors.phone.message}</p> : null}
-                </div>
-                <div>
-                  <label htmlFor="pf-area" className="field-label">Area in Karachi</label>
-                  <select id="pf-area" {...register('area')} className={`field-input ${errors.area ? 'field-input-error' : ''}`}>
-                    <option value="" disabled>Select area</option>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <Input id="pf-phone" label="Mobile number" icon={faPhone} inputMode="tel" autoComplete="tel" error={errors.phone?.message} {...register('phone')} />
+                  <Select id="pf-area" label="Area in Karachi" error={errors.area?.message} {...register('area')}>
+                    <option value="" disabled>
+                      Select area
+                    </option>
                     {AREA_NAMES.map((name) => (
-                      <option key={name} value={name}>{name}</option>
+                      <option key={name} value={name}>
+                        {name}
+                      </option>
                     ))}
-                  </select>
-                  {errors.area ? <p className="field-error">{errors.area.message}</p> : null}
+                  </Select>
                 </div>
+                <Input
+                  id="pf-address"
+                  label="Kitchen / business address (optional)"
+                  icon={faLocationDot}
+                  autoComplete="street-address"
+                  error={errors.address?.message}
+                  hint="Private. Only shared with an organization whose request you accept."
+                  {...register('address')}
+                />
+                <Textarea
+                  id="pf-bio"
+                  label="Short bio (optional)"
+                  rows={3}
+                  className="resize-y"
+                  placeholder="Tell organizations a little about your kitchen or food business."
+                  error={errors.bio?.message}
+                  {...register('bio')}
+                />
               </div>
-              <div>
-                <label htmlFor="pf-address" className="field-label">Kitchen / business address <span className="font-normal text-muted">(optional)</span></label>
-                <input id="pf-address" {...register('address')} className={`field-input ${errors.address ? 'field-input-error' : ''}`} />
-                {errors.address ? <p className="field-error">{errors.address.message}</p> : null}
+              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-line pt-5">
+                <Button type="submit" loading={isSubmitting} disabled={!isDirty} className="min-h-11">
+                  {!isSubmitting ? <Icon icon={faFloppyDisk} className="h-4 w-4" /> : null}
+                  {isSubmitting ? 'Saving…' : 'Save profile'}
+                </Button>
+                <span className={isDirty ? 'text-xs font-semibold text-[#8A5A00]' : 'text-xs text-muted'}>
+                  {isDirty ? 'You have unsaved changes.' : 'No unsaved changes.'}
+                </span>
               </div>
-              <div>
-                <label htmlFor="pf-bio" className="field-label">Short bio <span className="font-normal text-muted">(optional)</span></label>
-                <textarea id="pf-bio" rows={3} {...register('bio')} className={`field-input resize-y ${errors.bio ? 'field-input-error' : ''}`} placeholder="Tell organizations a little about your kitchen or food business." />
-                {errors.bio ? <p className="field-error">{errors.bio.message}</p> : null}
-              </div>
-              <Button type="submit" loading={isSubmitting} disabled={!isDirty}>
-                {!isSubmitting ? <Save className="h-4 w-4" aria-hidden="true" /> : null}
-                Save profile
-              </Button>
             </form>
           </section>
 
           <ChangePasswordCard />
-        </div>
+        </Stagger>
 
-        <div className="space-y-6">
-          <section className="card p-6">
-            <h2 className="font-display text-lg font-bold text-ink">Account &amp; email</h2>
-            <dl className="mt-4 space-y-3 text-sm">
+        <Stagger className="space-y-6">
+          <SectionCard icon={faEnvelope} title="Account & email" description="Your sign-in email and verification status">
+            <dl className="space-y-4 text-sm">
               <div>
-                <dt className="text-xs font-medium uppercase tracking-wide text-muted">Email address</dt>
-                <dd className="mt-0.5 break-all font-medium text-ink">{data.account?.email}</dd>
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted">Email address</dt>
+                <dd className="mt-1 break-all font-semibold text-ink">{data.account?.email}</dd>
               </div>
               <div>
-                <dt className="text-xs font-medium uppercase tracking-wide text-muted">Email status</dt>
-                <dd className="mt-1">
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted">Email status</dt>
+                <dd className="mt-1.5">
                   {data.account?.emailVerified ? (
-                    <Badge tone="green"><BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" /> Verified</Badge>
+                    <Badge tone="green">
+                      <Icon icon={faCircleCheck} className="h-3.5 w-3.5" /> Verified
+                    </Badge>
                   ) : (
-                    <Badge tone="amber">Not verified</Badge>
+                    <Badge tone="amber">
+                      <Icon icon={faTriangleExclamation} className="h-3.5 w-3.5" /> Not verified
+                    </Badge>
                   )}
                 </dd>
               </div>
             </dl>
             {!data.account?.emailVerified ? (
-              <div className="mt-4 rounded-xl border border-[#F6E3B4] bg-[#FDF8EA] p-4">
+              <div className="mt-4 rounded-2xl border border-[#F6E3B4] bg-[#FDF8EA] p-4">
                 <p className="text-[13px] leading-relaxed text-[#7a5200]">
                   Verify your email to keep your account secure. If email delivery is not configured, a development link
                   is shown here.
                 </p>
-                <Button variant="outline" size="sm" className="mt-3" onClick={resendVerification} loading={resending}>
-                  {!resending ? <MailCheck className="h-4 w-4" aria-hidden="true" /> : null}
-                  Send verification email
+                <Button variant="outline" size="sm" className="mt-3 min-h-10" onClick={resendVerification} loading={resending}>
+                  {!resending ? <Icon icon={faEnvelope} className="h-4 w-4" /> : null}
+                  {resending ? 'Sending…' : 'Send verification email'}
                 </Button>
                 {devVerifyUrl ? (
-                  <a href={devVerifyUrl} className="link mt-3 block break-all text-[13px]">{devVerifyUrl}</a>
+                  <a href={devVerifyUrl} className="link mt-3 block break-all text-[13px]">
+                    {devVerifyUrl}
+                  </a>
                 ) : null}
               </div>
             ) : null}
-          </section>
+          </SectionCard>
 
-          <section className="card p-6">
-            <h2 className="font-display text-lg font-bold text-ink">Privacy reminder</h2>
-            <ul className="mt-3 space-y-2.5 text-[13px] leading-relaxed text-muted">
-              <li>• Public listings show only the pickup area, never your exact address.</li>
-              <li>• Your full pickup address is shared only with the organization whose request you accept.</li>
-              <li>• Your phone number is shared with the organization when you accept its request.</li>
+          <SectionCard icon={faShieldHalved} title="Privacy reminder" description="What organizations can and cannot see">
+            <ul className="space-y-3 text-[13px] leading-relaxed text-muted">
+              {[
+                'Public listings show only the pickup area, never your exact address.',
+                'Your full pickup address is shared only with the organization whose request you accept.',
+                'Your phone number is shared with the organization when you accept its request.',
+              ].map((line) => (
+                <li key={line} className="flex items-start gap-2.5">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-mint text-forest">
+                    <Icon icon={faLock} className="h-3 w-3" />
+                  </span>
+                  {line}
+                </li>
+              ))}
             </ul>
-          </section>
-        </div>
+          </SectionCard>
+        </Stagger>
       </div>
     </div>
   );

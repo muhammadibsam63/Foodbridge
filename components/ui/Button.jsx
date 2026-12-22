@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { Loader2 } from 'lucide-react';
+import { faCircleNotch } from '@fortawesome/free-solid-svg-icons';
+import Icon from './Icon';
 import { cn } from '@/utils/cn';
 
 const VARIANTS = {
@@ -44,7 +45,7 @@ export default function Button({
 
   return (
     <button type={type} className={classes} disabled={disabled || loading} {...props}>
-      {loading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
+      {loading ? <Icon icon={faCircleNotch} className="h-4 w-4 animate-spin" /> : null}
       {children}
     </button>
   );

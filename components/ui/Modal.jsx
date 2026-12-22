@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { AlertTriangle, X } from 'lucide-react';
+import { faTriangleExclamation, faXmark } from '@fortawesome/free-solid-svg-icons';
+import Icon from './Icon';
 import Button from './Button';
 import { cn } from '@/utils/cn';
 
@@ -55,7 +56,7 @@ export default function Modal({ open, onClose, title, description, children, foo
             className="rounded-lg p-1.5 text-muted transition hover:bg-canvas hover:text-ink"
             aria-label="Close dialog"
           >
-            <X className="h-5 w-5" />
+            <Icon icon={faXmark} className="h-5 w-5" />
           </button>
         </div>
         <div className="scrollbar-thin overflow-y-auto px-6 py-5">{children}</div>
@@ -97,7 +98,7 @@ export function ConfirmDialog({
     >
       {tone === 'danger' ? (
         <div className="mb-4 flex items-start gap-3 rounded-xl border border-[#F7CCCC] bg-[#FDECEC] p-3.5 text-sm text-[#8f2626]">
-          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+          <Icon icon={faTriangleExclamation} className="mt-0.5 h-5 w-5 shrink-0" />
           <p>This action is recorded in the activity log. The other party will be notified.</p>
         </div>
       ) : null}

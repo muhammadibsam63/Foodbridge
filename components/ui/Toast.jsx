@@ -1,7 +1,8 @@
 'use client';
 
 import { createContext, useCallback, useContext, useMemo, useState } from 'react';
-import { AlertCircle, CheckCircle2, Info, X } from 'lucide-react';
+import { faCircleCheck, faCircleExclamation, faCircleInfo, faXmark } from '@fortawesome/free-solid-svg-icons';
+import Icon from './Icon';
 
 const ToastContext = createContext(null);
 
@@ -12,9 +13,9 @@ export function useToast() {
 }
 
 const TONE_STYLES = {
-  success: { icon: CheckCircle2, bar: 'bg-emerald', iconColor: 'text-emerald' },
-  error: { icon: AlertCircle, bar: 'bg-danger', iconColor: 'text-danger' },
-  info: { icon: Info, bar: 'bg-forest', iconColor: 'text-forest' },
+  success: { icon: faCircleCheck, bar: 'bg-emerald', iconColor: 'text-emerald' },
+  error: { icon: faCircleExclamation, bar: 'bg-danger', iconColor: 'text-danger' },
+  info: { icon: faCircleInfo, bar: 'bg-forest', iconColor: 'text-forest' },
 };
 
 export function ToastProvider({ children }) {
@@ -58,7 +59,7 @@ export function ToastProvider({ children }) {
       >
         {toasts.map((item) => {
           const style = TONE_STYLES[item.tone] || TONE_STYLES.info;
-          const Icon = style.icon;
+          const toneIcon = style.icon;
           return (
             <div
               key={item.id}
@@ -66,7 +67,7 @@ export function ToastProvider({ children }) {
               className="pointer-events-auto relative flex w-full animate-fadeUp items-start gap-3 overflow-hidden rounded-xl border border-line bg-white p-4 pr-10 shadow-pop"
             >
               <span className={`absolute inset-y-0 left-0 w-1 ${style.bar}`} aria-hidden="true" />
-              <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${style.iconColor}`} aria-hidden="true" />
+              <Icon icon={toneIcon} className={`mt-0.5 h-5 w-5 shrink-0 ${style.iconColor}`} />
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-ink">{item.title}</p>
                 {item.message ? <p className="mt-0.5 text-sm leading-relaxed text-muted">{item.message}</p> : null}
@@ -77,7 +78,7 @@ export function ToastProvider({ children }) {
                 className="absolute right-2 top-2 rounded-lg p-1.5 text-muted transition hover:bg-canvas hover:text-ink"
                 aria-label="Dismiss notification"
               >
-                <X className="h-4 w-4" />
+                <Icon icon={faXmark} className="h-4 w-4" />
               </button>
             </div>
           );

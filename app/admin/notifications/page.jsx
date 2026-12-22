@@ -7,7 +7,7 @@ export default function AdminNotificationsPage() {
       <PageHeader
         eyebrow="Notifications"
         title="Notifications"
-        description="Verification requests, account updates and platform messages for administrators."
+        description="Verification requests, account updates and platform messages for administrators. Open a notification to jump straight to the related page."
       />
       <NotificationsList />
     </div>

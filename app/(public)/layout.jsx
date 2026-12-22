@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 export default async function PublicLayout({ children }) {
   const settings = await getSettings();
   return (
-    <div className="flex min-h-screen flex-col">
+    <div id="top" className="flex min-h-screen flex-col bg-canvas [overflow-x:clip]">
       <PublicNavbar />
       <main className="flex-1">{children}</main>
       <PublicFooter settings={settings} />

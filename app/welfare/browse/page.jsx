@@ -1,4 +1,4 @@
-import { BookOpen, ShieldAlert, UtensilsCrossed } from 'lucide-react';
+import { faBookOpen, faLocationDot, faShieldHalved, faUtensils } from '@fortawesome/free-solid-svg-icons';
 import { connectDB } from '@/lib/mongodb';
 import Donation from '@/models/Donation';
 import WelfareOrganization from '@/models/WelfareOrganization';
@@ -7,12 +7,16 @@ import { AREA_NAMES, CATEGORY_VALUES, SAFETY_DISCLAIMER } from '@/lib/constants'
 import { expireStaleDonations } from '@/lib/lifecycle';
 import { publicDonation } from '@/lib/shapes';
 import { escapeRegex } from '@/lib/api';
+import Icon from '@/components/ui/Icon';
 import PageHeader from '@/components/dashboard/PageHeader';
+import Stagger from '@/components/dashboard/Stagger';
+import { AlertBanner } from '@/components/dashboard/blocks';
 import FoodFilters from '@/components/public/FoodFilters';
 import DonationCard from '@/components/public/DonationCard';
 import PaginationLinks from '@/components/public/PaginationLinks';
 import EmptyState from '@/components/ui/EmptyState';
 import Button from '@/components/ui/Button';
+import { StatusBadge } from '@/components/ui/Badge';
 
 export const dynamic = 'force-dynamic';
 
@@ -69,64 +73,85 @@ export default async function WelfareBrowsePage({ searchParams }) {
       />
 
       {!approved ? (
-        <div className="mb-5 flex flex-col gap-3 rounded-2xl border border-[#F6E3B4] bg-[#FDF8EA] p-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-start gap-3">
-            <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#8A5A00]" aria-hidden="true" />
-            <p className="text-sm leading-relaxed text-[#7a5200]">
-              {org?.verificationStatus === 'rejected'
-                ? 'Your organization is not verified. Update your profile and resubmit it to request food.'
-                : 'Your organization is waiting for admin verification. You can browse now and request donations once you are approved.'}
-            </p>
-          </div>
-          <Button href="/welfare/profile" variant="outline" size="sm" className="shrink-0">Open organization profile</Button>
-        </div>
+        <AlertBanner
+          className="mb-5"
+          tone="amber"
+          icon={faShieldHalved}
+          title={org?.verificationStatus === 'rejected' ? 'Your organization is not verified' : 'Verification pending'}
+          action={
+            <Button href="/welfare/profile" variant="outline" size="sm" className="min-h-10">
+              Open organization profile
+            </Button>
+          }
+        >
+          {org?.verificationStatus === 'rejected'
+            ? 'Update your profile and resubmit it to request food.'
+            : 'Your organization is waiting for admin verification. You can browse now and request donations once you are approved.'}
+        </AlertBanner>
       ) : null}
 
       <FoodFilters basePath="/welfare/browse" initial={{ q, category, area, sort, minQuantity: minQuantity ? String(minQuantity) : '' }} showQuantity />
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 text-sm">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 text-sm">
         <p className="text-muted">
           <span className="num font-semibold text-ink">{total}</span> {total === 1 ? 'donation' : 'donations'} match your filters
+          {sort === 'soonest' ? ' · closing soonest first' : sort === 'newest' ? ' · newest first' : ' · largest quantity first'}
         </p>
         {org ? (
-          <p className="rounded-full border border-line bg-white px-3 py-1 text-xs text-muted">Your area: {org.area} · {org.foodTypes.length} food types handled</p>
+          <p className="chip">
+            <Icon icon={faLocationDot} className="h-3.5 w-3.5 text-emerald" />
+            Your area: {org.area} · {org.foodTypes.length} food types handled
+          </p>
         ) : null}
       </div>
 
       {donations.length ? (
-        <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <Stagger depKey={`${page}-${q}-${category}-${area}-${sort}-${minQuantity}`} className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {donations.map((donation) => {
             const existing = requestMap.get(String(donation._id));
             return (
               <div key={donation._id} className="flex flex-col">
                 <DonationCard donation={donation} href={`/welfare/browse/${donation._id}`} />
                 {existing ? (
-                  <p className="mt-2 rounded-xl border border-line bg-white px-3.5 py-2 text-center text-xs font-semibold text-muted">
-                    Your request status: <span className="text-forest">{existing.replaceAll('_', ' ')}</span>
+                  <p className="mt-2 flex min-h-10 items-center justify-center gap-2 rounded-xl border border-line bg-white px-3.5 py-2 text-center text-xs font-semibold text-muted">
+                    Your request status: <StatusBadge status={existing} />
                   </p>
                 ) : null}
               </div>
             );
           })}
-        </div>
+        </Stagger>
       ) : (
         <EmptyState
           className="mt-6"
-          icon={hasFilters ? UtensilsCrossed : BookOpen}
+          icon={hasFilters ? faUtensils : faBookOpen}
           title={hasFilters ? 'No donations match your filters' : 'No live donations right now'}
           description={
             hasFilters
               ? 'Try a wider area, another category, a lower minimum quantity or clear the filters.'
               : 'When donors list surplus food in Karachi, it appears here. Check back soon.'
           }
-          action={hasFilters ? <Button href="/welfare/browse" variant="outline">Clear all filters</Button> : <Button href="/welfare" variant="outline">Back to overview</Button>}
+          action={
+            hasFilters ? (
+              <Button href="/welfare/browse" variant="outline">
+                Clear all filters
+              </Button>
+            ) : (
+              <Button href="/welfare" variant="outline">
+                Back to overview
+              </Button>
+            )
+          }
         />
       )}
 
       <PaginationLinks className="mt-8" page={page} totalPages={totalPages} basePath="/welfare/browse" params={params} />
 
-      <p className="mt-8 rounded-2xl border border-line bg-white px-5 py-4 text-[13px] leading-relaxed text-muted">
-        <strong className="font-semibold text-ink">Food safety note:</strong> {SAFETY_DISCLAIMER}
+      <p className="mt-8 flex items-start gap-2.5 rounded-2xl border border-line bg-white px-5 py-4 text-[13px] leading-relaxed text-muted">
+        <Icon icon={faShieldHalved} className="mt-0.5 h-4 w-4 shrink-0 text-emerald" />
+        <span>
+          <strong className="font-semibold text-ink">Food safety note:</strong> {SAFETY_DISCLAIMER}
+        </span>
       </p>
     </div>
   );

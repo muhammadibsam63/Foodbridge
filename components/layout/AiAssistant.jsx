@@ -1,7 +1,17 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Bot, MessageCircle, Send, Sparkles, X } from 'lucide-react';
+import Link from 'next/link';
+import {
+  faCircleExclamation,
+  faComments,
+  faPaperPlane,
+  faRobot,
+  faRotateLeft,
+  faWandMagicSparkles,
+  faXmark,
+} from '@fortawesome/free-solid-svg-icons';
+import Icon from '@/components/ui/Icon';
 import { apiFetch } from '@/utils/api';
 import { cn } from '@/utils/cn';
 
@@ -19,9 +29,10 @@ export default function AiAssistant() {
   const [historyLoaded, setHistoryLoaded] = useState(false);
   const scrollRef = useRef(null);
   const inputRef = useRef(null);
+  const lastQuestionRef = useRef('');
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) return undefined;
     if (!historyLoaded) {
       setHistoryLoaded(true);
       fetch('/api/ai/chat', { cache: 'no-store' })
@@ -37,7 +48,14 @@ export default function AiAssistant() {
         .catch(() => {});
     }
     const timer = setTimeout(() => inputRef.current?.focus(), 150);
-    return () => clearTimeout(timer);
+    const onKey = (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('keydown', onKey);
+    };
   }, [open, historyLoaded]);
 
   useEffect(() => {
@@ -47,6 +65,7 @@ export default function AiAssistant() {
   async function send(text) {
     const content = (text ?? input).trim();
     if (!content || sending) return;
+    lastQuestionRef.current = content;
     setError('');
     setInput('');
     setMessages((items) => [...items, { role: 'user', content }]);
@@ -69,55 +88,89 @@ export default function AiAssistant() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="fixed bottom-5 right-5 z-[70] inline-flex h-14 items-center gap-2 rounded-full bg-forest px-4 text-white shadow-pop transition hover:bg-forest-800 active:scale-95 sm:pr-5"
+        className={cn(
+          'fixed bottom-5 right-5 z-[70] inline-flex h-14 items-center gap-2.5 rounded-full px-4 text-white shadow-pop transition active:scale-95 sm:pr-5',
+          open ? 'bg-ink hover:bg-forest-900' : 'bg-forest hover:bg-forest-800'
+        )}
         aria-label={open ? 'Close FoodBridge AI assistant' : 'Open FoodBridge AI assistant'}
         aria-expanded={open}
+        aria-controls="foodbridge-ai-assistant"
       >
-        {open ? <X className="h-5 w-5" /> : <MessageCircle className="h-5 w-5" />}
-        <span className="hidden text-sm font-semibold sm:inline">Ask AI</span>
+        <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-white/15">
+          <Icon icon={open ? faXmark : faComments} className="h-4 w-4" />
+          {!open ? <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-forest bg-fresh" aria-hidden="true" /> : null}
+        </span>
+        <span className="hidden text-sm font-bold sm:inline">Ask AI</span>
       </button>
 
       {open ? (
-        <div className="fixed bottom-24 right-4 z-[75] flex h-[min(560px,72vh)] w-[min(390px,calc(100vw-2rem))] animate-pop flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-pop">
-          <div className="flex items-center justify-between gap-3 bg-forest px-4 py-3.5 text-white">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15">
-                <Bot className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="text-sm font-bold">FoodBridge AI Assistant</p>
-                <p className="text-[11px] text-mint/90">Answers about donations, pickups and accounts</p>
+        <div
+          id="foodbridge-ai-assistant"
+          role="dialog"
+          aria-label="FoodBridge AI assistant"
+          className="fixed bottom-24 right-4 z-[75] flex h-[min(580px,74vh)] w-[min(400px,calc(100vw-2rem))] animate-pop flex-col overflow-hidden rounded-[26px] border border-line bg-white shadow-pop"
+        >
+          <div className="relative overflow-hidden bg-forest px-5 py-4 text-white">
+            <div className="pointer-events-none absolute -right-10 -top-14 h-32 w-32 rounded-full bg-emerald/50 blur-2xl" aria-hidden="true" />
+            <div className="relative flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/15">
+                  <Icon icon={faRobot} className="h-5 w-5" />
+                </span>
+                <div className="min-w-0">
+                  <p className="font-display text-[15px] font-extrabold leading-tight">FoodBridge AI Assistant</p>
+                  <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-mint/90">
+                    <span className="h-1.5 w-1.5 rounded-full bg-fresh" aria-hidden="true" />
+                    Answers about donations, pickups and accounts
+                  </p>
+                </div>
               </div>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition hover:bg-white/15 active:scale-95"
+                aria-label="Close assistant"
+              >
+                <Icon icon={faXmark} className="h-4 w-4" />
+              </button>
             </div>
-            <button type="button" onClick={() => setOpen(false)} className="rounded-lg p-1.5 transition hover:bg-white/15" aria-label="Close assistant">
-              <X className="h-4 w-4" />
-            </button>
           </div>
 
-          <div ref={scrollRef} className="scrollbar-thin flex-1 space-y-3 overflow-y-auto bg-canvas/60 px-4 py-4">
+          <div ref={scrollRef} className="scrollbar-thin flex-1 space-y-3.5 overflow-y-auto bg-canvas/70 px-4 py-4">
             {!configured ? (
-              <div className="rounded-xl border border-[#F6E3B4] bg-[#FDF4DF] p-3.5 text-sm leading-relaxed text-[#7a5200]">
-                The AI assistant is not configured on this server. An administrator needs to add <code className="rounded bg-white/70 px-1">OPENROUTER_API_KEY</code> or <code className="rounded bg-white/70 px-1">GEMINI_API_KEY</code>.
-                You can still read the FAQ on the home page or send a message on the Contact page.
+              <div className="rounded-2xl border border-[#F6E3B4] bg-[#FDF4DF] p-4 text-sm leading-relaxed text-[#7a5200]" role="status">
+                <p className="font-bold">The AI assistant is not available right now.</p>
+                <p className="mt-1">
+                  You can still read the{' '}
+                  <Link href="/#faq" onClick={() => setOpen(false)} className="font-semibold underline underline-offset-2">
+                    FAQ
+                  </Link>{' '}
+                  or send a message on the{' '}
+                  <Link href="/contact" onClick={() => setOpen(false)} className="font-semibold underline underline-offset-2">
+                    Contact page
+                  </Link>
+                  .
+                </p>
               </div>
             ) : null}
 
             {configured && messages.length === 0 ? (
-              <div className="flex h-full flex-col items-center justify-center px-2 text-center">
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-mint text-forest">
-                  <Sparkles className="h-5 w-5" />
+              <div className="flex h-full flex-col items-center justify-center px-2 py-6 text-center">
+                <span className="flex h-14 w-14 items-center justify-center rounded-3xl bg-mint text-forest shadow-soft">
+                  <Icon icon={faWandMagicSparkles} className="h-6 w-6" />
                 </span>
-                <p className="mt-3 text-sm font-bold text-ink">How can I help?</p>
-                <p className="mt-1 text-[13px] leading-relaxed text-muted">
+                <p className="mt-4 font-display text-base font-extrabold text-ink">How can I help?</p>
+                <p className="mt-1 max-w-[260px] text-[13px] leading-relaxed text-muted">
                   Ask about donating food, requesting donations, pickup codes or your account.
                 </p>
-                <div className="mt-4 flex flex-wrap justify-center gap-2">
+                <div className="mt-5 flex flex-wrap justify-center gap-2">
                   {SUGGESTIONS.map((s) => (
                     <button
                       key={s}
                       type="button"
                       onClick={() => send(s)}
-                      className="rounded-full border border-line bg-white px-3 py-1.5 text-xs font-medium text-ink transition hover:border-emerald/40 hover:text-forest"
+                      disabled={sending}
+                      className="rounded-full border border-line bg-white px-3.5 py-2 text-xs font-semibold text-ink shadow-soft transition hover:border-emerald/40 hover:bg-mint/50 hover:text-forest active:scale-[0.97] disabled:opacity-60"
                     >
                       {s}
                     </button>
@@ -127,11 +180,18 @@ export default function AiAssistant() {
             ) : null}
 
             {messages.map((m, i) => (
-              <div key={i} className={cn('flex', m.role === 'user' ? 'justify-end' : 'justify-start')}>
+              <div key={i} className={cn('flex items-end gap-2', m.role === 'user' ? 'justify-end' : 'justify-start')}>
+                {m.role !== 'user' ? (
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-forest text-white" aria-hidden="true">
+                    <Icon icon={faRobot} className="h-3 w-3" />
+                  </span>
+                ) : null}
                 <div
                   className={cn(
-                    'max-w-[86%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-[13.5px] leading-relaxed',
-                    m.role === 'user' ? 'rounded-br-md bg-emerald text-white' : 'rounded-bl-md border border-line bg-white text-ink shadow-soft'
+                    'max-w-[84%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-[13.5px] leading-relaxed',
+                    m.role === 'user'
+                      ? 'rounded-br-md bg-emerald text-white shadow-soft'
+                      : 'rounded-bl-md border border-line bg-white text-ink shadow-soft'
                   )}
                 >
                   {m.content}
@@ -140,8 +200,11 @@ export default function AiAssistant() {
             ))}
 
             {sending ? (
-              <div className="flex justify-start">
-                <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-line bg-white px-4 py-3 shadow-soft" aria-label="Assistant is typing">
+              <div className="flex items-end gap-2" role="status" aria-label="Assistant is typing">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-forest text-white" aria-hidden="true">
+                  <Icon icon={faRobot} className="h-3 w-3" />
+                </span>
+                <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-line bg-white px-4 py-3.5 shadow-soft">
                   <span className="h-1.5 w-1.5 animate-pulseSoft rounded-full bg-emerald" />
                   <span className="h-1.5 w-1.5 animate-pulseSoft rounded-full bg-emerald [animation-delay:150ms]" />
                   <span className="h-1.5 w-1.5 animate-pulseSoft rounded-full bg-emerald [animation-delay:300ms]" />
@@ -149,7 +212,27 @@ export default function AiAssistant() {
               </div>
             ) : null}
 
-            {error ? <p className="rounded-xl border border-[#F7CCCC] bg-[#FDECEC] px-3 py-2 text-[13px] text-[#B42E2E]">{error}</p> : null}
+            {error ? (
+              <div className="rounded-2xl border border-[#F7CCCC] bg-[#FDECEC] px-3.5 py-3 text-[13px] leading-relaxed text-[#B42E2E]" role="alert">
+                <p className="flex items-start gap-2">
+                  <Icon icon={faCircleExclamation} className="mt-0.5 h-4 w-4 shrink-0" />
+                  <span>{error}</span>
+                </p>
+                {lastQuestionRef.current && configured ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMessages((items) => items.slice(0, -1));
+                      send(lastQuestionRef.current);
+                    }}
+                    className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-[#B42E2E] shadow-soft transition hover:bg-[#FDECEC] active:scale-[0.97]"
+                  >
+                    <Icon icon={faRotateLeft} className="h-3 w-3" />
+                    Try again
+                  </button>
+                ) : null}
+              </div>
+            ) : null}
           </div>
 
           {configured ? (
@@ -173,17 +256,17 @@ export default function AiAssistant() {
                   }}
                   rows={1}
                   maxLength={1000}
-                  placeholder="Ask a question…"
-                  className="field-input max-h-28 min-h-[44px] flex-1 resize-none py-2.5"
+                  placeholder="Ask any question…"
+                  className="field-input max-h-28 min-h-[46px] flex-1 resize-none rounded-2xl py-3"
                   aria-label="Message the AI assistant"
                 />
                 <button
                   type="submit"
                   disabled={sending || !input.trim()}
-                  className="btn h-11 w-11 shrink-0 bg-emerald text-white hover:bg-forest disabled:opacity-50"
+                  className="btn h-[46px] w-[46px] shrink-0 rounded-2xl bg-emerald text-white shadow-soft transition hover:bg-forest active:scale-95 disabled:opacity-50"
                   aria-label="Send message"
                 >
-                  <Send className="h-4 w-4" />
+                  <Icon icon={faPaperPlane} className="h-4 w-4" />
                 </button>
               </div>
               <p className="mt-2 px-1 text-[11px] leading-snug text-muted">

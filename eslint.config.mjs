@@ -9,8 +9,12 @@ const compat = new FlatCompat({ baseDirectory: __dirname });
 
 const eslintConfig = [
   { ignores: ['.next/**', 'node_modules/**', 'public/**', 'scripts/**', 'next.config.mjs'] },
-  ...compat.extends('next/core-web-vitals'),
+  ...compat.extends('next/core-web-vitals').map((entry) => ({
+    ...entry,
+    files: ['**/*.{js,jsx}'],
+  })),
   {
+    files: ['**/*.{js,jsx}'],
     rules: {
       'react/no-unescaped-entities': 'off',
       '@next/next/no-img-element': 'off',

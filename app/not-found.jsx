@@ -1,4 +1,5 @@
-import { Compass } from 'lucide-react';
+import { faCompass } from '@fortawesome/free-solid-svg-icons';
+import Icon from '@/components/ui/Icon';
 import Logo from '@/components/ui/Logo';
 import Button from '@/components/ui/Button';
 
@@ -9,7 +10,7 @@ export default function NotFound() {
     <div className="flex min-h-screen flex-col items-center justify-center bg-canvas px-5 py-16 text-center">
       <Logo />
       <span className="mt-10 flex h-16 w-16 items-center justify-center rounded-3xl bg-mint text-forest">
-        <Compass className="h-8 w-8" aria-hidden="true" />
+        <Icon icon={faCompass} className="h-8 w-8" />
       </span>
       <p className="mt-6 font-display text-6xl font-extrabold tracking-tight text-forest">404</p>
       <h1 className="mt-2 font-display text-2xl font-extrabold text-ink sm:text-3xl">This page took a different route</h1>

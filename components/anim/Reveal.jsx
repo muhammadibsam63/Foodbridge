@@ -19,7 +19,8 @@ export default function Reveal({ children, className, delay = 0, y = 26, stagger
           delay,
           ease: 'power3.out',
           stagger: stagger ? 0.09 : 0,
-          scrollTrigger: { trigger: ref.current, start: 'top 88%', once: true },
+          immediateRender: false,
+          scrollTrigger: { trigger: ref.current, start: 'top 92%', once: true },
         });
       });
       return () => mm.revert();

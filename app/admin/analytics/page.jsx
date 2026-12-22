@@ -1,16 +1,36 @@
 'use client';
 
 import { useState } from 'react';
-import { AlertCircle, BarChart3, CheckCircle2, MapPin, PieChart, ShieldCheck, TrendingUp } from 'lucide-react';
+import {
+  faArrowTrendUp,
+  faChartColumn,
+  faChartPie,
+  faCircleCheck,
+  faLocationDot,
+  faShieldHalved,
+} from '@fortawesome/free-solid-svg-icons';
+import Icon from '@/components/ui/Icon';
 import { useFetch } from '@/hooks/useFetch';
-import { STATUS_META, categoryLabel, unitLabel } from '@/lib/constants';
+import { STATUS_META, categoryLabel } from '@/lib/constants';
 import { formatNumber, formatQuantity } from '@/utils/format';
 import PageHeader from '@/components/dashboard/PageHeader';
 import StatCard from '@/components/dashboard/StatCard';
 import Button from '@/components/ui/Button';
 import EmptyState from '@/components/ui/EmptyState';
 import { PageLoader } from '@/components/ui/Skeleton';
+import { Input } from '@/components/ui/primitives';
 import { CategoryDonut, DonationTrendChart, GroupedBarChart, StatusBarChart } from '@/components/charts/Charts';
+import { DialogError, ErrorCard } from '../_shared';
+
+function ChartCard({ title, subtitle, children }) {
+  return (
+    <section className="card p-5 sm:p-6">
+      <h2 className="font-display text-lg font-bold text-ink">{title}</h2>
+      <p className="mt-0.5 text-xs text-muted">{subtitle}</p>
+      {children}
+    </section>
+  );
+}
 
 export default function AdminAnalyticsPage() {
   const [from, setFrom] = useState('');
@@ -61,26 +81,22 @@ export default function AdminAnalyticsPage() {
 
       <form onSubmit={applyRange} className="card mb-6 p-4 sm:p-5" noValidate>
         <div className="flex flex-col gap-3 md:flex-row md:items-end">
-          <div className="flex-1 sm:max-w-[190px]">
-            <label htmlFor="analytics-from" className="field-label">From date</label>
-            <input id="analytics-from" type="date" value={from} max={to || undefined} onChange={(e) => { setFrom(e.target.value); setRangeError(''); }} className="field-input" />
+          <div className="w-full sm:max-w-[200px]">
+            <Input id="analytics-from" type="date" label="From date" value={from} max={to || undefined} onChange={(e) => { setFrom(e.target.value); setRangeError(''); }} />
           </div>
-          <div className="flex-1 sm:max-w-[190px]">
-            <label htmlFor="analytics-to" className="field-label">To date</label>
-            <input id="analytics-to" type="date" value={to} min={from || undefined} onChange={(e) => { setTo(e.target.value); setRangeError(''); }} className="field-input" />
+          <div className="w-full sm:max-w-[200px]">
+            <Input id="analytics-to" type="date" label="To date" value={to} min={from || undefined} onChange={(e) => { setTo(e.target.value); setRangeError(''); }} />
           </div>
           <div className="flex flex-wrap gap-2 md:ml-auto">
-            <Button type="submit">Apply range</Button>
+            <Button type="submit" loading={loading && !!hasRange}>Apply range</Button>
             {hasRange || from || to ? <Button variant="outline" onClick={clearRange}>Clear</Button> : null}
           </div>
         </div>
-        {rangeError ? (
-          <p className="mt-3 flex items-start gap-2 text-sm text-[#B42E2E]" role="alert">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> {rangeError}
-          </p>
-        ) : null}
+        <div className="mt-3">
+          <DialogError message={rangeError} />
+        </div>
         {hasRange ? (
-          <p className="mt-3 text-xs text-muted">
+          <p className="text-xs text-muted">
             Showing records created {applied.from ? `from ${applied.from}` : 'from the beginning'} {applied.to ? `to ${applied.to}` : 'to today'}.
           </p>
         ) : null}
@@ -89,33 +105,26 @@ export default function AdminAnalyticsPage() {
       {loading ? (
         <PageLoader label="Loading analytics…" />
       ) : error ? (
-        <div className="card p-10 text-center">
-          <p className="text-sm text-danger">{error}</p>
-          <Button variant="outline" className="mt-4" onClick={() => reload()}>Try again</Button>
-        </div>
+        <ErrorCard message={error} onRetry={() => reload()} />
       ) : !data ? null : (
         <>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <StatCard label="Donations listed" value={listed} icon={BarChart3} hint={hasRange ? 'Created in the selected range' : 'All non-draft donations'} />
-            <StatCard label="Completed donations" value={byStatus.completed || 0} icon={CheckCircle2} tone="forest" hint="Pickup verified and distribution recorded" />
-            <StatCard label="Completion rate" value={data.pickups?.completionRate ?? 0} suffix="%" icon={TrendingUp} tone="mint" hint="Completed out of closed donations" />
-            <StatCard label="Verified pickups" value={data.pickups?.verified ?? 0} icon={ShieldCheck} tone="white" hint="One-time codes and QR tokens used" />
+            <StatCard label="Donations listed" value={listed} icon={faChartColumn} hint={hasRange ? 'Created in the selected range' : 'All non-draft donations'} />
+            <StatCard label="Completed donations" value={byStatus.completed || 0} icon={faCircleCheck} tone="forest" hint="Pickup verified and distribution recorded" />
+            <StatCard label="Completion rate" value={data.pickups?.completionRate ?? 0} suffix="%" icon={faArrowTrendUp} tone="mint" hint="Completed out of closed donations" />
+            <StatCard label="Verified pickups" value={data.pickups?.verified ?? 0} icon={faShieldHalved} tone="white" hint="One-time codes and QR tokens used" />
           </div>
 
           <div className="mt-6 grid gap-5 lg:grid-cols-[1.25fr_0.75fr]">
-            <section className="card p-6">
-              <h2 className="font-display text-lg font-bold text-ink">Monthly donation trend</h2>
-              <p className="mt-0.5 text-xs text-muted">Donations listed and completed per month</p>
+            <ChartCard title="Monthly donation trend" subtitle="Donations listed and completed per month">
               {monthly.some((m) => m.donations > 0) ? (
                 <div className="mt-4"><DonationTrendChart data={monthly} height={300} /></div>
               ) : (
-                <EmptyState className="mt-4 border-0 bg-canvas" icon={TrendingUp} title="No donations in this range" description="No donation records were created in the selected period." />
+                <EmptyState className="mt-4 border-0 bg-canvas" icon={faArrowTrendUp} title="No donations in this range" description="No donation records were created in the selected period." />
               )}
-            </section>
+            </ChartCard>
 
-            <section className="card p-6">
-              <h2 className="font-display text-lg font-bold text-ink">Food category distribution</h2>
-              <p className="mt-0.5 text-xs text-muted">Share of donations by category</p>
+            <ChartCard title="Food category distribution" subtitle="Share of donations by category">
               {categoryData.length ? (
                 <>
                   <CategoryDonut data={categoryData} height={260} />
@@ -129,47 +138,41 @@ export default function AdminAnalyticsPage() {
                   </ul>
                 </>
               ) : (
-                <EmptyState className="mt-4 border-0 bg-canvas" icon={PieChart} title="No category data" description="Category data appears when donations exist in the selected period." />
+                <EmptyState className="mt-4 border-0 bg-canvas" icon={faChartPie} title="No category data" description="Category data appears when donations exist in the selected period." />
               )}
-            </section>
+            </ChartCard>
           </div>
 
           <div className="mt-6 grid gap-5 lg:grid-cols-2">
-            <section className="card p-6">
-              <h2 className="font-display text-lg font-bold text-ink">Donation status</h2>
-              <p className="mt-0.5 text-xs text-muted">Where donations stand right now</p>
+            <ChartCard title="Donation status" subtitle="Where donations stand right now">
               {statusData.length ? (
                 <div className="mt-4"><StatusBarChart data={statusData} height={Math.max(240, statusData.length * 36 + 40)} /></div>
               ) : (
-                <EmptyState className="mt-4 border-0 bg-canvas" icon={BarChart3} title="No status data" description="Status data appears when donations exist in the selected period." />
+                <EmptyState className="mt-4 border-0 bg-canvas" icon={faChartColumn} title="No status data" description="Status data appears when donations exist in the selected period." />
               )}
-            </section>
+            </ChartCard>
 
-            <section className="card p-6">
-              <h2 className="font-display text-lg font-bold text-ink">Organization activity</h2>
-              <p className="mt-0.5 text-xs text-muted">Approved requests and completed pickups for the most active organizations</p>
+            <ChartCard title="Organization activity" subtitle="Approved requests and completed pickups for the most active organizations">
               {topOrganizations.length ? (
                 <>
-                  <div className="mt-4">
-                    <GroupedBarChart data={topOrganizations} height={280} />
-                  </div>
+                  <div className="mt-4"><GroupedBarChart data={topOrganizations} height={280} /></div>
                   <div className="mt-4 overflow-x-auto">
-                    <table className="w-full min-w-[380px] text-left text-[13px]">
+                    <table className="w-full min-w-[380px] border-collapse">
                       <thead>
-                        <tr className="border-b border-line text-xs uppercase tracking-wide text-muted">
-                          <th className="py-2 pr-3 font-semibold">Organization</th>
-                          <th className="py-2 pr-3 font-semibold">Approved</th>
-                          <th className="py-2 pr-3 font-semibold">Completed</th>
-                          <th className="py-2 text-right font-semibold">Quantity</th>
+                        <tr className="border-b border-line">
+                          <th className="table-th !px-2">Organization</th>
+                          <th className="table-th !px-2">Approved</th>
+                          <th className="table-th !px-2">Completed</th>
+                          <th className="table-th !px-2 text-right">Quantity</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-line">
                         {topOrganizations.map((org) => (
-                          <tr key={org.name}>
-                            <td className="py-2 pr-3 font-medium text-ink">{org.name}</td>
-                            <td className="num py-2 pr-3 text-muted">{org.approved}</td>
-                            <td className="num py-2 pr-3 font-semibold text-forest">{org.completed}</td>
-                            <td className="num py-2 text-right text-muted">{formatQuantity(org.quantity, '')}</td>
+                          <tr key={org.name} className="transition hover:bg-soft/50">
+                            <td className="table-td !px-2 !py-2.5 font-medium text-ink">{org.name}</td>
+                            <td className="table-td num !px-2 !py-2.5 text-muted">{org.approved}</td>
+                            <td className="table-td num !px-2 !py-2.5 font-semibold text-forest">{org.completed}</td>
+                            <td className="table-td num !px-2 !py-2.5 text-right text-muted">{formatQuantity(org.quantity, '')}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -177,45 +180,45 @@ export default function AdminAnalyticsPage() {
                   </div>
                 </>
               ) : (
-                <EmptyState className="mt-4 border-0 bg-canvas" icon={BarChart3} title="No organization activity yet" description="Organization activity appears after donors approve requests." />
+                <EmptyState className="mt-4 border-0 bg-canvas" icon={faChartColumn} title="No organization activity yet" description="Organization activity appears after donors approve requests." />
               )}
-            </section>
+            </ChartCard>
           </div>
 
           <section className="card mt-6 overflow-hidden">
-            <div className="flex items-center gap-2 border-b border-line px-5 py-4">
-              <MapPin className="h-[18px] w-[18px] text-emerald" aria-hidden="true" />
+            <div className="flex items-center gap-2.5 border-b border-line px-5 py-4">
+              <span className="icon-tile !h-9 !w-9 !rounded-xl"><Icon icon={faLocationDot} className="h-4 w-4" /></span>
               <h2 className="font-display text-lg font-bold text-ink">Donation activity by area</h2>
             </div>
             {areaData.length ? (
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[560px] text-left text-sm">
+                <table className="w-full min-w-[560px] border-collapse">
                   <thead>
-                    <tr className="border-b border-line bg-canvas/70 text-xs uppercase tracking-wide text-muted">
-                      <th className="px-5 py-3 font-semibold">Area</th>
-                      <th className="px-4 py-3 font-semibold">Donations listed</th>
-                      <th className="px-4 py-3 font-semibold">Completed</th>
-                      <th className="px-4 py-3 font-semibold">Completion</th>
-                      <th className="px-5 py-3 text-right font-semibold">Quantity listed</th>
+                    <tr className="border-b border-line bg-soft/70">
+                      <th className="table-th">Area</th>
+                      <th className="table-th">Donations listed</th>
+                      <th className="table-th">Completed</th>
+                      <th className="table-th">Completion</th>
+                      <th className="table-th text-right">Quantity listed</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-line">
                     {areaData.map((area) => {
                       const rate = area.donations ? Math.round((area.completed / area.donations) * 100) : 0;
                       return (
-                        <tr key={area.area} className="transition hover:bg-canvas/50">
-                          <td className="px-5 py-3 font-medium text-ink">{area.area}</td>
-                          <td className="num px-4 py-3 text-ink/85">{formatNumber(area.donations)}</td>
-                          <td className="num px-4 py-3 font-semibold text-forest">{formatNumber(area.completed)}</td>
-                          <td className="px-4 py-3">
+                        <tr key={area.area} className="transition hover:bg-soft/50">
+                          <td className="table-td font-medium text-ink">{area.area}</td>
+                          <td className="table-td num text-ink/85">{formatNumber(area.donations)}</td>
+                          <td className="table-td num font-semibold text-forest">{formatNumber(area.completed)}</td>
+                          <td className="table-td">
                             <div className="flex items-center gap-2">
-                              <div className="h-1.5 w-24 overflow-hidden rounded-full bg-canvas">
-                                <div className="h-full rounded-full bg-emerald" style={{ width: `${rate}%` }} />
+                              <div className="h-1.5 w-24 overflow-hidden rounded-full bg-soft">
+                                <div className="h-full rounded-full bg-gradient-to-r from-emerald to-fresh" style={{ width: `${rate}%` }} />
                               </div>
                               <span className="num text-xs font-semibold text-muted">{rate}%</span>
                             </div>
                           </td>
-                          <td className="num px-5 py-3 text-right text-ink/85">{formatQuantity(area.quantity, '')}</td>
+                          <td className="table-td num text-right text-ink/85">{formatQuantity(area.quantity, '')}</td>
                         </tr>
                       );
                     })}
