@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import { faInstagram, faWhatsapp } from '@fortawesome/free-brands-svg-icons';
-import { faArrowUpRightFromSquare, faEnvelope } from '@fortawesome/free-solid-svg-icons';
+import { faArrowUpRightFromSquare, faEnvelope, faStar } from '@fortawesome/free-solid-svg-icons';
 import Icon from '@/components/ui/Icon';
 import { LogoMark } from '@/components/ui/Logo';
-import BackToTopButton from '@/components/layout/BackToTopButton';
+import { SITE_CONFIG } from '@/lib/siteConfig';
 
 const PLATFORM_LINKS = [
   { href: '/', label: 'Home' },
@@ -107,7 +107,7 @@ function FooterNav({ label, links }) {
 }
 
 export default function PublicFooter() {
-  const year = new Date().getFullYear();
+  const { developer } = SITE_CONFIG;
 
   return (
     <footer className="relative overflow-hidden bg-forest-900 text-emerald-50/80">
@@ -214,6 +214,45 @@ export default function PublicFooter() {
               ))}
             </ul>
 
+            {/* Developer credit */}
+            <div className="mt-6 border-t border-white/10 pt-6">
+              {developer.portfolioUrl ? (
+                <a
+                  href={developer.portfolioUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block"
+                >
+                  <span className="inline-flex w-full flex-col items-center gap-1.5 text-center">
+                    <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-emerald-50/60">
+                      {developer.credit.toUpperCase()}
+                      <Icon icon={faStar} className="h-3 w-3 text-mint" />
+                    </span>
+                    <span className="relative font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                      {developer.name}
+                      <span className="absolute -bottom-1 left-0 h-0.5 w-full origin-left scale-x-0 bg-gradient-to-r from-mint via-emerald to-mint transition-transform duration-500 group-hover:scale-x-100" aria-hidden="true" />
+                    </span>
+                    <span className="text-sm font-semibold tracking-wide text-mint">{developer.role}</span>
+                    <span className="mt-1 text-xs font-medium italic text-emerald-50/70">{developer.tagline}</span>
+                  </span>
+                </a>
+              ) : (
+                <div className="group block">
+                  <span className="inline-flex w-full flex-col items-center gap-1.5 text-center">
+                    <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-emerald-50/60">
+                      {developer.credit.toUpperCase()}
+                      <Icon icon={faStar} className="h-3 w-3 text-mint" />
+                    </span>
+                    <span className="relative font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                      {developer.name}
+                    </span>
+                    <span className="text-sm font-semibold tracking-wide text-mint">{developer.role}</span>
+                    <span className="mt-1 text-xs font-medium italic text-emerald-50/70">{developer.tagline}</span>
+                  </span>
+                </div>
+              )}
+            </div>
+
             <a
               href="https://wa.me/923228742404"
               target="_blank"
@@ -229,29 +268,6 @@ export default function PublicFooter() {
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="relative flex flex-col items-center gap-4 border-t border-white/10 py-7 text-center text-xs text-emerald-50/60 md:flex-row md:justify-between md:text-left">
-          <p>
-            © {year} <span className="font-semibold text-emerald-50/85">FoodBridge</span>. All rights reserved.
-          </p>
-
-          <p className="text-[13px] text-emerald-50/70">
-            Crafted with purpose by{' '}
-            <span className="relative inline-block whitespace-nowrap px-0.5 font-serif text-[17px] font-semibold italic tracking-wide text-transparent">
-              <span className="bg-gradient-to-r from-mint via-white to-fresh bg-clip-text">Md. Ibsam</span>
-              <svg
-                className="absolute -bottom-1 left-0 h-[5px] w-full text-fresh/80"
-                viewBox="0 0 100 6"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <path d="M1 4.5 C 30 1, 70 1, 99 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-              </svg>
-            </span>
-          </p>
-
-          <BackToTopButton />
-        </div>
       </div>
     </footer>
   );
