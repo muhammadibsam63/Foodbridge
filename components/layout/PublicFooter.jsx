@@ -5,7 +5,6 @@ import Icon from '@/components/ui/Icon';
 import { LogoMark } from '@/components/ui/Logo';
 import BackToTopButton from '@/components/layout/BackToTopButton';
 import Reveal from '@/components/anim/Reveal';
-import { InstallButton } from '@/components/pwa/InstallApp';
 
 const PLATFORM_LINKS = [
   { href: '/', label: 'Home' },
@@ -213,9 +212,6 @@ export default function PublicFooter() {
               ))}
             </ul>
 
-            <div className="mt-7">
-              <InstallButton />
-            </div>
           </div>
 
           <FooterNav label="Platform" links={PLATFORM_LINKS} />
