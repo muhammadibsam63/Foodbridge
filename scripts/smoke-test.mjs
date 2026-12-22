@@ -104,12 +104,12 @@ async function main() {
   check('Login validation rejects a bad email', badFormat.status === 422, `status ${badFormat.status}`);
   check('Validation error returns field messages', !!badFormat.data?.fields?.email);
 
-  const badPassword = await anon.req('POST', '/api/auth/login', { email: 'donor@gmail.com', password: 'WrongPassword1' });
+  const badPassword = await anon.req('POST', '/api/auth/login', { email: 'donar@gmail.com', password: 'WrongPassword1' });
   check('Wrong password returns 401 with a generic message', badPassword.status === 401 && /Incorrect email or password/.test(badPassword.data?.error || ''));
 
   const adminLogin = await admin.req('POST', '/api/auth/login', { email: 'muhammadibsam321@gmail.com', password: 'ibsam321' });
   check('Admin login works', adminLogin.status === 200 && adminLogin.data?.user?.role === 'admin' && adminLogin.data?.redirectTo === '/admin');
-  const donorLogin = await donor.req('POST', '/api/auth/login', { email: 'donor@gmail.com', password: 'donor321' });
+  const donorLogin = await donor.req('POST', '/api/auth/login', { email: 'donar@gmail.com', password: 'donor321' });
   check('Donor login works', donorLogin.status === 200 && donorLogin.data?.user?.role === 'donor');
   const welfareLogin = await welfare.req('POST', '/api/auth/login', { email: 'welfareorganization@gmail.com', password: 'welfareorganization321' });
   check('Approved welfare login works', welfareLogin.status === 200 && welfareLogin.data?.user?.role === 'welfare');
@@ -117,7 +117,7 @@ async function main() {
   check('Pending welfare login works', pendingLogin.status === 200);
 
   const me = await donor.req('GET', '/api/auth/me');
-  check('Session cookie keeps the donor signed in', me.status === 200 && me.data?.user?.email === 'donor@gmail.com');
+  check('Session cookie keeps the donor signed in', me.status === 200 && me.data?.user?.email === 'donar@gmail.com');
 
   check('Donor cannot call admin API (server-side RBAC)', (await donor.req('GET', '/api/admin/summary')).status === 403);
   check('Welfare cannot call admin API', (await welfare.req('GET', '/api/admin/summary')).status === 403);

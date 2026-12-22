@@ -1,7 +1,7 @@
 # FOODBRIDGE — Architecture
 
 **Product:** FOODBRIDGE — AI-powered food donation and welfare management platform for Karachi
-**Live:** https://foodbridge-karachi.vercel.app (previous domain foodbridge-ten-eta.vercel.app also works)
+**Live:** https://foodbridge-ten-eta.vercel.app
 **Repository:** https://github.com/muhammadibsam63/Foodbridge
 
 This document describes the system as implemented in this repository.
@@ -264,7 +264,7 @@ Names and purpose only — values live in Vercel environment settings / local `.
 ## 13. Deployment
 
 - **Hosting:** Vercel, Git-linked to `main` of this repository; pushes to `main` auto-deploy to production.
-- **Production domain:** https://foodbridge-karachi.vercel.app (foodbridge-ten-eta.vercel.app also attached).
+- **Production domain:** https://foodbridge-ten-eta.vercel.app.
 - **Database:** MongoDB Atlas, database `foodbridge`, accessed by a least-privilege database user with read/write on that database only.
 - **Configuration:** all secrets are Vercel environment variables (Production + Preview); nothing secret is committed.
 - **Scripts:** `npm run dev`, `npm run build`, `npm run lint`, `npm run seed`, `npm run db:check`, `npm run test:smoke`.

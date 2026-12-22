@@ -2,7 +2,7 @@
 
 **Product:** FOODBRIDGE — AI-powered food donation and welfare management platform for Karachi, Pakistan
 **Tagline:** Rescue Food. Reduce Waste. Feed Hope.
-**Live:** https://foodbridge-karachi.vercel.app
+**Live:** https://foodbridge-ten-eta.vercel.app
 **Repository:** https://github.com/muhammadibsam63/Foodbridge
 **Status:** Live hackathon/demo build (December 2026)
 

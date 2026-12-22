@@ -74,7 +74,7 @@ All of these accounts come from `npm run seed` and are **sample data, not real p
 | Role | Email | Password | What to try |
 | --- | --- | --- | --- |
 | Admin | `muhammadibsam321@gmail.com` | `ibsam321` | Verification queue, analytics, AI insights, reports, activity log, settings. |
-| Donor (restaurant) | `donor@gmail.com` | `donor321` | Has live listings, incoming pending requests, a **ready-for-pickup donation with an active one-time code and QR**, and history. |
+| Donor (restaurant) | `donar@gmail.com` | `donor321` | Has live listings, incoming pending requests, a **ready-for-pickup donation with an active one-time code and QR**, and history. |
 | Donor (bakery) | `donor2@foodbridge.pk` | `donor321` | Has an accepted donation waiting to be marked ready and a picked-up donation waiting for distribution. |
 | Donor (household) | `donor3@foodbridge.pk` | `donor321` | Has a pending request on a ration-pack donation. |
 | Donor (suspended) | `donor4@foodbridge.pk` | `donor321` | Shows how a suspended account is blocked at login. |
@@ -85,7 +85,7 @@ All of these accounts come from `npm run seed` and are **sample data, not real p
 
 Seeded demo helpers:
 
-- A **ready-for-pickup** donation for `donor@gmail.com` → open **Pickup Status** to see the 6-digit code and QR code. Log in as `welfareorganization@gmail.com` → **Pickup Management / Pickup Verification** to verify it.
+- A **ready-for-pickup** donation for `donar@gmail.com` → open **Pickup Status** to see the 6-digit code and QR code. Log in as `welfareorganization@gmail.com` → **Pickup Management / Pickup Verification** to verify it.
 - A **picked-up** donation for `welfareorganization@gmail.com` → open **Distribution History** to record the distribution.
 - A **pending organization** for the admin → **Organization Verification**.
 - Donations spread over the last six months → **Impact**, **Admin Analytics**, **AI Insights**.
@@ -183,7 +183,7 @@ Guardrails: the model only explains numbers given to it, never certifies food as
 
 1. **Problem**: Karachi produces large amounts of surplus food while many families lack reliable meals.
 2. **Home page**: point out live impact numbers (from MongoDB) and the featured donations.
-3. **Donor**: log in as `donor@gmail.com` → **Overview** → **Add Food Donation**. Fill the form, click **Generate with AI** (needs `OPENROUTER_API_KEY` or `GEMINI_API_KEY`), review and edit the description, run **AI safety check**, publish. Show **Smart matching** on the donation details page.
+3. **Donor**: log in as `donar@gmail.com` → **Overview** → **Add Food Donation**. Fill the form, click **Generate with AI** (needs `OPENROUTER_API_KEY` or `GEMINI_API_KEY`), review and edit the description, run **AI safety check**, publish. Show **Smart matching** on the donation details page.
 4. **Welfare organization**: log in as `welfareorganization@gmail.com` → **Browse Available Food** → open the new donation → send a request.
 5. **Donor**: **Incoming Requests** → approve the request. Mention that other pending requests are closed automatically.
 6. **Pickup**: as the donor open **Pickup Status** → **Mark ready** → show the 6-digit code and QR. Log in as the organization → **Pickup Verification** → enter the code → success. Show that a second attempt is rejected.
