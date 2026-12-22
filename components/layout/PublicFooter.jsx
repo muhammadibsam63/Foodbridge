@@ -3,9 +3,7 @@
 import { useRef } from 'react';
 import Link from 'next/link';
 import {
-  faArrowUp,
   faEnvelope,
-  faHandHoldingHeart,
   faQrcode,
   faShieldHalved,
   faStar,
@@ -56,7 +54,7 @@ function FooterLink({ href, children }) {
 export default function PublicFooter() {
   const root = useRef(null);
   const config = SITE_CONFIG;
-  const { contact, developer, footer } = config;
+  const { contact, developer } = config;
 
   useGSAP(
     () => {
@@ -76,13 +74,6 @@ export default function PublicFooter() {
           duration: 0.8,
           ease: 'power3.out',
           scrollTrigger: { trigger: '.fb-footer-sig', start: 'top 90%' },
-        });
-        gsap.from('.fb-footer-bar', {
-          y: 16,
-          opacity: 0,
-          duration: 0.6,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: '.fb-footer-bar', start: 'top 95%' },
         });
       });
       return () => mm.revert();
@@ -225,38 +216,17 @@ export default function PublicFooter() {
                 </a>
               </li>
             </ul>
-          </div>
-        </div>
 
-        {/* Developer signature */}
-        <div className="border-t border-white/10 py-10">
-          {developer.portfolioUrl ? (
-            <a href={developer.portfolioUrl} target="_blank" rel="noopener noreferrer" className="group block">
-              {signatureInner}
-            </a>
-          ) : (
-            <div className="group block">{signatureInner}</div>
-          )}
-        </div>
-
-        {/* Bottom bar */}
-        <div className="fb-footer-bar flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 text-xs text-emerald-50/60 sm:flex-row">
-          <p>© {footer.copyrightYear} FoodBridge. All rights reserved.</p>
-          <p className="hidden md:block">{footer.bottomCenter}</p>
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:justify-end">
-            <Link href="/privacy" className="transition hover:text-white">
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="transition hover:text-white">
-              Terms &amp; Conditions
-            </Link>
-            <a
-              href="#top"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 font-semibold text-emerald-50/80 transition hover:border-white/30 hover:text-white"
-            >
-              <Icon icon={faArrowUp} className="h-3 w-3" />
-              Back to top
-            </a>
+            {/* Developer credit */}
+            <div className="mt-6 border-t border-white/10 pt-6">
+              {developer.portfolioUrl ? (
+                <a href={developer.portfolioUrl} target="_blank" rel="noopener noreferrer" className="group block">
+                  {signatureInner}
+                </a>
+              ) : (
+                <div className="group block">{signatureInner}</div>
+              )}
+            </div>
           </div>
         </div>
       </div>
