@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  h1, h2, h3, h4, h5 {
+    @apply font-display tracking-tight text-ink;
+  }
+  ::selection {
+    @apply bg-mint text-forest;
+  }
+  :focus-visible {
+    outline: 2px solid #138a52;
+    outline-offset: 2px;
+  }
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+  .field-input {
+    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-[15px] text-ink shadow-soft transition placeholder:text-muted/60 hover:border-emerald-200 focus:border-emerald focus:outline-none focus:ring-4 focus:ring-emerald/10 disabled:cursor-not-allowed disabled:bg-canvas disabled:text-muted;
+  }
+  .field-input-error {
+    @apply border-danger/70 hover:border-danger focus:border-danger focus:ring-danger/10;
+  }
+  .field-error {
+    @apply mt-1.5 text-[13px] font-medium text-danger;
+  }
+  .field-hint {
+    @apply mt-1.5 text-[13px] leading-relaxed text-muted;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-white shadow-card;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold;
+  }
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-xl font-semibold transition duration-150 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .table-th {
+    @apply whitespace-nowrap px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-muted;
+  }
+  .table-td {
+    @apply px-4 py-3.5 align-middle text-sm;
+  }
+  .skeleton {
+    @apply relative overflow-hidden rounded-lg bg-emerald-50;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+    animation: shimmer 1.4s infinite;
+  }
+  .link {
+    @apply font-semibold text-emerald underline-offset-4 hover:text-forest hover:underline;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-emerald;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #cfe3d8 transparent;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-pop {
+  animation: popIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes quizFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-backdrop {
+  animation: quizFade 0.2s ease-out both;
+}
+
+/* Leaflet map container: keep map layers below sticky UI. */
+.fb-map {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  background: #e9f3ee;
+}
+.fb-map .leaflet-control-attribution {
+  font-size: 10px;
+  background: rgba(255, 255, 255, 0.8);
+}
+.fb-map-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: #075b39;
+  color: #ffffff;
+  border: 3px solid #ffffff;
+  box-shadow: 0 6px 16px rgba(7, 91, 57, 0.35);
+  font-size: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
