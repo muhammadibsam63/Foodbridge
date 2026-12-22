@@ -40,8 +40,8 @@ const DEMO_ACCOUNTS = [
     role: 'donor',
     label: 'Donor',
     description: 'List surplus food & approve requests',
-    email: 'donor@foodbridge.local',
-    password: 'Donor-5857c594!',
+    email: 'donor@foodbridge.pk',
+    password: 'Donor@1234',
     icon: HeartHandshake,
     iconClasses: 'bg-emerald text-white shadow-[0_8px_20px_-8px_rgba(19,138,82,0.8)]',
     hoverClasses: 'hover:border-emerald/50 hover:shadow-[0_16px_36px_-18px_rgba(19,138,82,0.5)]',
@@ -50,8 +50,8 @@ const DEMO_ACCOUNTS = [
     role: 'welfare',
     label: 'Welfare Organization',
     description: 'Request food & manage pickups',
-    email: 'welfare@foodbridge.local',
-    password: 'Welfare-f057d3fc!',
+    email: 'org@foodbridge.pk',
+    password: 'Welfare@1234',
     icon: Building2,
     iconClasses: 'bg-[#E5A000] text-white shadow-[0_8px_20px_-8px_rgba(229,160,0,0.8)]',
     hoverClasses: 'hover:border-[#E5A000]/60 hover:shadow-[0_16px_36px_-18px_rgba(229,160,0,0.55)]',
@@ -180,7 +180,7 @@ export default function LoginForm({ next = '' }) {
 
           <div>
             <label htmlFor="login-email" className="field-label">
-              Email address
+              Email or username
             </label>
             <div className="relative">
               <Mail
@@ -189,9 +189,9 @@ export default function LoginForm({ next = '' }) {
               />
               <input
                 id="login-email"
-                type="email"
-                autoComplete="email"
-                placeholder="you@example.com"
+                type="text"
+                autoComplete="username"
+                placeholder="you@example.com or username"
                 disabled={busy}
                 {...register('email')}
                 className={`field-input h-[52px] rounded-2xl pl-11 pr-4 text-[15px] ${errors.email ? 'field-input-error' : ''}`}

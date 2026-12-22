@@ -188,7 +188,7 @@ Guardrails: the model only explains numbers given to it, never certifies food as
 5. **Donor**: **Incoming Requests** → approve the request. Mention that other pending requests are closed automatically.
 6. **Pickup**: as the donor open **Pickup Status** → **Mark ready** → show the 6-digit code and QR. Log in as the organization → **Pickup Verification** → enter the code → success. Show that a second attempt is rejected.
 7. **Distribution**: as the organization open **Distribution History** → **Record distribution** → the donation becomes **Completed**.
-8. **Admin**: log in as `muhammadibsam321@gmail.com` → **Overview** → **Organization Verification** (approve or reject `Rehmat Food Bank`) → **Analytics** → **Reports** (download a CSV) → **AI Insights** → **Activity Logs**.
+8. **Admin**: log in as `muhammadibsam321@gmail.com` (or username `muhammadibsam321`) → **Overview** → **Organization Verification** (approve or reject `Rehmat Food Bank`) → **Analytics** → **Reports** (download a CSV) → **AI Insights** → **Activity Logs**.
 9. **Social impact**: open the public **Impact** page and show the updated numbers.
 
 If no AI key is configured, steps that use AI show a clear "AI not configured" state instead of failing silently.

@@ -11,7 +11,8 @@ const userSchema = new mongoose.Schema(
       lowercase: true,
       trim: true,
       maxlength: 160,
-      match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Enter a valid email address.'],
+      // Email address or simple username (usernames are allowed for accounts such as the admin login).
+      match: [/^([^\s@]+@[^\s@]+\.[^\s@]+|[a-z0-9][a-z0-9._-]{2,59})$/, 'Enter a valid email address or username.'],
     },
     passwordHash: { type: String, required: true, select: false },
     role: { type: String, enum: Object.values(ROLES), required: true, index: true },

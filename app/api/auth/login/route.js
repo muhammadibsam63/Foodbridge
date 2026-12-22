@@ -22,8 +22,15 @@ export async function POST(req) {
     if (emailLimited) return emailLimited;
 
     await connectDB();
-    const user = await User.findOne({ email }).select('+passwordHash');
     const generic = 'Incorrect email or password.';
+    let user = await User.findOne({ email }).select('+passwordHash');
+    // A simple username can be used instead of the full email address
+    // (for example "muhammadibsam321" for "muhammadibsam321@gmail.com").
+    if (!user && !email.includes('@')) {
+      const pattern = new RegExp(`^${email.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}@`);
+      const matches = await User.find({ email: pattern }).select('+passwordHash').limit(2);
+      if (matches.length === 1) user = matches[0];
+    }
 
     if (!user) return fail(generic, 401);
     if (user.status === 'suspended') {
