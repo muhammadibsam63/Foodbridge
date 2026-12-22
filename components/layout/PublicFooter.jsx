@@ -1,17 +1,21 @@
+'use client';
+
+import { useRef } from 'react';
 import Link from 'next/link';
 import {
   faArrowUp,
-  faClock,
   faEnvelope,
   faHandHoldingHeart,
-  faLocationDot,
-  faPhone,
   faQrcode,
   faShieldHalved,
+  faStar,
   faWandMagicSparkles,
 } from '@fortawesome/free-solid-svg-icons';
+import { faInstagram, faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import Icon from '@/components/ui/Icon';
 import { LogoMark } from '@/components/ui/Logo';
+import { SITE_CONFIG, whatsappLink } from '@/lib/siteConfig';
+import { gsap, useGSAP } from '@/components/anim/gsap';
 
 const PLATFORM_LINKS = [
   { href: '/', label: 'Home' },
@@ -32,10 +36,9 @@ const ACTION_LINKS = [
 ];
 
 const TRUST_POINTS = [
-  { icon: faShieldHalved, text: 'Admin-verified welfare organizations' },
-  { icon: faQrcode, text: 'One-time pickup codes and QR' },
-  { icon: faWandMagicSparkles, text: 'AI-assisted, human-approved' },
-  { icon: faHandHoldingHeart, text: 'Free for donors and organizations' },
+  { icon: faShieldHalved, text: 'Verified welfare organizations' },
+  { icon: faQrcode, text: 'One-time pickup codes' },
+  { icon: faWandMagicSparkles, text: 'AI-assisted matching' },
 ];
 
 function FooterLink({ href, children }) {
@@ -50,39 +53,75 @@ function FooterLink({ href, children }) {
   );
 }
 
-export default function PublicFooter({ settings }) {
-  const contact = settings || {};
-  const contactRows = [
-    contact.contactEmail
-      ? { icon: faEnvelope, label: 'Email', value: contact.contactEmail, href: `mailto:${contact.contactEmail}` }
-      : null,
-    contact.contactPhone
-      ? { icon: faPhone, label: 'Phone', value: contact.contactPhone, href: `tel:${String(contact.contactPhone).replace(/[^+\d]/g, '')}` }
-      : null,
-    contact.officeAddress ? { icon: faLocationDot, label: 'Office', value: contact.officeAddress } : null,
-    contact.supportHours ? { icon: faClock, label: 'Support hours', value: contact.supportHours } : null,
-  ].filter(Boolean);
+export default function PublicFooter() {
+  const root = useRef(null);
+  const config = SITE_CONFIG;
+  const { contact, developer, footer } = config;
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('.fb-footer-col', {
+          y: 28,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.12,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: root.current, start: 'top 85%' },
+        });
+        gsap.from('.fb-footer-sig', {
+          y: 20,
+          opacity: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: '.fb-footer-sig', start: 'top 90%' },
+        });
+        gsap.from('.fb-footer-bar', {
+          y: 16,
+          opacity: 0,
+          duration: 0.6,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: '.fb-footer-bar', start: 'top 95%' },
+        });
+      });
+      return () => mm.revert();
+    },
+    { scope: root }
+  );
+
+  const signatureInner = (
+    <span className="fb-footer-sig inline-flex flex-col items-center gap-1.5 text-center">
+      <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-emerald-50/60">
+        <Icon icon={faStar} className="h-3 w-3 text-mint" />
+        {developer.credit}
+        <Icon icon={faStar} className="h-3 w-3 text-mint" />
+      </span>
+      <span className="relative font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        {developer.name}
+        <span className="absolute -bottom-1 left-0 h-0.5 w-full origin-left scale-x-0 bg-gradient-to-r from-mint via-emerald to-mint transition-transform duration-500 group-hover:scale-x-100" aria-hidden="true" />
+      </span>
+      <span className="text-sm font-semibold tracking-wide text-mint">{developer.role}</span>
+      <span className="mt-1 text-xs font-medium italic text-emerald-50/70">{developer.tagline}</span>
+    </span>
+  );
 
   return (
-    <footer className="relative overflow-hidden bg-forest-900 text-emerald-50/80">
+    <footer ref={root} className="relative overflow-hidden bg-[#064E3B] text-emerald-50/80">
       <div
-        className="pointer-events-none absolute inset-0 opacity-30"
-        style={{ backgroundImage: 'radial-gradient(rgba(232,247,239,0.14) 1px, transparent 1px)', backgroundSize: '26px 26px' }}
+        className="pointer-events-none absolute inset-0 opacity-25"
+        style={{ backgroundImage: 'radial-gradient(rgba(232,247,239,0.16) 1px, transparent 1px)', backgroundSize: '26px 26px' }}
         aria-hidden="true"
       />
-      <div className="pointer-events-none absolute -right-32 -top-40 h-96 w-96 rounded-full bg-emerald/25 blur-3xl" aria-hidden="true" />
-      <p
-        className="pointer-events-none absolute -bottom-7 left-0 select-none whitespace-nowrap font-display text-[19vw] font-extrabold leading-none tracking-tight text-white/[0.035] lg:text-[220px]"
-        aria-hidden="true"
-      >
-        FoodBridge
-      </p>
+      <div className="pointer-events-none absolute -right-32 -top-40 h-96 w-96 rounded-full bg-emerald/20 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-fresh/15 blur-3xl" aria-hidden="true" />
 
       <div className="container-x relative">
         <div className="grid gap-12 py-14 sm:py-16 lg:grid-cols-[1.35fr_0.8fr_0.95fr_1.15fr] lg:gap-10">
-          <div className="min-w-0">
-            <Link href="/" className="inline-flex items-center gap-2.5 rounded-xl" aria-label="FoodBridge home">
-              <LogoMark className="h-11 w-11" />
+          {/* Brand */}
+          <div className="fb-footer-col min-w-0">
+            <Link href="/" className="group inline-flex items-center gap-2.5 rounded-xl" aria-label="FoodBridge home">
+              <LogoMark className="h-11 w-11 transition-transform duration-300 group-hover:-rotate-3" />
               <span className="font-display text-[22px] font-extrabold tracking-tight text-white">
                 Food<span className="text-mint">Bridge</span>
               </span>
@@ -107,7 +146,8 @@ export default function PublicFooter({ settings }) {
             </p>
           </div>
 
-          <nav aria-label="Platform">
+          {/* Platform */}
+          <nav className="fb-footer-col" aria-label="Platform">
             <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-white">Platform</h3>
             <ul className="mt-5 space-y-3">
               {PLATFORM_LINKS.map((link) => (
@@ -118,7 +158,8 @@ export default function PublicFooter({ settings }) {
             </ul>
           </nav>
 
-          <nav aria-label="Get involved">
+          {/* Get involved */}
+          <nav className="fb-footer-col" aria-label="Get involved">
             <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-white">Get Involved</h3>
             <ul className="mt-5 space-y-3">
               {ACTION_LINKS.map((link) => (
@@ -129,47 +170,94 @@ export default function PublicFooter({ settings }) {
             </ul>
           </nav>
 
-          <div className="min-w-0">
+          {/* Contact */}
+          <div className="fb-footer-col min-w-0">
             <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-white">Contact</h3>
             <ul className="mt-5 space-y-4 text-sm">
-              {contactRows.map((row) => (
-                <li key={row.label} className="flex items-start gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-mint">
-                    <Icon icon={row.icon} className="h-4 w-4" />
+              <li className="flex items-start gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-mint">
+                  <Icon icon={faEnvelope} className="h-4 w-4" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[11px] font-semibold uppercase tracking-wider text-emerald-50/55">Email</span>
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="mt-0.5 block break-words font-medium text-emerald-50/90 transition hover:text-white"
+                  >
+                    {contact.email}
+                  </a>
+                </span>
+              </li>
+              <li>
+                <a
+                  href={whatsappLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.06] px-3.5 py-3 transition hover:border-emerald/40 hover:bg-white/[0.12]"
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#25D366]/20 text-[#25D366] transition group-hover:bg-[#25D366] group-hover:text-white">
+                    <Icon icon={faWhatsapp} className="h-4 w-4" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-emerald-50/55">{row.label}</span>
-                    {row.href ? (
-                      <a href={row.href} className="mt-0.5 block break-words font-medium text-emerald-50/90 transition hover:text-white">
-                        {row.value}
-                      </a>
-                    ) : (
-                      <span className="mt-0.5 block break-words font-medium text-emerald-50/90">{row.value}</span>
-                    )}
+                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-emerald-50/55">WhatsApp</span>
+                    <span className="mt-0.5 block break-words font-medium text-emerald-50/90 transition group-hover:text-white">
+                      {contact.whatsappDisplay}
+                    </span>
                   </span>
-                </li>
-              ))}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={contact.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.06] px-3.5 py-3 transition hover:border-pink-300/40 hover:bg-white/[0.12]"
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white transition group-hover:scale-105">
+                    <Icon icon={faInstagram} className="h-4 w-4" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-emerald-50/55">Instagram</span>
+                    <span className="mt-0.5 block break-words font-medium text-emerald-50/90 transition group-hover:text-white">
+                      {contact.instagramHandle}
+                    </span>
+                  </span>
+                </a>
+              </li>
             </ul>
-            <Link
-              href="/contact"
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-forest shadow-soft transition hover:bg-mint active:scale-[0.98]"
-            >
-              <Icon icon={faEnvelope} className="h-4 w-4" />
-              Send us a message
-            </Link>
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 text-xs text-emerald-50/60 sm:flex-row">
-          <p>© {new Date().getFullYear()} FoodBridge. Built for Karachi, Pakistan.</p>
-          <p className="hidden md:block">Good food deserves a better destination.</p>
-          <a
-            href="#top"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 font-semibold text-emerald-50/80 transition hover:border-white/30 hover:text-white"
-          >
-            <Icon icon={faArrowUp} className="h-3 w-3" />
-            Back to top
-          </a>
+        {/* Developer signature */}
+        <div className="border-t border-white/10 py-10">
+          {developer.portfolioUrl ? (
+            <a href={developer.portfolioUrl} target="_blank" rel="noopener noreferrer" className="group block">
+              {signatureInner}
+            </a>
+          ) : (
+            <div className="group block">{signatureInner}</div>
+          )}
+        </div>
+
+        {/* Bottom bar */}
+        <div className="fb-footer-bar flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 text-xs text-emerald-50/60 sm:flex-row">
+          <p>© {footer.copyrightYear} FoodBridge. All rights reserved.</p>
+          <p className="hidden md:block">{footer.bottomCenter}</p>
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:justify-end">
+            <Link href="/privacy" className="transition hover:text-white">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="transition hover:text-white">
+              Terms &amp; Conditions
+            </Link>
+            <a
+              href="#top"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 font-semibold text-emerald-50/80 transition hover:border-white/30 hover:text-white"
+            >
+              <Icon icon={faArrowUp} className="h-3 w-3" />
+              Back to top
+            </a>
+          </div>
         </div>
       </div>
     </footer>
