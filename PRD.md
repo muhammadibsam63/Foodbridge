@@ -218,7 +218,7 @@ Guardrails:
 6. Organization verifies pickup with the 6-digit code; donation completes.
 7. Admin dashboard shows updated KPIs, analytics, and AI insights.
 
-Demo accounts exist for this flow and are shown on the login page by explicit product decision for the demo. **They must be removed or rotated before any real production use.**
+Demo accounts were removed from the login page and suspended in production (owner decision, 2026-12-22). Test accounts exist only in seed/test scripts for development.
 
 ## 14. Known Limitations (Honest Status)
 

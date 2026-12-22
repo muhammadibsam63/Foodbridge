@@ -67,26 +67,20 @@ Secrets are only read on the server. No API key is sent to the browser.
 
 ---
 
-## 3. Demo accounts (sample data)
+## 3. Sample data (development only)
 
-All of these accounts come from `npm run seed` and are **sample data, not real people or organizations**.
+`npm run seed` creates clearly labelled sample records and test accounts for
+**local development and testing only**. Test credentials live in
+`scripts/seed.mjs`; they are never shown in the production UI, and production
+does not create or reset demo accounts (demo donor/welfare accounts are
+suspended in production; see `lib/demoAdmin.js`). Never run the seed against
+a production database.
 
-| Role | Email | Password | What to try |
-| --- | --- | --- | --- |
-| Admin | `muhammadibsam321@gmail.com` | `ibsam321` | Verification queue, analytics, AI insights, reports, activity log, settings. |
-| Donor (restaurant) | `donar@gmail.com` | `donor321` | Has live listings, incoming pending requests, a **ready-for-pickup donation with an active one-time code and QR**, and history. |
-| Donor (bakery) | `donor2@foodbridge.pk` | `donor321` | Has an accepted donation waiting to be marked ready and a picked-up donation waiting for distribution. |
-| Donor (household) | `donor3@foodbridge.pk` | `donor321` | Has a pending request on a ration-pack donation. |
-| Donor (suspended) | `donor4@foodbridge.pk` | `donor321` | Shows how a suspended account is blocked at login. |
-| Welfare (approved) | `welfareorganization@gmail.com` | `welfareorganization321` | Al-Noor Community Kitchen. Can request food, verify pickups and record distributions. |
-| Welfare (approved 2) | `org2@foodbridge.pk` | `welfareorganization321` | Barakat Welfare Trust. Has a pending request and rejected request history. |
-| Welfare (pending) | `org3@foodbridge.pk` | `welfareorganization321` | Rehmat Food Bank. Sits in the admin verification queue. |
-| Welfare (rejected) | `org4@foodbridge.pk` | `welfareorganization321` | Sadaqat Relief Foundation. Can edit and resubmit its profile. |
 
-Seeded demo helpers:
+Seeded sample helpers (development only):
 
-- A **ready-for-pickup** donation for `donar@gmail.com` → open **Pickup Status** to see the 6-digit code and QR code. Log in as `welfareorganization@gmail.com` → **Pickup Management / Pickup Verification** to verify it.
-- A **picked-up** donation for `welfareorganization@gmail.com` → open **Distribution History** to record the distribution.
+- A **ready-for-pickup** donation for the seeded test donor → open **Pickup Status** to see the 6-digit code and QR code. Log in as the seeded test welfare organization → **Pickup Management / Pickup Verification** to verify it.
+- A **picked-up** donation for the seeded test welfare organization → open **Distribution History** to record the distribution.
 - A **pending organization** for the admin → **Organization Verification**.
 - Donations spread over the last six months → **Impact**, **Admin Analytics**, **AI Insights**.
 
@@ -183,12 +177,12 @@ Guardrails: the model only explains numbers given to it, never certifies food as
 
 1. **Problem**: Karachi produces large amounts of surplus food while many families lack reliable meals.
 2. **Home page**: point out live impact numbers (from MongoDB) and the featured donations.
-3. **Donor**: log in as `donar@gmail.com` → **Overview** → **Add Food Donation**. Fill the form, click **Generate with AI** (needs `OPENROUTER_API_KEY` or `GEMINI_API_KEY`), review and edit the description, run **AI safety check**, publish. Show **Smart matching** on the donation details page.
-4. **Welfare organization**: log in as `welfareorganization@gmail.com` → **Browse Available Food** → open the new donation → send a request.
+3. **Donor**: log in as the seeded test donor → **Overview** → **Add Food Donation**. Fill the form, click **Generate with AI** (needs `OPENROUTER_API_KEY` or `GEMINI_API_KEY`), review and edit the description, run **AI safety check**, publish. Show **Smart matching** on the donation details page.
+4. **Welfare organization**: log in as the seeded test welfare organization → **Browse Available Food** → open the new donation → send a request.
 5. **Donor**: **Incoming Requests** → approve the request. Mention that other pending requests are closed automatically.
 6. **Pickup**: as the donor open **Pickup Status** → **Mark ready** → show the 6-digit code and QR. Log in as the organization → **Pickup Verification** → enter the code → success. Show that a second attempt is rejected.
 7. **Distribution**: as the organization open **Distribution History** → **Record distribution** → the donation becomes **Completed**.
-8. **Admin**: log in as `muhammadibsam321@gmail.com` (or username `muhammadibsam321`) → **Overview** → **Organization Verification** (approve or reject `Rehmat Food Bank`) → **Analytics** → **Reports** (download a CSV) → **AI Insights** → **Activity Logs**.
+8. **Admin**: log in as the admin account → **Overview** → **Organization Verification** (approve or reject `Rehmat Food Bank`) → **Analytics** → **Reports** (download a CSV) → **AI Insights** → **Activity Logs**.
 9. **Social impact**: open the public **Impact** page and show the updated numbers.
 
 If no AI key is configured, steps that use AI show a clear "AI not configured" state instead of failing silently.

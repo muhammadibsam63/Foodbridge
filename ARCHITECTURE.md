@@ -278,7 +278,7 @@ Names and purpose only — values live in Vercel environment settings / local `.
 - Rate limiting on auth and other sensitive endpoints.
 - Exact pickup addresses withheld from public payloads until a request is accepted.
 - Audit trail via `ActivityLog`; admin actions require confirmation in UI and return visible success/error feedback.
-- Demo accounts exist for the hackathon demo and **must be removed or rotated before real production use**.
+- Demo accounts were removed from the public UI and suspended in production (2026-12-22); seed/test scripts keep clearly labelled test accounts for development only, gated by `DEMO_ACCOUNTS_ENABLED` outside production.
 
 ## 15. Testing and Verification Status
 
