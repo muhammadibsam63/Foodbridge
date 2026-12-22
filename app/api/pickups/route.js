@@ -33,8 +33,13 @@ export async function GET(req) {
     const status = statusParam && VERIFICATION_STATUSES.includes(statusParam) ? statusParam : '';
 
     const query = {};
-    if (user.role === 'donor') query.donor = user.id;
-    else if (user.role === 'welfare') query.organization = user.id;
+    if (user.role === 'donor' || user.role === 'welfare') {
+      // Scope by request ownership (source of truth), so a legacy verification
+      // record with a stale donor/organization ref still shows to its owner.
+      const field = user.role === 'donor' ? 'donor' : 'organization';
+      const owned = await DonationRequest.find({ [field]: user.id }).select('_id').lean();
+      query.request = { $in: owned.map((r) => r._id) };
+    }
     if (status) query.status = status;
 
     let finder = PickupVerification.find(query).sort({ createdAt: -1 }).limit(100);
@@ -59,7 +64,7 @@ export async function GET(req) {
 
     const [donations, requests, orgs] = await Promise.all([
       Donation.find({ _id: { $in: donationIds } }).lean(),
-      DonationRequest.find({ _id: { $in: requestIds } }).select('pickupContactName pickupContactPhone vehicleType status organization donor donation').lean(),
+      DonationRequest.find({ _id: { $in: requestIds } }).select('pickupContactName pickupContactPhone vehicleType status organization donor donation requestedQuantity').lean(),
       WelfareOrganization.find({ user: { $in: orgUserIds } }).lean(),
     ]);
 
@@ -106,7 +111,7 @@ export async function GET(req) {
     const items = verifications.map((v) => {
       const donation = donationMap.get(String(v.donation));
       const request = requestMap.get(String(v.request));
-      const revealAddress = isAdmin || isWelfare || (isDonor && ['accepted', 'ready_for_pickup', 'picked_up', 'completed'].includes(donation?.status || ''));
+      const revealAddress = isAdmin || (isWelfare && ['active', 'awaiting_ready', 'used'].includes(v.status)) || (isDonor && ['accepted', 'ready_for_pickup', 'picked_up', 'completed'].includes(donation?.status || ''));
       return serialize({
         _id: v._id,
         kind: 'verification',
@@ -116,14 +121,15 @@ export async function GET(req) {
         usedAt: v.usedAt,
         method: v.method,
         requestId: String(v.request),
-        code: isDonor ? v.code : undefined,
-        token: isDonor ? v.token : undefined,
-        qrPayload: isDonor ? appUrl(`/welfare/verify?token=${v.token}`) : undefined,
+        code: isDonor && v.status === 'active' ? v.code : undefined,
+        token: isDonor && v.status === 'active' ? v.token : undefined,
+        qrPayload: isDonor && v.status === 'active' ? appUrl(`/welfare/verify?token=${v.token}`) : undefined,
         donation: shapeDonation(donation, revealAddress, isWelfare, isAdmin),
         organization: shapeOrg(orgMap.get(String(v.organization))),
         request: request
           ? {
               pickupContactName: request.pickupContactName,
+              requestedQuantity: request.requestedQuantity,
               pickupContactPhone: isDonor || isAdmin ? request.pickupContactPhone : undefined,
               vehicleType: request.vehicleType || '',
             }
@@ -149,6 +155,7 @@ export async function GET(req) {
           organization: shapeOrg(orgMap.get(String(r.organization))),
           request: {
             pickupContactName: r.pickupContactName,
+            requestedQuantity: r.requestedQuantity,
             pickupContactPhone: isDonor || isAdmin ? r.pickupContactPhone : undefined,
             vehicleType: r.vehicleType || '',
           },

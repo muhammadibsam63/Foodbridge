@@ -59,7 +59,7 @@ function PickupCard({ item, onReady, busy }) {
   const toast = useToast();
   const [qr, setQr] = useState('');
   const [copied, setCopied] = useState(false);
-  const expired = item.status === 'active' && item.expiresAt && new Date(item.expiresAt).getTime() <= Date.now();
+  const expired = item.status === 'expired' || (item.status === 'active' && item.expiresAt && new Date(item.expiresAt).getTime() <= Date.now());
   const live = item.status === 'active' && !expired;
 
   useEffect(() => {
@@ -159,7 +159,7 @@ function PickupCard({ item, onReady, busy }) {
 
             {expired ? (
               <div className="mt-4 flex flex-wrap items-center gap-3">
-                <Button variant="outline" className="min-h-11" onClick={() => onReady(item.requestId)} loading={busy}>
+                <Button variant="outline" className="min-h-11" onClick={() => onReady(item.requestId, true)} loading={busy}>
                   {!busy ? <Icon icon={faRotateRight} className="h-4 w-4" /> : null}
                   {busy ? 'Generating…' : 'Generate a new code'}
                 </Button>
@@ -220,6 +220,15 @@ function PickupCard({ item, onReady, busy }) {
                 <Icon icon={copied ? faCircleCheck : faCopy} className="h-4 w-4" />
                 {copied ? 'Code copied' : 'Copy code'}
               </button>
+              <button
+                type="button"
+                onClick={() => onReady(item.requestId, true)}
+                disabled={busy}
+                className="mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold text-white/90 ring-1 ring-white/25 transition hover:bg-white/10 disabled:opacity-60"
+              >
+                <Icon icon={faRotateRight} className="h-4 w-4" />
+                {busy ? 'Generating…' : 'Generate a new code'}
+              </button>
               <p className="mt-3 text-center text-[12px] font-medium leading-relaxed text-mint">
                 {item.expiresAt ? `Valid until ${formatShortDateTime(item.expiresAt)} (${timeUntil(item.expiresAt)})` : ''}
               </p>
@@ -255,21 +264,21 @@ export default function DonorPickupsPage() {
 
   const all = data?.pickups || [];
   const filtered = all.filter((item) => {
-    if (tab === 'active') return ['awaiting_ready', 'active'].includes(item.status);
+    if (tab === 'active') return ['awaiting_ready', 'active', 'expired'].includes(item.status);
     if (tab === 'used') return item.status === 'used';
-    return ['revoked', 'expired'].includes(item.status);
+    return item.status === 'revoked';
   });
 
   const counts = {
-    active: all.filter((i) => ['awaiting_ready', 'active'].includes(i.status)).length,
+    active: all.filter((i) => ['awaiting_ready', 'active', 'expired'].includes(i.status)).length,
     used: all.filter((i) => i.status === 'used').length,
-    closed: all.filter((i) => ['revoked', 'expired'].includes(i.status)).length,
+    closed: all.filter((i) => i.status === 'revoked').length,
   };
 
-  async function markReady(requestId) {
+  async function markReady(requestId, regenerate = false) {
     setBusyId(requestId);
     try {
-      const res = await apiFetch(`/api/requests/${requestId}/ready`, { method: 'POST' });
+      const res = await apiFetch(`/api/requests/${requestId}/ready`, { method: 'POST', body: { regenerate } });
       toast.success('Pickup code ready', res.message);
       reload();
     } catch (err) {

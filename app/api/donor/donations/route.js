@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import { connectDB } from '@/lib/mongodb';
 import Donation from '@/models/Donation';
 import DonationRequest from '@/models/DonationRequest';
@@ -43,7 +44,7 @@ export async function GET(req) {
       Donation.find(query).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
       Donation.countDocuments(query),
       DonationRequest.aggregate([
-        { $match: { donor: auth.user.id, status: 'pending' } },
+        { $match: { donor: new mongoose.Types.ObjectId(auth.user.id), status: 'pending' } },
         { $group: { _id: '$donation', count: { $sum: 1 } } },
       ]),
     ]);

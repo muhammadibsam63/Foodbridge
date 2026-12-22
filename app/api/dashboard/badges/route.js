@@ -18,19 +18,20 @@ export async function GET() {
     const unreadNotifications = await Notification.countDocuments({ user: auth.user.id, read: false });
     const badges = { notifications: unreadNotifications };
 
-    if (auth.user.role === 'donor') {
-      badges.requests = await DonationRequest.countDocuments({ donor: auth.user.id, status: 'pending' });
-      badges.pickups = await PickupVerification.countDocuments({
-        donor: auth.user.id,
-        status: 'active',
-        expiresAt: { $gt: new Date() },
-      });
-    } else if (auth.user.role === 'welfare') {
-      badges.pickups = await PickupVerification.countDocuments({
-        organization: auth.user.id,
-        status: 'active',
-        expiresAt: { $gt: new Date() },
-      });
+    if (auth.user.role === 'donor' || auth.user.role === 'welfare') {
+      const ownerField = auth.user.role === 'donor' ? 'donor' : 'organization';
+      if (auth.user.role === 'donor') {
+        badges.requests = await DonationRequest.countDocuments({ donor: auth.user.id, status: 'pending' });
+      }
+      const [activeCodes, awaitingReady] = await Promise.all([
+        PickupVerification.countDocuments({
+          [ownerField]: auth.user.id,
+          status: 'active',
+          expiresAt: { $gt: new Date() },
+        }),
+        DonationRequest.countDocuments({ [ownerField]: auth.user.id, status: 'approved', pickedUpAt: null, readyAt: null }),
+      ]);
+      badges.pickups = activeCodes + awaitingReady;
     } else if (auth.user.role === 'admin') {
       badges.verifications = await WelfareOrganization.countDocuments({ verificationStatus: 'pending' });
     }

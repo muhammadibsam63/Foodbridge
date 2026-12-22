@@ -4,6 +4,7 @@ import Donation from '@/models/Donation';
 import WelfareOrganization from '@/models/WelfareOrganization';
 import PickupVerification from '@/models/PickupVerification';
 import DonorProfile from '@/models/DonorProfile';
+import User from '@/models/User';
 import { requireUser, ok, handleError, escapeRegex, parsePagination } from '@/lib/api';
 import { REQUEST_STATUSES } from '@/lib/constants';
 import { expireStaleDonations, expirePickupCodes } from '@/lib/lifecycle';
@@ -31,9 +32,14 @@ export async function GET(req) {
     if (user.role === 'donor') query.donor = user.id;
     else if (user.role === 'welfare') query.organization = user.id;
     if (status && REQUEST_STATUSES.includes(status)) query.status = status;
-    if (q && user.role !== 'welfare') {
+    if (q) {
       const rx = new RegExp(escapeRegex(q), 'i');
-      query.$or = [{ organizationName: rx }, { pickupContactName: rx }];
+      const matchingDonations = await Donation.find({ $or: [{ title: rx }, { pickupArea: rx }] }).select('_id').lean();
+      query.$or = [
+        { organizationName: rx },
+        { pickupContactName: rx },
+        { donation: { $in: matchingDonations.map((d) => d._id) } },
+      ];
     }
 
     const [docs, total] = await Promise.all([
@@ -56,10 +62,15 @@ export async function GET(req) {
     const verificationMap = new Map(verifications.map((v) => [String(v.request), v]));
 
     let donorProfileMap = new Map();
-    if (user.role === 'welfare') {
+    let donorNameMap = new Map();
+    if (user.role === 'welfare' || user.role === 'admin') {
       const donorIds = [...new Set(donations.map((d) => String(d.donor)))];
-      const profiles = await DonorProfile.find({ user: { $in: donorIds } }).select('user phone donorType').lean();
+      const [profiles, donorUsers] = await Promise.all([
+        DonorProfile.find({ user: { $in: donorIds } }).select('user phone donorType').lean(),
+        User.find({ _id: { $in: donorIds } }).select('name').lean(),
+      ]);
       donorProfileMap = new Map(profiles.map((p) => [String(p.user), p]));
+      donorNameMap = new Map(donorUsers.map((u) => [String(u._id), u.name]));
     }
 
     const shaped = docs.map((r) => {
@@ -89,7 +100,7 @@ export async function GET(req) {
             pickupAddress: isStaff || acceptedForThisOrg ? donation.pickupAddress : undefined,
             lat: isStaff || acceptedForThisOrg ? donation.lat : undefined,
             lng: isStaff || acceptedForThisOrg ? donation.lng : undefined,
-            donorName: isWelfare && acceptedForThisOrg ? donation.donorName || undefined : undefined,
+            donorName: (isWelfare && acceptedForThisOrg) || isStaff ? donorNameMap.get(String(donation.donor)) || undefined : undefined,
           }
         : null;
 
@@ -102,7 +113,7 @@ export async function GET(req) {
             verificationStatus: org.verificationStatus,
           }
         : r.organizationName
-          ? { orgName: r.organizationName, area: '', capacityPerDay: null, foodTypes: [], verificationStatus: 'approved' }
+          ? { orgName: r.organizationName, area: '', capacityPerDay: null, foodTypes: [], verificationStatus: 'pending' }
           : null;
 
       const donorProfile = donation ? donorProfileMap.get(String(donation.donor)) : null;
@@ -113,7 +124,7 @@ export async function GET(req) {
         requestedQuantity: r.requestedQuantity,
         collectionNotes: r.collectionNotes || '',
         pickupContactName: r.pickupContactName,
-        pickupContactPhone: isDonor && r.status === 'pending' ? undefined : r.pickupContactPhone,
+        pickupContactPhone: isDonor && !['approved', 'completed'].includes(r.status) ? undefined : r.pickupContactPhone,
         vehicleType: r.vehicleType || '',
         donorResponseNote: r.donorResponseNote || '',
         distributionNotes: r.distributionNotes || '',

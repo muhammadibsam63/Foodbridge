@@ -58,19 +58,15 @@ async function respondToRequest(req, user, request, donation) {
 
   if (request.status !== 'pending') return fail('This request is no longer pending. Refresh the page to see its latest status.', 409);
 
-  const accepted = await DonationRequest.findOneAndUpdate(
-    { _id: request._id, status: 'pending' },
-    { $set: { status: 'approved', donorResponseNote: note || '', respondedAt: now } },
-    { new: true }
-  );
-  if (!accepted) return fail('This request is no longer pending. Refresh the page to see its latest status.', 409);
-
-  // Atomic conflict check: only accept if the donation is still open and inside its pickup window.
+  // Claim the donation first (atomic): only one accept can win, and no orphan
+  // approved request is left behind if the donation can no longer be accepted.
   const donationUpdated = await Donation.findOneAndUpdate(
     {
       _id: donation._id,
       donor: user.id,
       status: { $in: ['available', 'requested'] },
+      acceptedRequest: null,
+      quantityRemaining: { $gte: request.requestedQuantity },
       pickupWindowEnd: { $gt: now },
     },
     {
@@ -84,13 +80,22 @@ async function respondToRequest(req, user, request, donation) {
     },
     { new: true }
   );
-
   if (!donationUpdated) {
-    await DonationRequest.updateOne(
-      { _id: request._id, status: 'approved' },
-      { $set: { status: 'pending', respondedAt: null, donorResponseNote: '' } }
-    );
     return fail('This donation can no longer be accepted. It may have expired, been cancelled, or already have an accepted request.', 409);
+  }
+
+  const accepted = await DonationRequest.findOneAndUpdate(
+    { _id: request._id, status: 'pending' },
+    { $set: { status: 'approved', donorResponseNote: note || '', respondedAt: now } },
+    { new: true }
+  );
+  if (!accepted) {
+    // Roll the donation claim back only if it is still ours.
+    await Donation.updateOne(
+      { _id: donation._id, acceptedRequest: request._id, status: 'accepted' },
+      { $set: { status: 'requested', acceptedRequest: null, acceptedOrganization: null, acceptedAt: null, quantityRemaining: donation.quantity } }
+    );
+    return fail('This request is no longer pending. Refresh the page to see its latest status.', 409);
   }
 
   const others = await DonationRequest.find({
@@ -118,7 +123,7 @@ async function respondToRequest(req, user, request, donation) {
   await notify(request.organization, {
     type: NOTIFICATION_TYPES.REQUEST_ACCEPTED,
     title: 'Request accepted',
-    message: `Your request for "${donation.title}" was accepted. Pickup details are now visible in Accepted Donations. Mark it ready for pickup from the donor side to get the pickup code.`,
+    message: `Your request for "${donation.title}" was accepted. Pickup details are now visible in Accepted Donations and Pickup Management. You will get another notification when the donor marks it ready and generates the pickup code.`,
     link: '/welfare/accepted',
   });
 
@@ -139,11 +144,14 @@ async function respondToRequest(req, user, request, donation) {
 }
 
 async function markReadyForPickup(req, user, request, donation) {
+  const { body } = await readJson(req).catch(() => ({ body: {} }));
+  const explicitRegenerate = body?.regenerate === true;
   const now = new Date();
   if (request.status !== 'approved') {
     return fail('Only an accepted request can be marked ready for pickup.', 409);
   }
-  if (new Date(donation.pickupWindowEnd) <= now) {
+  const graceEnd = new Date(donation.pickupWindowEnd).getTime() + 12 * 3600 * 1000;
+  if (graceEnd <= now.getTime()) {
     return fail('The pickup window for this donation has ended. It can no longer be scheduled for pickup.', 409);
   }
   if (!['accepted', 'ready_for_pickup'].includes(donation.status)) {
@@ -167,19 +175,30 @@ async function markReadyForPickup(req, user, request, donation) {
   const existing = await PickupVerification.findOne({ request: request._id });
   if (existing && existing.status === 'used') return fail('This pickup was already verified.', 409);
   if (existing && existing.status === 'revoked') return fail('This pickup code was revoked because the donation was cancelled.', 409);
+  if (existing && existing.status === 'active' && new Date(existing.expiresAt) > now && !explicitRegenerate) {
+    return ok({
+      success: true,
+      regenerated: false,
+      alreadyReady: true,
+      expiresAt: new Date(existing.expiresAt).toISOString(),
+      message: 'This donation is already ready for pickup. The existing pickup code and QR are still valid.',
+    });
+  }
 
   const code = generatePickupCode();
   const token = randomToken(20);
-  const windowEnd = new Date(donation.pickupWindowEnd).getTime();
-  const expiresAt = new Date(Math.min(Math.max(windowEnd, now.getTime() + 30 * 60 * 1000), now.getTime() + 48 * 3600 * 1000));
+  const expiresAt = new Date(Math.min(Math.max(graceEnd, now.getTime() + 30 * 60 * 1000), now.getTime() + 48 * 3600 * 1000));
 
   let regenerated = false;
   if (existing) {
-    regenerated = existing.status === 'expired' || new Date(existing.expiresAt) <= now;
-    await PickupVerification.updateOne(
+    regenerated = true;
+    const rotated = await PickupVerification.updateOne(
       { _id: existing._id, status: { $in: ['active', 'expired'] } },
       {
         $set: {
+          donor: user.id,
+          organization: request.organization,
+          donation: donation._id,
           code,
           token,
           status: 'active',
@@ -191,6 +210,9 @@ async function markReadyForPickup(req, user, request, donation) {
         },
       }
     );
+    if (!rotated.modifiedCount) {
+      return fail('This pickup changed before a new code could be generated. Refresh Pickup Status and try again.', 409);
+    }
   } else {
     await PickupVerification.create({
       donation: donation._id,
@@ -209,8 +231,10 @@ async function markReadyForPickup(req, user, request, donation) {
 
   await notify(request.organization, {
     type: NOTIFICATION_TYPES.PICKUP_READY,
-    title: 'Donation ready for pickup',
-    message: `"${donation.title}" is ready for pickup in ${donation.pickupArea}. Collect it during the pickup window and enter the donor's 6-digit code or scan the QR code at handover.`,
+    title: regenerated ? 'New pickup code generated' : 'Donation ready for pickup',
+    message: regenerated
+      ? `The donor generated a new pickup code for "${donation.title}". The old code and QR no longer work. Collect it during the pickup window and enter the new 6-digit code or scan the new QR at handover.`
+      : `"${donation.title}" is ready for pickup in ${donation.pickupArea}. Collect it during the pickup window and enter the donor's 6-digit code or scan the QR code at handover.`,
     link: '/welfare/pickups',
   });
 
@@ -282,13 +306,6 @@ async function completeDistribution(req, user, request) {
     return fail('Verify the pickup first. Distribution can only be recorded after pickup verification.', 409);
   }
 
-  const updatedDonation = await Donation.findOneAndUpdate(
-    { _id: donation._id, status: 'picked_up' },
-    { $set: { status: 'completed', completedAt: now } },
-    { new: true }
-  );
-  if (!updatedDonation) return fail('This donation changed before distribution could be recorded. Refresh and try again.', 409);
-
   const updatedRequest = await DonationRequest.findOneAndUpdate(
     { _id: request._id, status: 'approved' },
     {
@@ -301,6 +318,20 @@ async function completeDistribution(req, user, request) {
     },
     { new: true }
   );
+  if (!updatedRequest) return fail('This request changed before distribution could be recorded. Refresh and try again.', 409);
+
+  const updatedDonation = await Donation.findOneAndUpdate(
+    { _id: donation._id, status: 'picked_up' },
+    { $set: { status: 'completed', completedAt: now } },
+    { new: true }
+  );
+  if (!updatedDonation) {
+    await DonationRequest.updateOne(
+      { _id: request._id, status: 'completed' },
+      { $set: { status: 'approved', completedAt: null, distributionNotes: '', distributedCount: null } }
+    );
+    return fail('This donation changed before distribution could be recorded. Refresh and try again.', 409);
+  }
 
   await notify(request.donor, {
     type: NOTIFICATION_TYPES.DONATION_COMPLETED,

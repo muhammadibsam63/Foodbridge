@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { faInbox, faPlus, faUtensils, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { useDebouncedValue, useFetch } from '@/hooks/useFetch';
@@ -27,8 +28,9 @@ const STATUS_TABS = [
   { value: 'picked_up', label: 'Picked up' },
 ];
 
-export default function MyDonationsPage() {
-  const [q, setQ] = useState('');
+function MyDonationsInner() {
+  const searchParams = useSearchParams();
+  const [q, setQ] = useState(searchParams.get('q') || '');
   const debouncedQ = useDebouncedValue(q, 350);
   const [status, setStatus] = useState('');
   const [category, setCategory] = useState('');
@@ -37,6 +39,11 @@ export default function MyDonationsPage() {
   useEffect(() => {
     setPage(1);
   }, [debouncedQ, status, category]);
+
+  const urlQ = searchParams.get('q') || '';
+  useEffect(() => {
+    setQ(urlQ);
+  }, [urlQ]);
 
   const params = new URLSearchParams({ view: 'active', page: String(page), limit: '9' });
   if (debouncedQ.trim()) params.set('q', debouncedQ.trim());
@@ -146,5 +153,14 @@ export default function MyDonationsPage() {
         </>
       )}
     </div>
+  );
+}
+
+
+export default function MyDonationsPage() {
+  return (
+    <Suspense fallback={null}>
+      <MyDonationsInner />
+    </Suspense>
   );
 }

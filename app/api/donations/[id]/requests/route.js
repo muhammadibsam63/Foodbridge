@@ -56,8 +56,33 @@ export async function POST(req, { params }) {
     }
 
     let request;
-    try {
-      request = await DonationRequest.create({
+    const previous = await DonationRequest.findOne({ donation: donation._id, organization: auth.user.id });
+    if (previous && ['cancelled', 'rejected', 'expired'].includes(previous.status)) {
+      request = await DonationRequest.findOneAndUpdate(
+        { _id: previous._id, status: previous.status },
+        {
+          $set: {
+            donor: donation.donor,
+            organizationName: org.orgName,
+            requestedQuantity: data.requestedQuantity,
+            collectionNotes: data.collectionNotes || '',
+            pickupContactName: data.pickupContactName,
+            pickupContactPhone: data.pickupContactPhone,
+            vehicleType: data.vehicleType || '',
+            status: 'pending',
+            donorResponseNote: '',
+            respondedAt: null,
+            readyAt: null,
+            pickedUpAt: null,
+            completedAt: null,
+          },
+        },
+        { new: true }
+      );
+      if (!request) return fail('Your organization already sent a request for this donation. Check "My Requests" for its status.', 409);
+    } else {
+      try {
+        request = await DonationRequest.create({
         donation: donation._id,
         donor: donation.donor,
         organization: auth.user.id,
@@ -67,13 +92,14 @@ export async function POST(req, { params }) {
         pickupContactName: data.pickupContactName,
         pickupContactPhone: data.pickupContactPhone,
         vehicleType: data.vehicleType || '',
-        status: 'pending',
-      });
-    } catch (createError) {
-      if (createError?.code === 11000) {
-        return fail('Your organization already sent a request for this donation. Check "My Requests" for its status.', 409);
+          status: 'pending',
+        });
+      } catch (createError) {
+        if (createError?.code === 11000) {
+          return fail('Your organization already sent a request for this donation. Check "My Requests" for its status.', 409);
+        }
+        throw createError;
       }
-      throw createError;
     }
 
     // Atomically mark the donation as requested. If it was accepted or cancelled in the meantime, undo.
@@ -131,8 +157,11 @@ export async function GET(req, { params }) {
 
     const shaped = requests.map((r) => {
       const org = orgMap.get(String(r.organization));
+      const revealPhone = auth.user.role === 'admin' || ['approved', 'completed'].includes(r.status);
+      const base = serialize(r);
+      if (!revealPhone) delete base.pickupContactPhone;
       return {
-        ...serialize(r),
+        ...base,
         organization: org
           ? serialize({
               orgName: org.orgName,
@@ -140,7 +169,7 @@ export async function GET(req, { params }) {
               capacityPerDay: org.capacityPerDay,
               foodTypes: org.foodTypes,
               verificationStatus: org.verificationStatus,
-              phone: r.pickupContactPhone,
+              phone: revealPhone ? r.pickupContactPhone : undefined,
             })
           : null,
       };

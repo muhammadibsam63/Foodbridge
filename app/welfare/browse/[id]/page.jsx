@@ -81,9 +81,15 @@ export default async function WelfareFoodDetailPage({ params }) {
           <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-soft text-muted">
             <Icon icon={faBoxOpen} className="h-6 w-6" />
           </span>
-          <h1 className="mt-4 font-display text-xl font-extrabold text-ink">This donation is no longer available</h1>
+          <h1 className="mt-4 font-display text-xl font-extrabold text-ink">
+            {['accepted', 'ready_for_pickup', 'picked_up', 'completed'].includes(donation.status)
+              ? 'Assigned to another organization'
+              : 'This donation is no longer available'}
+          </h1>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">
-            &quot;{donation.title}&quot; is no longer open for new requests. It may have been accepted, cancelled or expired.
+            {['accepted', 'ready_for_pickup', 'picked_up', 'completed'].includes(donation.status)
+              ? `"${donation.title}" was accepted for another verified welfare organization, so it does not appear in your Pickup Management. Only donations accepted for your organization are shown there.`
+              : `"${donation.title}" is no longer open for new requests. It was ${donation.status === 'cancelled' ? 'cancelled by the donor' : 'expired after its pickup window'}.`}
           </p>
           <Button href="/welfare/browse" className="mt-5 min-h-11">
             Browse live donations

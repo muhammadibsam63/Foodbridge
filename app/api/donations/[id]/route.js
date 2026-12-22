@@ -45,8 +45,6 @@ export async function GET(req, { params }) {
       });
     }
 
-    if (!isLive) return fail('Donation not found.', 404);
-
     const donorUser = await Donation.db.model('User').findById(donation.donor).select('name').lean();
     let org = null;
     let myRequest = null;
@@ -54,13 +52,20 @@ export async function GET(req, { params }) {
       org = await WelfareOrganization.findOne({ user: viewer.id }).select('verificationStatus').lean();
       myRequest = await DonationRequest.findOne({ donation: donation._id, organization: viewer.id }).select('status requestedQuantity').lean();
     }
+    const isAcceptedOrg =
+      viewer?.role === 'welfare' &&
+      myRequest &&
+      ['approved', 'completed'].includes(myRequest.status) &&
+      donation.acceptedOrganization &&
+      String(donation.acceptedOrganization) === viewer.id;
+    if (!isLive && !isAcceptedOrg) return fail('Donation not found.', 404);
 
     const payload = {
       ...publicDonation({ ...donation, donorName: donorUser?.name, donorType: profile?.donorType }),
     };
 
     // Reveal the exact pickup address only to the organization whose request was accepted.
-    if (myRequest && ['approved', 'completed'].includes(myRequest.status) && donation.acceptedOrganization && String(donation.acceptedOrganization) === viewer.id) {
+    if (isAcceptedOrg) {
       payload.pickupAddress = donation.pickupAddress;
       payload.lat = donation.lat;
       payload.lng = donation.lng;
@@ -71,7 +76,7 @@ export async function GET(req, { params }) {
       viewer: {
         isOwner: false,
         isAdmin: false,
-        canRequest: Boolean(viewer && viewer.role === 'welfare' && org?.verificationStatus === 'approved' && !myRequest),
+        canRequest: Boolean(isLive && viewer && viewer.role === 'welfare' && org?.verificationStatus === 'approved' && !myRequest),
         alreadyRequested: Boolean(myRequest),
         requestStatus: myRequest?.status || null,
         orgVerification: org?.verificationStatus || null,

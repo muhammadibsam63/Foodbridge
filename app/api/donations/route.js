@@ -121,11 +121,11 @@ export async function POST(req) {
       req,
     });
 
-    if (!publish) {
+    if (publish) {
       await notifyAdmins({
         type: NOTIFICATION_TYPES.SYSTEM,
-        title: 'New draft donation',
-        message: `${auth.user.name} saved a draft donation "${donation.title}".`,
+        title: 'New donation published',
+        message: `${auth.user.name} published "${donation.title}" in ${donation.pickupArea}.`,
         link: '/admin/donations',
       });
     }

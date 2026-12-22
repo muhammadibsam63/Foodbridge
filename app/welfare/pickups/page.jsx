@@ -69,7 +69,7 @@ export default function WelfarePickupsPage() {
           title={tab === 'active' ? 'No pickups in progress' : 'No completed pickups yet'}
           description={
             tab === 'active'
-              ? 'Accepted donations appear here. When the donor marks one ready, you get a notification and can verify the pickup with the code.'
+              ? 'Only donations accepted for your organization appear here. If a donor accepted another organization, that pickup stays in their portal. When a donor marks your donation ready, you get a notification and can verify the pickup with the code.'
               : 'Verified pickups are listed here with their timestamps.'
           }
           action={
@@ -114,7 +114,7 @@ export default function WelfarePickupsPage() {
                       <div className="min-w-0">
                         <h3 className="font-display text-[17px] font-bold text-ink">{d?.title || 'Donation'}</h3>
                         <p className="mt-0.5 text-xs text-muted">
-                          {d ? `${formatQuantity(d.quantity, unitLabel(d.quantityUnit))} · ${d.pickupArea}, Karachi` : ''}
+                          {d ? `You collect ${formatQuantity(item.request?.requestedQuantity ?? d.quantity, unitLabel(d.quantityUnit))} of ${formatQuantity(d.quantity, unitLabel(d.quantityUnit))} listed · ${d.pickupArea}, Karachi` : ''}
                         </p>
                       </div>
                       <div className="flex shrink-0 flex-wrap items-center gap-2">

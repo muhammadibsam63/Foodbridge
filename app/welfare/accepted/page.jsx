@@ -170,7 +170,7 @@ export default function WelfareAcceptedPage() {
                     <Button href="/welfare/pickups" variant="outline" size="sm" className="min-h-10">
                       Pickup management
                     </Button>
-                    {ready || d?.status === 'accepted' ? (
+                    {d?.status === 'ready_for_pickup' ? (
                       <Button href="/welfare/verify" size="sm" className="min-h-10">
                         <Icon icon={faQrcode} className="h-4 w-4" />
                         Verify pickup

@@ -73,7 +73,12 @@ export async function POST(req) {
 
     // Atomic single-use claim.
     const claimed = await PickupVerification.findOneAndUpdate(
-      { _id: verification._id, status: 'active', expiresAt: { $gt: now } },
+      {
+        _id: verification._id,
+        status: 'active',
+        expiresAt: { $gt: now },
+        ...(method === 'qr' ? { token } : { code }),
+      },
       { $set: { status: 'used', usedAt: now, verifiedBy: auth.user.id, method } },
       { new: true }
     );
@@ -89,12 +94,20 @@ export async function POST(req) {
       { new: true }
     );
     if (!donation) {
-      // Put the code back so the organization does not lose it because of an inconsistent state.
-      await PickupVerification.updateOne(
-        { _id: verification._id, status: 'used' },
-        { $set: { status: 'active', usedAt: null, verifiedBy: null } }
-      );
       const fresh = await Donation.findById(verification.donation).select('status title').lean();
+      // Never resurrect a code on a terminal donation; only restore it when the
+      // donation is still genuinely awaiting pickup (transient inconsistency).
+      if (fresh && ['accepted', 'ready_for_pickup'].includes(fresh.status)) {
+        await PickupVerification.updateOne(
+          { _id: verification._id, status: 'used' },
+          { $set: { status: 'active', usedAt: null, verifiedBy: null } }
+        );
+      } else {
+        await PickupVerification.updateOne(
+          { _id: verification._id, status: 'used' },
+          { $set: { status: 'revoked' } }
+        );
+      }
       if (fresh?.status === 'picked_up' || fresh?.status === 'completed') {
         return fail('This donation was already picked up. The pickup code cannot be used again.', 409);
       }
