@@ -23,9 +23,10 @@ export async function GET() {
       if (auth.user.role === 'donor') {
         badges.requests = await DonationRequest.countDocuments({ donor: auth.user.id, status: 'pending' });
       }
+      const ownedRequests = await DonationRequest.find({ [ownerField]: auth.user.id }).select('_id').lean();
       const [activeCodes, awaitingReady] = await Promise.all([
         PickupVerification.countDocuments({
-          [ownerField]: auth.user.id,
+          request: { $in: ownedRequests.map((r) => r._id) },
           status: 'active',
           expiresAt: { $gt: new Date() },
         }),
