@@ -28,7 +28,7 @@ import { DonationTrendChart } from '@/components/charts/Charts';
 const QUICK_LINKS = [
   { href: '/admin/reports', label: 'Export reports', hint: 'CSV exports for donations, organizations, requests and users', icon: FileText },
   { href: '/admin/analytics', label: 'Open analytics', hint: 'Charts with date filters built from live data', icon: BarChart3 },
-  { href: '/admin/ai-insights', label: 'AI insights', hint: 'Gemini analysis of verified platform statistics', icon: Sparkles },
+  { href: '/admin/ai-insights', label: 'AI insights', hint: 'AI analysis of verified platform statistics', icon: Sparkles },
 ];
 
 export default function AdminOverviewPage() {

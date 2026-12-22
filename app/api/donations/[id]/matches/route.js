@@ -9,7 +9,7 @@ import { isAiConfigured } from '@/lib/gemini';
 export const dynamic = 'force-dynamic';
 
 // Deterministic organization recommendations for a donation.
-// Gemini only adds an explanation when ?explain=1 and the AI key is configured.
+// The AI (OpenRouter or Gemini) only adds an explanation when ?explain=1 and a key is configured.
 export async function GET(req, { params }) {
   const auth = await requireUser(['donor', 'admin']);
   if (auth.response) return auth.response;
@@ -31,7 +31,7 @@ export async function GET(req, { params }) {
     const wantsExplanation = searchParams.get('explain') === '1';
     if (wantsExplanation && matches.length) {
       if (!isAiConfigured()) {
-        aiError = 'AI is not configured on this server. Add GEMINI_API_KEY to enable explanations.';
+        aiError = 'AI is not configured on this server. Add OPENROUTER_API_KEY to enable explanations.';
       } else {
         try {
           explanation = await explainMatches(donation, matches);

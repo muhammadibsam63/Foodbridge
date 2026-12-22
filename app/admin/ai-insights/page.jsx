@@ -80,7 +80,7 @@ export default function AdminAiInsightsPage() {
     } catch (err) {
       if (err.code === 'AI_NOT_CONFIGURED' || err.status === 503) {
         setNotConfigured(true);
-        setGenError('AI is not configured on this server yet. Add GEMINI_API_KEY to the environment and restart the server.');
+        setGenError('AI is not configured on this server yet. Add OPENROUTER_API_KEY (or GEMINI_API_KEY) to the environment and restart the server.');
       } else {
         setGenError(err.message);
       }
@@ -105,7 +105,7 @@ export default function AdminAiInsightsPage() {
       <PageHeader
         eyebrow="AI Insights"
         title="AI impact insights"
-        description="Gemini reads the verified statistics below and explains trends, popular categories, active areas, bottlenecks and improvement ideas. The numbers always come from the database; AI never adds or invents statistics."
+        description="The AI reads the verified statistics below and explains trends, popular categories, active areas, bottlenecks and improvement ideas. The numbers always come from the database; AI never adds or invents statistics."
       >
         <Button onClick={generate} loading={generating} disabled={!aiConfigured}>
           {!generating ? <Sparkles className="h-4 w-4" aria-hidden="true" /> : null}
@@ -119,10 +119,11 @@ export default function AdminAiInsightsPage() {
             <AlertTriangle className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
-            <h2 className="text-[15px] font-bold text-[#6f4a00]">Gemini AI is not configured on this server</h2>
+            <h2 className="text-[15px] font-bold text-[#6f4a00]">AI is not configured on this server</h2>
             <p className="mt-1 text-sm leading-relaxed text-[#7a5200]">
-              Set <code className="rounded bg-white/70 px-1.5 py-0.5 font-mono text-xs">GEMINI_API_KEY</code> in your environment
-              file and restart the server to enable AI insight generation. The verified platform facts below are always
+              Set <code className="rounded bg-white/70 px-1.5 py-0.5 font-mono text-xs">OPENROUTER_API_KEY</code> (or{' '}
+              <code className="rounded bg-white/70 px-1.5 py-0.5 font-mono text-xs">GEMINI_API_KEY</code>) in your environment
+              and restart the server to enable AI insight generation. The verified platform facts below are always
               available because they come straight from the database.
             </p>
           </div>
@@ -213,7 +214,7 @@ export default function AdminAiInsightsPage() {
             <p className="mx-auto mt-1.5 max-w-lg text-sm leading-relaxed text-muted">
               {aiConfigured
                 ? 'Generate insights to get a short, honest analysis of the verified facts above: trends, categories, areas, bottlenecks and practical suggestions.'
-                : 'Insight generation becomes available when Gemini is configured on the server. The verified facts above are always shown from the database.'}
+                : 'Insight generation becomes available when an AI key is configured on the server. The verified facts above are always shown from the database.'}
             </p>
             <Button className="mt-5" onClick={generate} loading={generating} disabled={!aiConfigured}>
               {!generating ? <Sparkles className="h-4 w-4" aria-hidden="true" /> : null}
@@ -225,7 +226,7 @@ export default function AdminAiInsightsPage() {
             <section className="overflow-hidden rounded-3xl bg-forest p-6 text-white sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-mint">
-                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Gemini analysis
+                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> AI analysis
                 </p>
                 {generatedAt ? <p className="text-xs text-mint/80">Generated {relativeTime(generatedAt)}</p> : null}
               </div>

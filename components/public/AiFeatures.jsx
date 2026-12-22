@@ -5,7 +5,7 @@ const FEATURES = [
     icon: Bot,
     title: 'AI Food Assistant',
     text: 'A chat helper that answers questions about donating, requesting food, pickup codes and accounts, in English or Urdu.',
-    tag: 'Gemini',
+    tag: 'AI',
   },
   {
     icon: ScanSearch,
@@ -17,7 +17,7 @@ const FEATURES = [
     icon: FileText,
     title: 'AI description writer',
     text: 'Donors enter the basic details and get a clear, honest description draft to review, edit and approve before publishing.',
-    tag: 'Gemini',
+    tag: 'AI',
   },
   {
     icon: ShieldAlert,
@@ -29,7 +29,7 @@ const FEATURES = [
     icon: LineChart,
     title: 'AI impact insights',
     text: 'Admin-only analysis of real platform totals: trends, popular categories, active areas, bottlenecks and improvement ideas.',
-    tag: 'Gemini',
+    tag: 'AI',
   },
 ];
 
@@ -42,7 +42,7 @@ export default function AiFeatures() {
             <span className="eyebrow">Intelligence with guardrails</span>
             <h2 className="mt-3 text-3xl font-extrabold sm:text-[38px] sm:leading-tight">AI that assists people. Rules that protect them.</h2>
             <p className="mt-4 max-w-md text-[16px] leading-relaxed text-muted">
-              FoodBridge uses Google Gemini where it adds real value: writing, explaining and summarising. Safety checks,
+              FoodBridge uses AI where it adds real value: writing, explaining and summarising. Safety checks,
               permissions and ranking stay deterministic and server-side.
             </p>
             <div className="mt-6 rounded-2xl border border-line bg-white p-5 shadow-soft">

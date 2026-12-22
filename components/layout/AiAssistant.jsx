@@ -97,7 +97,7 @@ export default function AiAssistant() {
           <div ref={scrollRef} className="scrollbar-thin flex-1 space-y-3 overflow-y-auto bg-canvas/60 px-4 py-4">
             {!configured ? (
               <div className="rounded-xl border border-[#F6E3B4] bg-[#FDF4DF] p-3.5 text-sm leading-relaxed text-[#7a5200]">
-                The AI assistant is not configured on this server. An administrator needs to add <code className="rounded bg-white/70 px-1">GEMINI_API_KEY</code>.
+                The AI assistant is not configured on this server. An administrator needs to add <code className="rounded bg-white/70 px-1">OPENROUTER_API_KEY</code> or <code className="rounded bg-white/70 px-1">GEMINI_API_KEY</code>.
                 You can still read the FAQ on the home page or send a message on the Contact page.
               </div>
             ) : null}
