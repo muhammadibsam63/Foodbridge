@@ -16,6 +16,8 @@ const pickupVerificationSchema = new mongoose.Schema(
     usedAt: { type: Date, default: null },
     verifiedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
     method: { type: String, enum: ['code', 'qr'], default: 'code' },
+    // True only for records created by the isolated demo seed (lib/demoSeed.js).
+    demo: { type: Boolean, default: false, index: true },
   },
   { timestamps: true }
 );

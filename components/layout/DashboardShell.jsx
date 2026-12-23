@@ -20,6 +20,7 @@ import {
   faClipboardList,
   faClockRotateLeft,
   faFileLines,
+  faFlask,
   faGaugeHigh,
   faGear,
   faHandHoldingHeart,
@@ -45,6 +46,7 @@ import { apiFetch } from '@/utils/api';
 import { cn } from '@/utils/cn';
 import { initials, relativeTime } from '@/utils/format';
 import { ROLE_LABEL as BASE_ROLE_LABEL } from '@/lib/constants';
+import { isPublicDemoMode } from '@/lib/demoMode';
 
 const ROLE_LABEL = { volunteer: 'Volunteer', ...BASE_ROLE_LABEL };
 import { gsap, useGSAP } from '@/components/anim/gsap';
@@ -154,6 +156,11 @@ const NAVIGATION = {
         { href: '/admin/activity', label: 'Activity Logs', icon: faClockRotateLeft, exact: true },
         { href: '/admin/profile', label: 'Edit Profile', icon: faUserPen, exact: true },
         { href: '/admin/settings', label: 'System Settings', icon: faGear, exact: true },
+        // Demo Controls appears only in the demo environment; /admin/demo
+        // itself stays reachable by URL and explains how to enable demo mode.
+        ...(isPublicDemoMode()
+          ? [{ href: '/admin/demo', label: 'Demo Controls', icon: faFlask, exact: true }]
+          : []),
       ],
     },
   ],

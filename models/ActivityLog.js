@@ -12,6 +12,8 @@ const activityLogSchema = new mongoose.Schema(
     meta: { type: mongoose.Schema.Types.Mixed, default: {} },
     ip: { type: String, trim: true, maxlength: 80, default: '' },
     userAgent: { type: String, trim: true, maxlength: 300, default: '' },
+    // True only for records created by the isolated demo seed (lib/demoSeed.js).
+    demo: { type: Boolean, default: false, index: true },
   },
   { timestamps: true }
 );

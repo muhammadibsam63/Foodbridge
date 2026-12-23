@@ -10,6 +10,8 @@ const notificationSchema = new mongoose.Schema(
     link: { type: String, trim: true, maxlength: 300, default: '' },
     read: { type: Boolean, default: false },
     readAt: { type: Date, default: null },
+    // True only for records created by the isolated demo seed (lib/demoSeed.js).
+    demo: { type: Boolean, default: false, index: true },
   },
   { timestamps: true }
 );

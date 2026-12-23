@@ -32,6 +32,8 @@ const organizationSchema = new mongoose.Schema(
     reviewedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
     reviewedAt: { type: Date, default: null },
     submittedAt: { type: Date, default: Date.now },
+    // True only for records created by the isolated demo seed (lib/demoSeed.js).
+    demo: { type: Boolean, default: false, index: true },
   },
   { timestamps: true }
 );

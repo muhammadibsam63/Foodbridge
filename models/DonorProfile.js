@@ -12,6 +12,8 @@ const donorProfileSchema = new mongoose.Schema(
     lat: { type: Number, default: null },
     lng: { type: Number, default: null },
     bio: { type: String, trim: true, maxlength: 400, default: '' },
+    // True only for records created by the isolated demo seed (lib/demoSeed.js).
+    demo: { type: Boolean, default: false, index: true },
   },
   { timestamps: true }
 );

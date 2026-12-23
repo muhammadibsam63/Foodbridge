@@ -27,6 +27,8 @@ import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
 import { useToast } from '@/components/ui/Toast';
 import { AuthCard, ErrorBanner, PasswordField, TextField, useAuthEntrance } from './authUi';
+import { isPublicDemoMode } from '@/lib/demoMode';
+import { DEMO_PASSWORD, DEMO_ROLE_ACCOUNTS } from '@/components/demo/demoAccounts';
 
 // One-tap demo accounts (owner decision 2026-12-22): shown below Sign in,
 // clicking a card fills the form and signs in automatically.
@@ -104,6 +106,24 @@ const DEMO_ACCOUNTS = [
     arrow: 'text-[#0E9F6E]',
   },
 ];
+
+// In the demo environment (NEXT_PUBLIC_DEMO_MODE=true) the same cards point
+// at the isolated demo accounts instead of the production demo accounts.
+// Card styling is reused per role; only identity fields change. When demo
+// mode is off, production cards above are used exactly as before.
+const DEMO_ENVIRONMENT = isPublicDemoMode();
+const DEMO_ENV_ACCOUNTS = DEMO_ROLE_ACCOUNTS.map((demo) => {
+  const style = DEMO_ACCOUNTS.find((account) => account.role === demo.role) || {};
+  return {
+    ...style,
+    role: demo.role,
+    title: demo.title,
+    description: demo.description,
+    email: demo.email,
+    password: DEMO_PASSWORD,
+  };
+});
+const LOGIN_DEMO_ACCOUNTS = DEMO_ENVIRONMENT ? DEMO_ENV_ACCOUNTS : DEMO_ACCOUNTS;
 
 const ROLE_AREAS = [
   { prefix: '/admin', label: 'admin dashboard' },
@@ -290,13 +310,15 @@ export default function LoginForm({ next = '' }) {
             <div>
               <h2 className="flex items-center justify-center gap-2 text-center font-display text-[15px] font-extrabold tracking-tight text-ink">
                 <Icon icon={faShieldHalved} className="h-4 w-4 text-emerald" />
-                Demo Accounts — tap to sign in
+                {DEMO_ENVIRONMENT ? 'Demo Environment — tap a role to sign in' : 'Demo Accounts — tap to sign in'}
               </h2>
               <p className="mt-1 text-center text-xs text-muted">
-                One tap fills the form and opens that dashboard.
+                {DEMO_ENVIRONMENT
+                  ? 'Presentation accounts on isolated demo data. Real production data is not affected.'
+                  : 'One tap fills the form and opens that dashboard.'}
               </p>
               <div className="mt-4 grid gap-3.5 sm:grid-cols-2">
-                {DEMO_ACCOUNTS.map((account) => {
+                {LOGIN_DEMO_ACCOUNTS.map((account) => {
                   const selected = selectedDemo === account.role;
                   return (
                     <button

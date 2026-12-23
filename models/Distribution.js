@@ -30,6 +30,8 @@ const distributionSchema = new mongoose.Schema(
     notes: { type: String, trim: true, maxlength: 1000, default: '' },
     evidenceUrl: { type: String, trim: true, maxlength: 600, default: '' },
     distributedAt: { type: Date, default: Date.now },
+    // True only for records created by the isolated demo seed (lib/demoSeed.js).
+    demo: { type: Boolean, default: false, index: true },
   },
   { timestamps: true }
 );

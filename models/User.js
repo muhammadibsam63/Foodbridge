@@ -26,6 +26,8 @@ const userSchema = new mongoose.Schema(
     emailVerificationExpires: { type: Date, select: false },
     passwordChangedAt: { type: Date, default: null },
     lastLoginAt: { type: Date, default: null },
+    // True only for records created by the isolated demo seed (lib/demoSeed.js).
+    demo: { type: Boolean, default: false, index: true },
   },
   { timestamps: true }
 );

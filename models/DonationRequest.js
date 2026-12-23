@@ -20,6 +20,8 @@ const requestSchema = new mongoose.Schema(
     completedAt: { type: Date, default: null },
     distributionNotes: { type: String, trim: true, maxlength: 400, default: '' },
     distributedCount: { type: Number, default: null },
+    // True only for records created by the isolated demo seed (lib/demoSeed.js).
+    demo: { type: Boolean, default: false, index: true },
   },
   { timestamps: true }
 );

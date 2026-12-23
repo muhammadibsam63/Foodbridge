@@ -6,6 +6,7 @@ import { LogoMark } from '@/components/ui/Logo';
 import BackToTopButton from '@/components/layout/BackToTopButton';
 import { ApkDownloadButton, InstallButton } from '@/components/pwa/InstallApp';
 import Reveal from '@/components/anim/Reveal';
+import { isPublicDemoMode } from '@/lib/demoMode';
 
 const PLATFORM_LINKS = [
   { href: '/', label: 'Home' },
@@ -14,6 +15,8 @@ const PLATFORM_LINKS = [
   { href: '/available-food', label: 'Available Food' },
   { href: '/impact', label: 'Impact' },
   { href: '/#faq', label: 'FAQ' },
+  // Demo Guide link appears only in the demo environment.
+  ...(isPublicDemoMode() ? [{ href: '/demo-guide', label: 'Demo Guide' }] : []),
 ];
 
 const GET_INVOLVED_LINKS = [
