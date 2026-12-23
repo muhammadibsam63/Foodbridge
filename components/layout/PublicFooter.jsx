@@ -4,6 +4,7 @@ import { faArrowRight, faArrowUpRightFromSquare, faEnvelope } from '@fortawesome
 import Icon from '@/components/ui/Icon';
 import { LogoMark } from '@/components/ui/Logo';
 import BackToTopButton from '@/components/layout/BackToTopButton';
+import { ApkDownloadButton, InstallButton } from '@/components/pwa/InstallApp';
 import Reveal from '@/components/anim/Reveal';
 
 const PLATFORM_LINKS = [
@@ -163,6 +164,10 @@ export default function PublicFooter() {
                   Find Food
                   <Icon icon={faArrowRight} className="h-3.5 w-3.5 text-mint transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" />
                 </Link>
+              </div>
+              <div className="mt-4 flex flex-col justify-center gap-3 sm:flex-row">
+                <InstallButton className="w-full justify-center rounded-full sm:w-auto" />
+                <ApkDownloadButton className="w-full rounded-full sm:w-auto" />
               </div>
             </div>
           </div>

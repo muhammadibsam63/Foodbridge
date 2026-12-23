@@ -11,7 +11,9 @@
     "lint": "eslint .",
     "seed": "node --env-file-if-exists=.env.local scripts/seed.mjs",
     "db:check": "node --env-file-if-exists=.env.local scripts/db-check.mjs",
-    "test:smoke": "node scripts/smoke-test.mjs"
+    "test:smoke": "node scripts/smoke-test.mjs",
+    "prebuild": "node scripts/generate-pwa-icons.mjs",
+    "icons": "node scripts/generate-pwa-icons.mjs"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.3.1",

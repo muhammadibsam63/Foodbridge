@@ -38,6 +38,7 @@ import Faq from '@/components/public/Faq';
 import DonationCard from '@/components/public/DonationCard';
 import SectionHeading from '@/components/public/SectionHeading';
 import FinalCta from '@/components/public/FinalCta';
+import { InstallSection } from '@/components/pwa/InstallApp';
 import Reveal from '@/components/anim/Reveal';
 import CountUp from '@/components/anim/CountUp';
 import Preloader from '@/components/anim/Preloader';
@@ -609,6 +610,8 @@ export default async function HomePage() {
           </p>
         </div>
       </section>
+
+      <InstallSection />
 
       <FinalCta />
     </>
