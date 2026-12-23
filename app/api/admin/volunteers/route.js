@@ -40,19 +40,24 @@ export async function GET(req) {
     ]);
 
     const userIds = profiles.map((p) => p.user);
-    const [users, deliveredRows] = await Promise.all([
+    const [users, deliveredRows, activeRows] = await Promise.all([
       User.find({ _id: { $in: userIds } }).select('name email status createdAt').lean(),
       VolunteerAssignment.aggregate([
         { $match: { volunteer: { $in: userIds }, status: 'delivered' } },
         { $group: { _id: '$volunteer', count: { $sum: 1 } } },
       ]),
+      VolunteerAssignment.aggregate([
+        { $match: { volunteer: { $in: userIds }, status: { $nin: ['delivered', 'cancelled'] } } },
+        { $group: { _id: '$volunteer', count: { $sum: 1 } } },
+      ]),
     ]);
     const userMap = new Map(users.map((u) => [String(u._id), u]));
     const deliveredMap = new Map(deliveredRows.map((r) => [String(r._id), r.count]));
+    const activeMap = new Map(activeRows.map((r) => [String(r._id), r.count]));
 
     return ok({
       volunteers: profiles.map((p) =>
-        shapeVolunteer(p, userMap.get(String(p.user)), { completedTasks: deliveredMap.get(String(p.user)) || 0 })
+        shapeVolunteer(p, userMap.get(String(p.user)), { completedTasks: deliveredMap.get(String(p.user)) || 0, activeTasks: activeMap.get(String(p.user)) || 0 })
       ),
       pendingCount,
       pagination: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) },

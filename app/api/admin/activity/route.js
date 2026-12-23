@@ -16,12 +16,25 @@ export async function GET(req) {
     const { page, limit, skip } = parsePagination(searchParams, { defaultLimit: 20, maxLimit: 100 });
     const q = (searchParams.get('q') || '').trim().slice(0, 80);
     const action = (searchParams.get('action') || '').trim().slice(0, 60);
+    const entityType = (searchParams.get('entityType') || '').trim().slice(0, 60);
+    const entityId = (searchParams.get('entityId') || '').trim().slice(0, 60);
+    const actorRole = (searchParams.get('actorRole') || '').trim().slice(0, 30);
+    const from = searchParams.get('from');
+    const to = searchParams.get('to');
 
     const query = {};
     if (action) query.action = { $regex: `^${escapeRegex(action)}` };
+    if (entityType) query.entityType = entityType;
+    if (entityId) query.entityId = entityId;
+    if (actorRole) query.actorRole = actorRole;
+    if (from || to) {
+      query.createdAt = {};
+      if (from && !Number.isNaN(Date.parse(from))) query.createdAt.$gte = new Date(from);
+      if (to && !Number.isNaN(Date.parse(to))) query.createdAt.$lte = new Date(to);
+    }
     if (q) {
       const rx = new RegExp(escapeRegex(q), 'i');
-      query.$or = [{ actorName: rx }, { description: rx }, { action: rx }, { entityType: rx }];
+      query.$or = [{ actorName: rx }, { description: rx }, { action: rx }, { entityType: rx }, { entityId: rx }];
     }
 
     const [logs, total, contactMessages] = await Promise.all([

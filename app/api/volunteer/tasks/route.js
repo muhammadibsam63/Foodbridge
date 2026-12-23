@@ -97,6 +97,15 @@ export async function PATCH(req) {
       );
     }
 
+    if (nextStatus === 'collected' || nextStatus === 'delivered') {
+      const gateDonation = await Donation.findById(assignment.donation).select('status').lean();
+      if (nextStatus === 'collected' && !['ready_for_pickup','picked_up','completed'].includes(gateDonation?.status)) {
+        return fail('The donor has not marked this food ready yet, so it cannot be collected.', 409);
+      }
+      if (nextStatus === 'delivered' && !['picked_up','completed'].includes(gateDonation?.status)) {
+        return fail('Pickup verification is still pending. The organization must verify the pickup code before delivery can be confirmed.', 409);
+      }
+    }
     const now = new Date();
     const set = { status: nextStatus };
     const stageField = ASSIGNMENT_STAGE_FIELD[nextStatus];

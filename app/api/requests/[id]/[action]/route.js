@@ -3,6 +3,7 @@ import { connectDB } from '@/lib/mongodb';
 import DonationRequest from '@/models/DonationRequest';
 import Donation from '@/models/Donation';
 import PickupVerification from '@/models/PickupVerification';
+import Distribution from '@/models/Distribution';
 import WelfareOrganization from '@/models/WelfareOrganization';
 import { requireUser, ok, fail, readJson, handleError, checkRate, zodFail } from '@/lib/api';
 import { requestRespondSchema, completeDistributionSchema } from '@/lib/validation';
@@ -187,7 +188,7 @@ async function markReadyForPickup(req, user, request, donation) {
 
   const code = generatePickupCode();
   const token = randomToken(20);
-  const expiresAt = new Date(Math.min(Math.max(graceEnd, now.getTime() + 30 * 60 * 1000), now.getTime() + 48 * 3600 * 1000));
+  const expiresAt = new Date(Math.min(graceEnd, now.getTime() + 48 * 3600 * 1000)); // never beyond pickup window + 12h grace
 
   let regenerated = false;
   if (existing) {
@@ -304,6 +305,13 @@ async function completeDistribution(req, user, request) {
   if (!donation) return fail('Donation not found.', 404);
   if (donation.status !== 'picked_up') {
     return fail('Verify the pickup first. Distribution can only be recorded after pickup verification.', 409);
+  }
+  const distributionEvents = await Distribution.find({ donation: donation._id }).select('quantityDistributed').lean();
+  if (distributionEvents.length) {
+    const distributedTotal = distributionEvents.reduce((sum, e) => sum + (e.quantityDistributed || 0), 0);
+    if (distributedTotal < request.requestedQuantity - 1e-9) {
+      return fail(`Only ${distributedTotal} of ${request.requestedQuantity} ${donation.quantityUnit} have been recorded as distributed. Record the remaining distribution before completing.`, 409);
+    }
   }
 
   const updatedRequest = await DonationRequest.findOneAndUpdate(

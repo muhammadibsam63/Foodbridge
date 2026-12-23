@@ -14,7 +14,7 @@ export const dynamic = 'force-dynamic';
 
 // Role-scoped request list. Private pickup addresses are only shared after a request is accepted.
 export async function GET(req) {
-  const auth = await requireUser();
+  const auth = await requireUser(['donor','welfare','admin']);
   if (auth.response) return auth.response;
   const { user } = auth;
 
@@ -124,7 +124,7 @@ export async function GET(req) {
         requestedQuantity: r.requestedQuantity,
         collectionNotes: r.collectionNotes || '',
         pickupContactName: r.pickupContactName,
-        pickupContactPhone: isDonor && !['approved', 'completed'].includes(r.status) ? undefined : r.pickupContactPhone,
+        pickupContactPhone: isStaff || (isDonor && ['approved','completed'].includes(r.status)) || (isWelfare && ['approved','completed'].includes(r.status)) ? r.pickupContactPhone : undefined,
         vehicleType: r.vehicleType || '',
         donorResponseNote: r.donorResponseNote || '',
         distributionNotes: r.distributionNotes || '',

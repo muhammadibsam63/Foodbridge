@@ -19,7 +19,7 @@ const RANK = { awaiting_ready: 0, active: 1, expired: 2, used: 3, revoked: 4 };
 //   still waiting for the donor to mark them ready (no code yet).
 // - One-time codes and QR tokens are returned only to the donor who owns the pickup.
 export async function GET(req) {
-  const auth = await requireUser();
+  const auth = await requireUser(['donor','welfare','admin']);
   if (auth.response) return auth.response;
   const { user } = auth;
 
@@ -30,7 +30,7 @@ export async function GET(req) {
 
     const { searchParams } = new URL(req.url);
     const statusParam = searchParams.get('status');
-    const status = statusParam && VERIFICATION_STATUSES.includes(statusParam) ? statusParam : '';
+    const status = statusParam && [...VERIFICATION_STATUSES,'awaiting_ready'].includes(statusParam) ? statusParam : '';
 
     const query = {};
     if (user.role === 'donor' || user.role === 'welfare') {
@@ -40,7 +40,8 @@ export async function GET(req) {
       const owned = await DonationRequest.find({ [field]: user.id }).select('_id').lean();
       query.request = { $in: owned.map((r) => r._id) };
     }
-    if (status) query.status = status;
+    if (status && status !== 'awaiting_ready') query.status = status;
+    if (status === 'awaiting_ready') query._id = null; // only synthetic items below
 
     let finder = PickupVerification.find(query).sort({ createdAt: -1 }).limit(100);
     if (user.role === 'donor') finder = finder.select('+code +token');
@@ -48,14 +49,20 @@ export async function GET(req) {
 
     // Accepted requests that do not have a pickup verification record yet.
     let pendingReady = [];
-    if ((user.role === 'donor' || user.role === 'welfare') && (!status || status === 'active')) {
+    if (!status || status === 'active' || status === 'awaiting_ready') {
+      const allVerificationRequestIds = await PickupVerification.find(
+        user.role === 'admin' ? {} : {}
+      ).select('request').lean();
       const reqQuery = {
         status: 'approved',
-        _id: { $nin: verifications.map((v) => v.request) },
+        _id: { $nin: allVerificationRequestIds.map((v) => v.request) },
       };
       if (user.role === 'donor') reqQuery.donor = user.id;
-      else reqQuery.organization = user.id;
-      pendingReady = await DonationRequest.find(reqQuery).sort({ respondedAt: -1 }).limit(50).lean();
+      else if (user.role === 'welfare') reqQuery.organization = user.id;
+      const candidates = await DonationRequest.find(reqQuery).sort({ respondedAt: -1 }).limit(50).lean();
+      const candidateDonations = await Donation.find({ _id: { $in: candidates.map((r) => r.donation) } }).select('status').lean();
+      const liveDonationIds = new Set(candidateDonations.filter((d) => ['accepted','ready_for_pickup'].includes(d.status)).map((d) => String(d._id)));
+      pendingReady = candidates.filter((r) => liveDonationIds.has(String(r.donation)));
     }
 
     const requestIds = [...new Set([...verifications.map((v) => String(v.request)), ...pendingReady.map((r) => String(r._id))])];

@@ -48,6 +48,12 @@ const DEMO = {
 };
 
 async function main() {
+  const uri = process.env.MONGODB_URI || '';
+  const dbName = (uri.split('/').pop() || '').split('?')[0];
+  if ((process.env.NODE_ENV === 'production' || dbName === 'foodbridge') && !process.argv.includes('--force-prod')) {
+    console.error('Refusing to seed: this looks like the production database. Re-run with --force-prod only if you truly intend to wipe it.');
+    process.exit(1);
+  }
   console.log('\nFOODBRIDGE sample data loader');
   console.log('----------------------------------------');
   await connectDB();

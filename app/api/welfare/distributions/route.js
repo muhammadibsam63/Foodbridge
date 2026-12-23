@@ -99,7 +99,8 @@ export async function POST(req) {
     await connectDB();
     const { donation, request, error: ownershipError } = await findOwnedDonation(auth.user.id, data.donationId);
     if (ownershipError) return ownershipError;
-    if (!['picked_up', 'completed'].includes(donation.status)) {
+    if (donation.status === 'completed') return fail('This donation is already completed. No more distribution can be recorded.', 409);
+    if (donation.status !== 'picked_up') {
       return fail('Verify the pickup first. Distribution can only be recorded after the food is picked up.', 409);
     }
 
@@ -140,6 +141,15 @@ export async function POST(req) {
       request,
     });
     const readyToComplete = summary.remainingQuantity <= 0 && donation.status === 'picked_up';
+    let completedNow = false;
+    if (readyToComplete) {
+      const now = new Date();
+      const upd = await Donation.findOneAndUpdate({ _id: donation._id, status: 'picked_up' }, { $set: { status: 'completed', completedAt: now, distributedCount: summary.totalBeneficiaries } }, { new: true }).lean();
+      if (upd) {
+        completedNow = true;
+        await DonationRequest.findOneAndUpdate({ _id: request._id, status: 'approved' }, { $set: { status: 'completed', completedAt: now, distributedCount: summary.totalBeneficiaries } });
+      }
+    }
 
     await notify(donation.donor, {
       type: NOTIFICATION_TYPES.DONATION_COMPLETED,
@@ -167,9 +177,9 @@ export async function POST(req) {
     return ok(
       {
         distribution: shapeDistribution(event.toObject(), donation),
-        summary: { ...summary, quantityUnit: donation.quantityUnit, donationStatus: donation.status, readyToComplete },
+        summary: { ...summary, quantityUnit: donation.quantityUnit, donationStatus: completedNow ? 'completed' : donation.status, readyToComplete, completed: completedNow },
         message: readyToComplete
-          ? 'Distribution recorded. Nothing remains — you can now mark this donation complete.'
+          ? 'Distribution recorded. The donation is now complete.'
           : `Distribution recorded. ${summary.remainingQuantity} ${donation.quantityUnit} remain to distribute.`,
       },
       { status: 201 }

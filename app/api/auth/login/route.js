@@ -32,14 +32,11 @@ export async function POST(req) {
       if (matches.length === 1) user = matches[0];
     }
 
-    if (!user) return fail(generic, 401);
-    if (user.status === 'suspended') {
-      return fail(
-        `This account is suspended.${user.suspendedReason ? ` Reason: ${user.suspendedReason}` : ''} Contact FoodBridge support if you think this is a mistake.`,
-        403
-      );
+    if (!user) {
+      // Dummy compare so missing accounts take the same time as wrong passwords.
+      await verifyPassword(password, '$2a$12$invalidinvalidinvalidinvalidinvalidinvalidinvalidinva');
+      return fail(generic, 401);
     }
-
     const valid = await verifyPassword(password, user.passwordHash);
     if (!valid) {
       await logActivity({
@@ -53,6 +50,12 @@ export async function POST(req) {
       return fail(generic, 401);
     }
 
+    if (user.status === 'suspended') {
+      return fail(
+        `This account is suspended.${user.suspendedReason ? ` Reason: ${user.suspendedReason}` : ''} Contact FoodBridge support if you think this is a mistake.`,
+        403
+      );
+    }
     user.lastLoginAt = new Date();
     await user.save();
 

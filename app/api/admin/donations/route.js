@@ -1,6 +1,8 @@
 import { connectDB } from '@/lib/mongodb';
 import Donation from '@/models/Donation';
 import User from '@/models/User';
+import WelfareOrganization from '@/models/WelfareOrganization';
+import DonationRequest from '@/models/DonationRequest';
 import { requireUser, ok, handleError, escapeRegex, parsePagination } from '@/lib/api';
 import { DONATION_STATUSES } from '@/lib/constants';
 import { expireStaleDonations } from '@/lib/lifecycle';
@@ -41,13 +43,21 @@ export async function GET(req) {
     const userIds = [...new Set([...docs.map((d) => String(d.donor)), ...docs.filter((d) => d.acceptedOrganization).map((d) => String(d.acceptedOrganization))])];
     const users = await User.find({ _id: { $in: userIds } }).select('name email').lean();
     const userMap = new Map(users.map((u) => [String(u._id), u]));
+    const orgProfiles = await WelfareOrganization.find({ user: { $in: userIds } }).select('user orgName').lean();
+    const orgNameMap = new Map(orgProfiles.map((o) => [String(o.user), o.orgName]));
+    const requestCounts = await DonationRequest.aggregate([
+      { $match: { donation: { $in: docs.map((d) => d._id) } } },
+      { $group: { _id: '$donation', count: { $sum: 1 } } },
+    ]);
+    const requestCountMap = new Map(requestCounts.map((r) => [String(r._id), r.count]));
 
     return ok({
       donations: docs.map((d) => ({
         ...fullDonation(d),
         donorName: userMap.get(String(d.donor))?.name || 'Unknown donor',
         donorEmail: userMap.get(String(d.donor))?.email || '',
-        acceptedOrganizationName: d.acceptedOrganization ? userMap.get(String(d.acceptedOrganization))?.name || '' : '',
+        acceptedOrganizationName: d.acceptedOrganization ? orgNameMap.get(String(d.acceptedOrganization)) || userMap.get(String(d.acceptedOrganization))?.name || '' : '',
+        requestsCount: requestCountMap.get(String(d._id)) || 0,
       })),
       statusCounts: Object.fromEntries(statusRows.map((r) => [r._id, r.count])),
       pagination: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) },

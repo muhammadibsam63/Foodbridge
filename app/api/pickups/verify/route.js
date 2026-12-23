@@ -44,6 +44,7 @@ export async function POST(req) {
       verification = await PickupVerification.findOne({ token }).select('+token +code');
       if (!verification) return fail('This QR code is not valid. Ask the donor to show a new pickup code.', 400);
       if (String(verification.organization) !== auth.user.id) {
+        await logActivity({ actor: auth.user, action: 'pickup.verify_failed', entityType: 'Donation', entityId: verification.donation, description: 'Pickup verification failed: code belongs to another organization', meta: { reason: 'wrong_organization', requestId: String(verification.request) }, req });
         return fail('This pickup code belongs to another organization.', 403);
       }
     } else {
@@ -54,7 +55,14 @@ export async function POST(req) {
       if (!verification) {
         return fail('The donor has not marked this donation ready for pickup yet. Ask the donor to generate the pickup code first.', 409);
       }
+      if (verification.status === 'used') return fail('This pickup was already verified. A pickup code works only once.', 409);
+      if (verification.status === 'expired' || new Date(verification.expiresAt) <= new Date()) {
+        await PickupVerification.updateOne({ _id: verification._id, status: 'active' }, { $set: { status: 'expired' } });
+        await logActivity({ actor: auth.user, action: 'pickup.verify_failed', entityType: 'Donation', entityId: verification.donation, description: 'Pickup verification failed: code expired', meta: { reason: 'expired', requestId: String(verification.request) }, req });
+        return fail('This pickup code has expired. Ask the donor to open Pickup Status and generate a new code.', 409);
+      }
       if (verification.code !== code) {
+        await logActivity({ actor: auth.user, action: 'pickup.verify_failed', entityType: 'Donation', entityId: verification.donation, description: 'Pickup verification failed: incorrect code', meta: { reason: 'wrong_code', requestId: String(verification.request) }, req });
         return fail('The pickup code is not correct. Check the 6-digit code shown by the donor.', 400, {
           fields: { code: 'The pickup code is not correct.' },
         });
