@@ -51,7 +51,9 @@ const config = {
       },
       keyframes: {
         shimmer: { '100%': { transform: 'translateX(100%)' } },
-        fadeUp: { '0%': { opacity: 0, transform: 'translateY(8px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
+        /* Final keyframe must be transform:none — a retained transform (fill both)
+           would make the wrapper a containing block and trap fixed modals inside it. */
+        fadeUp: { '0%': { opacity: 0, transform: 'translateY(8px)' }, '100%': { opacity: 1, transform: 'none' } },
         pulseSoft: { '0%,100%': { opacity: 1 }, '50%': { opacity: 0.55 } },
       },
       animation: {

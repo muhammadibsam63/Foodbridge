@@ -108,7 +108,7 @@ export default function AiAssistant() {
           id="foodbridge-ai-assistant"
           role="dialog"
           aria-label="FoodBridge AI assistant"
-          className="fixed bottom-24 right-4 z-[75] flex h-[min(580px,74vh)] w-[min(400px,calc(100vw-2rem))] animate-pop flex-col overflow-hidden rounded-[26px] border border-line bg-white shadow-pop"
+          className="fixed bottom-24 right-4 z-[75] flex h-[min(580px,calc(100dvh-7.5rem))] w-[min(400px,calc(100vw-2rem))] animate-pop flex-col overflow-hidden rounded-[26px] border border-line bg-white shadow-pop"
         >
           <div className="relative overflow-hidden bg-forest px-5 py-4 text-white">
             <div className="pointer-events-none absolute -right-10 -top-14 h-32 w-32 rounded-full bg-emerald/50 blur-2xl" aria-hidden="true" />
@@ -136,7 +136,7 @@ export default function AiAssistant() {
             </div>
           </div>
 
-          <div ref={scrollRef} className="scrollbar-thin flex-1 space-y-3.5 overflow-y-auto bg-canvas/70 px-4 py-4">
+          <div ref={scrollRef} className="scrollbar-thin min-h-0 flex-1 space-y-3.5 overflow-y-auto overscroll-contain bg-canvas/70 px-4 py-4">
             {!configured ? (
               <div className="rounded-2xl border border-[#F6E3B4] bg-[#FDF4DF] p-4 text-sm leading-relaxed text-[#7a5200]" role="status">
                 <p className="font-bold">The AI assistant is not available right now.</p>
