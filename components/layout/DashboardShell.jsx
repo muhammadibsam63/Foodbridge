@@ -26,7 +26,10 @@ import {
   faHouse,
   faInbox,
   faMagnifyingGlass,
+  faBoxesStacked,
+  faPeopleCarryBox,
   faQrcode,
+  faScaleBalanced,
   faRightFromBracket,
   faShieldHalved,
   faTruckFast,
@@ -41,7 +44,9 @@ import { useToast } from '@/components/ui/Toast';
 import { apiFetch } from '@/utils/api';
 import { cn } from '@/utils/cn';
 import { initials, relativeTime } from '@/utils/format';
-import { ROLE_LABEL } from '@/lib/constants';
+import { ROLE_LABEL as BASE_ROLE_LABEL } from '@/lib/constants';
+
+const ROLE_LABEL = { volunteer: 'Volunteer', ...BASE_ROLE_LABEL };
 import { gsap, useGSAP } from '@/components/anim/gsap';
 
 // Shell contract (unchanged): <DashboardShell role="donor|welfare|admin" user={user}>{children}</DashboardShell>
@@ -98,6 +103,23 @@ const NAVIGATION = {
       ],
     },
   ],
+  volunteer: [
+    {
+      group: 'Main',
+      items: [
+        { href: '/volunteer', label: 'Overview', icon: faGaugeHigh, exact: true },
+        { href: '/volunteer/tasks', label: 'My Tasks', icon: faTruckFast, badge: 'tasks', exact: true },
+        { href: '/volunteer/history', label: 'Delivery History', icon: faClockRotateLeft, exact: true },
+      ],
+    },
+    {
+      group: 'Account',
+      items: [
+        { href: '/volunteer/profile', label: 'Edit Profile', icon: faUserPen, exact: true },
+        { href: '/volunteer/notifications', label: 'Notifications', icon: faBell, badge: 'notifications', exact: true },
+      ],
+    },
+  ],
   admin: [
     {
       group: 'Overview',
@@ -112,11 +134,14 @@ const NAVIGATION = {
         { href: '/admin/donations', label: 'Donation Management', icon: faBoxOpen, exact: true },
         { href: '/admin/requests', label: 'Request Management', icon: faClipboardList, exact: true },
         { href: '/admin/pickups', label: 'Pickup Management', icon: faTruckFast, exact: true },
+        { href: '/admin/volunteers', label: 'Volunteer Management', icon: faPeopleCarryBox, badge: 'volunteers', exact: true },
+        { href: '/admin/distributions', label: 'Distributions', icon: faBoxesStacked, exact: true },
       ],
     },
     {
       group: 'Insights',
       items: [
+        { href: '/admin/reconciliation', label: 'Reconciliation', icon: faScaleBalanced, exact: true },
         { href: '/admin/reports', label: 'Reports', icon: faFileLines, exact: true },
         { href: '/admin/analytics', label: 'Analytics', icon: faChartColumn, exact: true },
         { href: '/admin/ai-insights', label: 'AI Insights', icon: faWandMagicSparkles, exact: true },
@@ -138,12 +163,14 @@ const SEARCH_TARGET = {
   donor: '/donor/donations',
   welfare: '/welfare/browse',
   admin: '/admin/donations',
+  volunteer: '/volunteer/tasks',
 };
 
 const PROFILE_LINK = {
   donor: '/donor/profile',
   welfare: '/welfare/profile',
   admin: '/admin/profile',
+  volunteer: '/volunteer/profile',
 };
 
 function itemMatches(item, pathname) {
@@ -321,7 +348,7 @@ export default function DashboardShell({ role, user, children }) {
 
   const initialsText = initials(user?.name || 'FB');
   const notifCount = Math.max(unread, badges.notifications || 0);
-  const homeHref = role === 'admin' ? '/admin' : role === 'welfare' ? '/welfare' : '/donor';
+  const homeHref = `/${role}`;
 
   return (
     <div ref={shellRef} className="min-h-screen bg-canvas">
@@ -463,7 +490,7 @@ export default function DashboardShell({ role, user, children }) {
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder={role === 'welfare' ? 'Search food…' : 'Search donations…'}
+              placeholder={role === 'welfare' ? 'Search food…' : role === 'volunteer' ? 'Search tasks…' : 'Search donations…'}
               className="h-10 w-52 rounded-xl border border-line bg-canvas/70 pl-9 pr-3 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-emerald focus:bg-white focus:ring-4 focus:ring-emerald/10 xl:w-64"
               aria-label="Search"
             />

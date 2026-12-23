@@ -42,23 +42,27 @@ AI assists at every step — a food assistant chatbot, smart donation matching, 
 | --- | --- | --- |
 | **Donor** | Restaurant, bakery, caterer, event host, or household with surplus food | Post food quickly, choose who receives it, confirm pickup, see their impact |
 | **Welfare Organization** | Registered NGO, orphanage, shelter, community kitchen | Find suitable nearby food, request it, coordinate pickup, record distribution |
-| **Admin** | Platform operator | Verify organizations, moderate users/donations, monitor impact, export reports |
+| **Volunteer** | Approved community helper with transport | Accept assigned collection/delivery tasks, update task status, earn computed achievements |
+| **Admin** | Platform operator | Verify organizations and volunteers, moderate users/donations, review distributions/reconciliation, monitor impact, export reports |
 
 ## 5. Roles and Permissions
 
-Exactly three roles exist. Nobody can self-register as Admin.
+Exactly four roles exist (donor, welfare, volunteer, admin). Nobody can self-register as Admin; volunteers self-register into a `pending` profile that an admin must approve before assignment.
 
-| Capability | Donor | Welfare Organization | Admin |
+| Capability | Donor | Welfare Organization | Volunteer | Admin |
 | --- | :---: | :---: | :---: |
-| Browse public site and available food | ✅ | ✅ | ✅ |
-| Create/edit/cancel own donations | ✅ | — | Moderate |
-| Request a donation | — | ✅ (only after admin verification) | — |
-| Approve/reject requests on own donations | ✅ | — | — |
-| Verify pickup with one-time code | Issues code | Enters code | View |
-| Verify/reject welfare organizations | — | — | ✅ |
-| Suspend/reactivate users | — | — | ✅ |
-| Platform analytics, reports, CSV export | — | — | ✅ |
-| Notifications | ✅ | ✅ | ✅ |
+| Browse public site and available food | ✅ | ✅ | ✅ | ✅ |
+| Create/edit/cancel own donations | ✅ | — | — | Moderate |
+| Request a donation | — | ✅ (only after admin verification) | — | — |
+| Approve/reject requests on own donations | ✅ | — | — | — |
+| Verify pickup with one-time code | Issues code | Enters code | — (task status only) | View (never sees codes) |
+| Verify/reject welfare organizations | — | — | — | ✅ |
+| Suspend/reactivate users | — | — | — | ✅ |
+| Assign volunteers / advance tasks | — | Assign own | Advance own | — |
+| Record distributions | — | ✅ own | — | View all |
+| Approve volunteers, distributions list, reconciliation | — | — | — | ✅ |
+| Platform analytics, reports, CSV export | — | — | — | ✅ |
+| Notifications | ✅ | ✅ | ✅ | ✅ |
 
 Rules:
 
@@ -130,7 +134,8 @@ Rules:
 - Food detail + request form (quantity, collection notes, pickup contact, vehicle type).
 - My Requests with status timeline; Accepted Donations.
 - Pickup Management and Pickup Verification (6-digit one-time code entry).
-- Distribution History with distribution notes/count.
+- Distribution History with full/partial distribution events (quantity, beneficiaries, location, method), remaining-quantity tracking, and a separate completion step.
+- Volunteers: browse approved volunteers and assign/cancel collection tasks for accepted requests.
 - Organization Profile: details, preferred categories, documents, verification progress, reapply after rejection.
 - Notifications.
 
@@ -141,6 +146,7 @@ Rules:
 - Organization Verification: pending/approved/rejected tabs with real counts, detail view with document preview, approve/reject with confirmation and toast feedback.
 - Donation, Request, and Pickup Management (including pickup method/code status).
 - Reports with CSV exports and contact messages; Analytics with date range; AI Insights from real aggregates.
+- Volunteer Management (approve/reject/suspend/reactivate), Distributions overview (partial/full), and a read-only Reconciliation report (severity counts, search/filter, CSV).
 - Notifications, Activity Logs (audit trail), System Settings persisted in the database.
 
 ### 7.6 Notifications
@@ -229,6 +235,8 @@ Demo accounts were removed from the login page and suspended in production (owne
 - Welfare document upload lives in the organization profile, not in registration.
 - Donor/welfare "Settings" is the profile surface; there is no separate settings backend for those roles.
 - Notifications are in-app with polling; no realtime WebSocket push.
+- Rate limiting is in-memory per instance; pickup codes/tokens are stored plaintext server-side (`select:false`), not hashed.
+- Volunteer task completion never replaces welfare pickup verification or distribution recording; reconciliation reporting is read-only (no auto-repair).
 
 ## 15. Future Roadmap
 
@@ -237,6 +245,5 @@ Demo accounts were removed from the login page and suspended in production (owne
 - Remove demo accounts; add admin-managed account provisioning.
 - Realtime notifications (WebSockets/SSE) and push notifications.
 - Map-based discovery with approximate-area pins (privacy-preserving).
-- Volunteer/driver coordination for pickups organizations cannot collect themselves.
 - Multi-city expansion beyond Karachi with per-city areas and organizations.
 - Impact reporting for partners (PDF/CSV), and public transparency page.

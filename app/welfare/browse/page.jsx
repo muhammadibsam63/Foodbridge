@@ -6,7 +6,7 @@ import { getCurrentUser } from '@/lib/auth';
 import { AREA_NAMES, CATEGORY_VALUES, SAFETY_DISCLAIMER } from '@/lib/constants';
 import { expireStaleDonations } from '@/lib/lifecycle';
 import { publicDonation } from '@/lib/shapes';
-import { escapeRegex } from '@/lib/api';
+import { buildLiveDonationQuery, donationSortSpec } from '@/lib/search';
 import Icon from '@/components/ui/Icon';
 import PageHeader from '@/components/dashboard/PageHeader';
 import Stagger from '@/components/dashboard/Stagger';
@@ -45,18 +45,12 @@ export default async function WelfareBrowsePage({ searchParams }) {
   const requestMap = new Map(myRequests.map((r) => [String(r.donation), r.status]));
   const approved = org?.verificationStatus === 'approved';
 
-  const query = { status: { $in: ['available', 'requested'] }, pickupWindowEnd: { $gt: new Date() } };
-  if (category) query.category = category;
-  if (area) query.pickupArea = area;
-  if (minQuantity) query.quantity = { $gte: minQuantity };
-  if (q) {
-    const rx = new RegExp(escapeRegex(q), 'i');
-    query.$or = [{ title: rx }, { description: rx }, { pickupArea: rx }];
-  }
-  const sortMap = { soonest: { pickupWindowEnd: 1 }, newest: { createdAt: -1 }, quantity: { quantity: -1 } };
+  // Shared live-donation query (lib/search): tokenised search, category/area
+  // normalisation, quantityRemaining-aware minimum, exhausted listings hidden.
+  const { query } = buildLiveDonationQuery({ q, category, area, minQuantity });
 
   const [docs, total] = await Promise.all([
-    Donation.find(query).sort(sortMap[sort]).skip((page - 1) * LIMIT).limit(LIMIT).lean(),
+    Donation.find(query).sort(donationSortSpec(sort)).skip((page - 1) * LIMIT).limit(LIMIT).lean(),
     Donation.countDocuments(query),
   ]);
   const donations = docs.map((d) => publicDonation(d));

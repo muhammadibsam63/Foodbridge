@@ -4,7 +4,7 @@ const activityLogSchema = new mongoose.Schema(
   {
     actor: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null, index: true },
     actorName: { type: String, trim: true, maxlength: 120, default: 'System' },
-    actorRole: { type: String, enum: ['donor', 'welfare', 'admin', 'system'], default: 'system' },
+    actorRole: { type: String, enum: ['donor', 'welfare', 'volunteer', 'admin', 'system'], default: 'system' },
     action: { type: String, required: true, trim: true, maxlength: 80, index: true },
     entityType: { type: String, trim: true, maxlength: 40, default: '' },
     entityId: { type: String, trim: true, maxlength: 80, default: '' },

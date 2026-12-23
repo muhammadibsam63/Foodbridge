@@ -18,6 +18,7 @@ import {
   faPeopleGroup,
   faRightToBracket,
   faShieldHalved,
+  faTruckFast,
   faWandMagicSparkles,
 } from '@fortawesome/free-solid-svg-icons';
 import { loginSchema } from '@/lib/validation';
@@ -72,12 +73,27 @@ const DEMO_ACCOUNTS = [
     chip: 'bg-emerald-50 text-emerald-700',
     arrow: 'text-fresh',
   },
+  {
+    role: 'volunteer',
+    title: 'Volunteer',
+    description: 'Collect and deliver food to organizations',
+    email: 'volunteer@foodbridge.pk',
+    password: 'volunteer321',
+    icon: faTruckFast,
+    badgeIcon: faHandHoldingHeart,
+    iconWrap: 'bg-gradient-to-br from-[#0F766E] via-[#0E9F6E] to-[#2FBF8F] shadow-[0_10px_20px_-8px_rgba(15,118,110,0.8)]',
+    ring: 'ring-[#0E9F6E]/60 border-[#0E9F6E]/60',
+    hover: 'hover:border-[#0E9F6E]/50 hover:shadow-[0_18px_36px_-16px_rgba(14,159,110,0.55)]',
+    chip: 'bg-[#E6F7F1] text-[#0B5C4B]',
+    arrow: 'text-[#0E9F6E]',
+  },
 ];
 
 const ROLE_AREAS = [
   { prefix: '/admin', label: 'admin dashboard' },
   { prefix: '/donor', label: 'donor dashboard' },
   { prefix: '/welfare', label: 'welfare organization dashboard' },
+  { prefix: '/volunteer', label: 'volunteer dashboard' },
 ];
 
 export default function LoginForm({ next = '' }) {
@@ -263,7 +279,7 @@ export default function LoginForm({ next = '' }) {
               <p className="mt-1 text-center text-xs text-muted">
                 One tap fills the form and opens that dashboard.
               </p>
-              <div className="mt-4 space-y-3">
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {DEMO_ACCOUNTS.map((account) => {
                   const selected = selectedDemo === account.role;
                   return (
@@ -274,7 +290,7 @@ export default function LoginForm({ next = '' }) {
                       disabled={busy}
                       aria-busy={selected && demoBusy}
                       aria-label={`Sign in as demo ${account.title}`}
-                      className={`group relative w-full overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-white to-soft/70 p-3.5 text-left transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald/60 disabled:cursor-not-allowed disabled:opacity-70 ${account.hover} ${selected ? `ring-2 ${account.ring}` : ''}`}
+                      className={`group relative h-full w-full overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-white to-soft/70 p-3.5 text-left transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald/60 disabled:cursor-not-allowed disabled:opacity-70 ${account.hover} ${selected ? `ring-2 ${account.ring}` : ''}`}
                     >
                       <span
                         className="pointer-events-none absolute -right-10 -top-10 h-24 w-24 rounded-full bg-mint/50 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
@@ -346,6 +362,12 @@ export default function LoginForm({ next = '' }) {
         </span>
         <Link href="/register/welfare" className="font-medium text-ink transition hover:text-forest">
           Register an organization
+        </Link>
+        <span className="text-muted/40" aria-hidden="true">
+          ·
+        </span>
+        <Link href="/register/volunteer" className="font-medium text-ink transition hover:text-forest">
+          Volunteer with us
         </Link>
       </div>
     </div>

@@ -52,12 +52,19 @@ export async function GET(req, { params }) {
       org = await WelfareOrganization.findOne({ user: viewer.id }).select('verificationStatus').lean();
       myRequest = await DonationRequest.findOne({ donation: donation._id, organization: viewer.id }).select('status requestedQuantity').lean();
     }
+    // Accepted organization = its request was approved/completed AND the
+    // donation is not claimed by a different organization/request. The
+    // fallback covers legacy rows where acceptedOrganization was never set:
+    // without it the accepted org got a 404 here while its request and
+    // pickup lists (keyed by organization=userId) showed the donation.
+    const claimedByOther =
+      (donation.acceptedOrganization && String(donation.acceptedOrganization) !== viewer?.id) ||
+      (donation.acceptedRequest && myRequest && String(donation.acceptedRequest) !== String(myRequest._id));
     const isAcceptedOrg =
       viewer?.role === 'welfare' &&
       myRequest &&
       ['approved', 'completed'].includes(myRequest.status) &&
-      donation.acceptedOrganization &&
-      String(donation.acceptedOrganization) === viewer.id;
+      !claimedByOther;
     if (!isLive && !isAcceptedOrg) return fail('Donation not found.', 404);
 
     const payload = {
@@ -76,7 +83,15 @@ export async function GET(req, { params }) {
       viewer: {
         isOwner: false,
         isAdmin: false,
-        canRequest: Boolean(isLive && viewer && viewer.role === 'welfare' && org?.verificationStatus === 'approved' && !myRequest),
+        // POST re-activates cancelled/rejected/expired requests, so those
+        // organizations may request again; pending/approved/completed may not.
+        canRequest: Boolean(
+          isLive &&
+            viewer &&
+            viewer.role === 'welfare' &&
+            org?.verificationStatus === 'approved' &&
+            (!myRequest || ['cancelled', 'rejected', 'expired'].includes(myRequest.status))
+        ),
         alreadyRequested: Boolean(myRequest),
         requestStatus: myRequest?.status || null,
         orgVerification: org?.verificationStatus || null,

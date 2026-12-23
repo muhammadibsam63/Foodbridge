@@ -49,13 +49,15 @@ export async function POST(req, { params }) {
     if (!['available', 'requested'].includes(donation.status) || new Date(donation.pickupWindowEnd) <= new Date()) {
       return fail('This donation is no longer available to request.', 409);
     }
-    if (data.requestedQuantity > donation.quantity) {
-      return fail('Requested quantity is more than the donation quantity.', 422, {
-        fields: { requestedQuantity: `This donation has ${donation.quantity} ${unitLabel(donation.quantityUnit)} available.` },
+    const remaining = donation.quantityRemaining ?? donation.quantity;
+    if (data.requestedQuantity > remaining) {
+      return fail('Requested quantity is more than the quantity still available.', 422, {
+        fields: { requestedQuantity: `This donation has ${remaining} ${unitLabel(donation.quantityUnit)} available.` },
       });
     }
 
     let request;
+    let reactivatedFrom = null;
     const previous = await DonationRequest.findOne({ donation: donation._id, organization: auth.user.id });
     if (previous && ['cancelled', 'rejected', 'expired'].includes(previous.status)) {
       request = await DonationRequest.findOneAndUpdate(
@@ -109,7 +111,13 @@ export async function POST(req, { params }) {
       { new: true }
     );
     if (!marked) {
-      await DonationRequest.deleteOne({ _id: request._id });
+      // Undo only what this call created: a re-activated historical request
+      // goes back to its previous status instead of being deleted.
+      if (reactivatedFrom) {
+        await DonationRequest.updateOne({ _id: request._id, status: 'pending' }, { $set: { status: reactivatedFrom } });
+      } else {
+        await DonationRequest.deleteOne({ _id: request._id });
+      }
       return fail('This donation is no longer available to request.', 409);
     }
 

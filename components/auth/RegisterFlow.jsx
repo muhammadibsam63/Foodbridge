@@ -22,13 +22,21 @@ import {
   faPhone,
   faShieldHalved,
   faStore,
+  faTruckFast,
   faUser,
   faUserPlus,
   faUsers,
   faUtensils,
 } from '@fortawesome/free-solid-svg-icons';
-import { donorRegisterFormSchema, welfareRegisterFormSchema } from '@/lib/validation';
-import { AREA_NAMES, CATEGORIES, DONOR_TYPES, categoryLabel } from '@/lib/constants';
+import { z } from 'zod';
+import {
+  donorRegisterFormSchema,
+  emailSchema,
+  passwordSchema,
+  phoneSchema,
+  welfareRegisterFormSchema,
+} from '@/lib/validation';
+import { AREA_NAMES, CATEGORIES, DONOR_TYPES, VEHICLE_TYPES, categoryLabel } from '@/lib/constants';
 import { apiFetch } from '@/utils/api';
 import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
@@ -54,9 +62,30 @@ import { cn } from '@/utils/cn';
 
 const STEP_LABELS = ['Account type', 'Account', 'Details', 'Review'];
 
+// Volunteer registration schema (kept local so the auth UI does not depend on
+// a lib export landing in the same batch).
+const volunteerRegisterFormSchema = z
+  .object({
+    name: z.string().trim().min(2, 'Enter your full name.').max(80, 'Name is too long.'),
+    email: emailSchema,
+    password: passwordSchema,
+    confirmPassword: z.string().min(1, 'Confirm your password.'),
+    phone: phoneSchema,
+    area: z.string().refine((v) => AREA_NAMES.includes(v), { message: 'Choose your area in Karachi.' }),
+    vehicleType: z.string().trim().max(60).optional().default(''),
+    availability: z.string().trim().max(120, 'Availability is too long.').optional().default(''),
+    address: z.string().trim().max(240, 'Address is too long.').optional().default(''),
+    agree: z.literal(true, { errorMap: () => ({ message: 'You must accept the food safety and platform rules.' }) }),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    path: ['confirmPassword'],
+    message: 'Passwords do not match.',
+  });
+
 const ACCOUNT_FIELDS = ['name', 'email', 'password', 'confirmPassword'];
 const DETAIL_FIELDS = {
   donor: ['donorType', 'phone', 'area', 'address'],
+  volunteer: ['phone', 'area', 'vehicleType', 'availability', 'address'],
   welfare: [
     'orgName',
     'regNumber',
@@ -92,10 +121,23 @@ const TYPE_CARDS = [
     badge: 'Admin verification',
     iconClasses: 'bg-emerald text-white',
   },
+  {
+    type: 'volunteer',
+    icon: faTruckFast,
+    title: 'I want to volunteer',
+    description:
+      'For individuals who can collect surplus food from donors and deliver it to welfare organizations.',
+    points: ['Get pickup and delivery tasks near you', 'Update each step from your phone', 'Admin approval before your first task'],
+    badge: 'Admin approval',
+    iconClasses: 'bg-[#0F766E] text-white',
+  },
 ];
 
 function defaultsFor(type, common = {}) {
   const base = { name: '', email: '', password: '', confirmPassword: '', agree: false, ...common };
+  if (type === 'volunteer') {
+    return { ...base, phone: '', area: '', vehicleType: '', availability: '', address: '' };
+  }
   if (type === 'welfare') {
     return {
       ...base,
@@ -131,6 +173,11 @@ const STEP_COPY = {
       title: 'Tell us about your kitchen',
       description: 'This helps verified organizations plan safe, quick pickups.',
     },
+    volunteer: {
+      eyebrow: 'Volunteer details',
+      title: 'Tell us how you can help',
+      description: 'Your area, transport and availability help organizations assign pickups near you.',
+    },
     welfare: {
       eyebrow: 'Organization details',
       title: 'Tell us about your organization',
@@ -163,7 +210,13 @@ export default function RegisterFlow({ initialType = null }) {
   useAuthEntrance(rootRef);
 
   const form = useForm({
-    resolver: zodResolver(type === 'welfare' ? welfareRegisterFormSchema : donorRegisterFormSchema),
+    resolver: zodResolver(
+      type === 'welfare'
+        ? welfareRegisterFormSchema
+        : type === 'volunteer'
+          ? volunteerRegisterFormSchema
+          : donorRegisterFormSchema
+    ),
     defaultValues: defaultsFor(initialType || 'donor'),
   });
   const {
@@ -179,6 +232,7 @@ export default function RegisterFlow({ initialType = null }) {
   } = form;
   const values = watch();
   const isWelfare = type === 'welfare';
+  const isVolunteer = type === 'volunteer';
 
   // Step transition + move focus to the step heading (not on first mount).
   useEffect(() => {
@@ -273,13 +327,15 @@ export default function RegisterFlow({ initialType = null }) {
       });
       if (isWelfare) {
         toast.success('Organization registered', 'Your application is now waiting for admin verification.');
+      } else if (isVolunteer) {
+        toast.success('Volunteer registered', 'Your account is waiting for admin approval.');
       } else {
         toast.success('Donor account created', 'Welcome to FoodBridge.');
       }
       if (data.verifyUrl) {
         setDone({ verifyUrl: data.verifyUrl });
       } else {
-        router.replace(isWelfare ? '/welfare' : '/donor');
+        router.replace(data.redirectTo || (isWelfare ? '/welfare' : isVolunteer ? '/volunteer' : '/donor'));
         router.refresh();
       }
     } catch (err) {
@@ -300,12 +356,14 @@ export default function RegisterFlow({ initialType = null }) {
         <AuthCard className="p-6 sm:p-8">
           <StatusMedallion icon={faEnvelopeCircleCheck} />
           <h1 className="mt-5 font-display text-[26px] font-extrabold leading-tight text-ink">
-            {isWelfare ? 'Organization registered' : 'Your donor account is ready'}
+            {isWelfare ? 'Organization registered' : isVolunteer ? 'Volunteer account created' : 'Your donor account is ready'}
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-muted">
             {isWelfare
               ? 'Your application is now waiting for admin verification. Email delivery is not configured on this server, so in this development environment you can verify your email directly:'
-              : 'We could not send a verification email because email delivery is not configured on this server. In this development environment you can verify your email directly:'}
+              : isVolunteer
+                ? 'Your volunteer account is waiting for admin approval. Email delivery is not configured on this server, so in this development environment you can verify your email directly:'
+                : 'We could not send a verification email because email delivery is not configured on this server. In this development environment you can verify your email directly:'}
           </p>
           <div className="mt-4 break-all rounded-2xl border border-line bg-canvas p-3.5">
             <a href={done.verifyUrl} className="link text-sm">
@@ -325,8 +383,8 @@ export default function RegisterFlow({ initialType = null }) {
             </div>
           ) : null}
           <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
-            <Button href={isWelfare ? '/welfare' : '/donor'} className="h-12 flex-1 rounded-2xl">
-              {isWelfare ? 'Continue to dashboard' : 'Continue to my dashboard'}
+            <Button href={isWelfare ? '/welfare' : isVolunteer ? '/volunteer' : '/donor'} className="h-12 flex-1 rounded-2xl">
+              {isWelfare || isVolunteer ? 'Continue to dashboard' : 'Continue to my dashboard'}
               <Icon icon={faArrowRight} className="h-4 w-4" />
             </Button>
             <Button href={done.verifyUrl} variant="outline" className="h-12 flex-1 rounded-2xl">
@@ -340,8 +398,23 @@ export default function RegisterFlow({ initialType = null }) {
 
   const copy = step === 3 ? STEP_COPY[3][type || 'donor'] : STEP_COPY[step];
 
-  const reviewRows = isWelfare
+  const reviewRows = isVolunteer
     ? [
+        { step: 2, label: 'Account', rows: [['Full name', values.name], ['Email', values.email], ['Password', '••••••••']] },
+        {
+          step: 3,
+          label: 'Volunteer details',
+          rows: [
+            ['Mobile number', values.phone],
+            ['Area', values.area],
+            ['Transport', values.vehicleType],
+            ['Availability', values.availability],
+            ['Address', values.address],
+          ],
+        },
+      ]
+    : isWelfare
+      ? [
         { step: 2, label: 'Account', rows: [['Your name', values.name], ['Email', values.email], ['Password', '••••••••']] },
         {
           step: 3,
@@ -496,7 +569,7 @@ export default function RegisterFlow({ initialType = null }) {
               </div>
             ) : null}
 
-            {step === 3 && !isWelfare ? (
+            {step === 3 && !isWelfare && !isVolunteer ? (
               <div className="space-y-5">
                 <div className="grid gap-5 sm:grid-cols-2">
                   <SelectField
@@ -556,6 +629,85 @@ export default function RegisterFlow({ initialType = null }) {
                   <Icon icon={faStore} className="mt-0.5 h-4 w-4 shrink-0 text-emerald" />
                   Restaurants, hotels, caterers, bakeries, stores, events and households can all donate. Listing
                   food takes about two minutes.
+                </p>
+              </div>
+            ) : null}
+
+            {step === 3 && isVolunteer ? (
+              <div className="space-y-5">
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <TextField
+                    id="volunteer-phone"
+                    label="Mobile number"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    placeholder="Enter your mobile number, e.g. 0300 1234567"
+                    icon={faPhone}
+                    disabled={isSubmitting}
+                    error={errors.phone?.message}
+                    {...register('phone')}
+                  />
+                  <SelectField
+                    id="volunteer-area"
+                    label="Area in Karachi"
+                    disabled={isSubmitting}
+                    error={errors.area?.message}
+                    {...register('area')}
+                  >
+                    <option value="" disabled>
+                      Select your area
+                    </option>
+                    {AREA_NAMES.map((name) => (
+                      <option key={name} value={name}>
+                        {name}
+                      </option>
+                    ))}
+                  </SelectField>
+                </div>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <SelectField
+                    id="volunteer-vehicle"
+                    label="Transport"
+                    optional
+                    disabled={isSubmitting}
+                    error={errors.vehicleType?.message}
+                    {...register('vehicleType')}
+                  >
+                    <option value="">Select transport (optional)</option>
+                    {VEHICLE_TYPES.map((vehicle) => (
+                      <option key={vehicle} value={vehicle}>
+                        {vehicle}
+                      </option>
+                    ))}
+                    <option value="On foot">On foot</option>
+                  </SelectField>
+                  <TextField
+                    id="volunteer-availability"
+                    label="Availability"
+                    optional
+                    placeholder="e.g. Weekdays after 5 pm, weekends"
+                    icon={faClock}
+                    disabled={isSubmitting}
+                    error={errors.availability?.message}
+                    {...register('availability')}
+                  />
+                </div>
+                <TextField
+                  id="volunteer-address"
+                  label="Home address"
+                  optional
+                  autoComplete="street-address"
+                  placeholder="Enter your street and building (optional)"
+                  icon={faLocationDot}
+                  disabled={isSubmitting}
+                  hint="Only used to plan nearby pickups. It is never shown publicly."
+                  error={errors.address?.message}
+                  {...register('address')}
+                />
+                <p className="flex items-start gap-2.5 rounded-2xl border border-[#F6E3B4] bg-[#FDF8EA] px-4 py-3 text-[13px] leading-relaxed text-[#7a5200]">
+                  <Icon icon={faShieldHalved} className="mt-0.5 h-4 w-4 shrink-0" />
+                  An admin approves every volunteer. Your account stays <strong>pending</strong> until it is
+                  approved — organizations can assign you tasks after that.
                 </p>
               </div>
             ) : null}
@@ -703,16 +855,18 @@ export default function RegisterFlow({ initialType = null }) {
               <div className="space-y-5">
                 <div className="flex items-center gap-3 rounded-2xl bg-soft px-4 py-3.5">
                   <span className="icon-tile">
-                    <Icon icon={isWelfare ? faBuilding : faUtensils} className="h-5 w-5" />
+                    <Icon icon={isWelfare ? faBuilding : isVolunteer ? faTruckFast : faUtensils} className="h-5 w-5" />
                   </span>
                   <div className="min-w-0">
                     <p className="font-display text-[15px] font-extrabold text-ink">
-                      {isWelfare ? 'Welfare organization account' : 'Donor account'}
+                      {isWelfare ? 'Welfare organization account' : isVolunteer ? 'Volunteer account' : 'Donor account'}
                     </p>
                     <p className="text-[13px] text-muted">
                       {isWelfare
                         ? 'Admin verification is required before requesting food.'
-                        : 'You will be signed in right after registration.'}
+                        : isVolunteer
+                          ? 'Admin approval is required before your first task.'
+                          : 'You will be signed in right after registration.'}
                     </p>
                   </div>
                 </div>
@@ -760,7 +914,9 @@ export default function RegisterFlow({ initialType = null }) {
                     <span className="text-ink/85">
                       {isWelfare
                         ? 'I confirm the information above is accurate. Our organization will inspect every donation before use and follow safe food handling rules. I understand an admin must verify the organization before it can request food.'
-                        : 'I will provide accurate food details, follow food safety rules, and understand that FoodBridge does not certify food as safe. Receiving organizations inspect every donation.'}
+                        : isVolunteer
+                          ? 'I will handle food carefully, follow the pickup instructions, and understand that an admin must approve my volunteer account before organizations can assign me tasks.'
+                          : 'I will provide accurate food details, follow food safety rules, and understand that FoodBridge does not certify food as safe. Receiving organizations inspect every donation.'}
                     </span>
                   </label>
                   {errors.agree ? (
@@ -806,12 +962,14 @@ export default function RegisterFlow({ initialType = null }) {
                   aria-busy={isSubmitting}
                   className="h-[52px] flex-1 rounded-2xl bg-gradient-to-r from-forest to-emerald text-[15px] font-bold shadow-[0_14px_30px_-12px_rgba(7,92,66,0.55)]"
                 >
-                  {!isSubmitting ? <Icon icon={isWelfare ? faBuilding : faUserPlus} className="h-4 w-4" /> : null}
+                  {!isSubmitting ? <Icon icon={isWelfare ? faBuilding : isVolunteer ? faTruckFast : faUserPlus} className="h-4 w-4" /> : null}
                   {isSubmitting
                     ? 'Creating your account…'
                     : isWelfare
                       ? 'Submit organization application'
-                      : 'Create donor account'}
+                      : isVolunteer
+                        ? 'Create volunteer account'
+                        : 'Create donor account'}
                 </Button>
               )}
             </div>
@@ -819,7 +977,7 @@ export default function RegisterFlow({ initialType = null }) {
             <p className="flex items-center justify-center gap-1.5 text-center text-xs font-medium text-muted">
               <Icon icon={faCircleCheck} className="h-3.5 w-3.5 text-emerald" />
               Step {step} of 4
-              {isWelfare && step === 4 ? ' · Verification starts after you submit' : ''}
+              {isWelfare && step === 4 ? ' · Verification starts after you submit' : isVolunteer && step === 4 ? ' · Approval starts after you submit' : ''}
             </p>
           </div>
         </AuthCard>

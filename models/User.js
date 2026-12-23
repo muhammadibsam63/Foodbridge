@@ -15,7 +15,9 @@ const userSchema = new mongoose.Schema(
       match: [/^([^\s@]+@[^\s@]+\.[^\s@]+|[a-z0-9][a-z0-9._-]{2,59})$/, 'Enter a valid email address or username.'],
     },
     passwordHash: { type: String, required: true, select: false },
-    role: { type: String, enum: Object.values(ROLES), required: true, index: true },
+    // "volunteer" is added here until lib/constants.js ROLES gains it; the
+    // enum must accept it or volunteer registration/demo sync cannot save.
+    role: { type: String, enum: [...Object.values(ROLES), 'volunteer'], required: true, index: true },
     status: { type: String, enum: ['active', 'suspended'], default: 'active' },
     suspendedReason: { type: String, default: '', maxlength: 300 },
     suspendedAt: { type: Date, default: null },

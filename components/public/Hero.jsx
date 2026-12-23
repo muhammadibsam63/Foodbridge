@@ -9,6 +9,7 @@ import {
   faCircleCheck,
   faHandHoldingHeart,
   faLocationDot,
+  faMobileScreenButton,
   faQrcode,
   faRobot,
   faShieldHalved,
@@ -90,8 +91,8 @@ export default function Hero({ stats }) {
         <circle cx="50" cy="2" r="2.4" fill="currentColor" />
       </svg>
 
-      <div className="container-x relative grid items-center gap-14 pb-20 pt-12 sm:pt-16 lg:grid-cols-[1.04fr_0.96fr] lg:gap-10 lg:pb-28 lg:pt-20">
-        <div className="min-w-0 max-w-xl">
+      <div className="container-x relative grid items-center gap-14 pb-20 pt-12 sm:pt-16 lg:grid-cols-[1.14fr_0.86fr] lg:gap-10 lg:pb-28 lg:pt-20">
+        <div className="min-w-0 max-w-[640px]">
           <div className="fb-hero-fade flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-white px-3.5 py-1.5 text-xs font-semibold text-forest shadow-soft">
               <span className="relative flex h-2 w-2" aria-hidden="true">
@@ -126,17 +127,38 @@ export default function Hero({ stats }) {
             meaningful impact across Karachi.
           </p>
 
-          <div className="fb-hero-fade mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <Button href="/register/donor" size="lg" className="w-full shadow-lift sm:w-auto">
-              <Icon icon={faHandHoldingHeart} className="h-4 w-4" />
-              Donate Food
-              <Icon icon={faArrowRight} className="h-4 w-4" />
-            </Button>
-            <Button href="/available-food" size="lg" variant="outline" className="w-full bg-white/80 backdrop-blur sm:w-auto">
-              <Icon icon={faBowlFood} className="h-4 w-4 text-emerald" />
-              Explore Donations
-            </Button>
-            <ProminentInstallButton variant="hero" />
+          {/* One aligned CTA row: Donate + Explore + Install share height,
+              radius and rhythm on desktop; on phones Donate spans the row
+              and Explore / Install sit side by side underneath. */}
+          <div className="fb-hero-fade mt-8">
+            <div className="grid grid-cols-2 gap-2.5 min-[600px]:flex min-[600px]:flex-nowrap min-[600px]:items-center min-[600px]:gap-3">
+              <Button
+                href="/register/donor"
+                size="lg"
+                className="col-span-2 h-[52px] w-full whitespace-nowrap rounded-2xl px-4 text-sm font-bold shadow-lift transition duration-300 hover:-translate-y-0.5 min-[600px]:col-auto min-[600px]:w-auto xl:px-6 xl:text-[15px]"
+              >
+                <Icon icon={faHandHoldingHeart} className="h-4 w-4 shrink-0" />
+                Donate Food
+                <Icon icon={faArrowRight} className="h-4 w-4 shrink-0" />
+              </Button>
+              <Button
+                href="/available-food"
+                size="lg"
+                variant="outline"
+                className="h-[52px] w-full whitespace-nowrap rounded-2xl bg-white/85 px-4 text-sm font-bold shadow-soft backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:shadow-lift min-[600px]:w-auto xl:px-6 xl:text-[15px]"
+              >
+                <Icon icon={faBowlFood} className="h-4 w-4 shrink-0 text-emerald" />
+                Explore Donations
+              </Button>
+              <ProminentInstallButton variant="hero" className="w-full min-[600px]:w-auto" />
+            </div>
+            <p className="mt-3 flex items-center gap-2 text-[12.5px] font-medium text-muted">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-100 bg-white/85 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-forest shadow-soft">
+                <Icon icon={faMobileScreenButton} className="h-3 w-3 text-emerald" />
+                Free app
+              </span>
+              Android, iPhone and desktop — no app store needed.
+            </p>
           </div>
 
           <ul className="fb-hero-fade mt-9 grid gap-2.5 border-t border-line/80 pt-6 sm:grid-cols-3 sm:gap-4">

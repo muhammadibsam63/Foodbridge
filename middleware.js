@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 
-const PROTECTED_PREFIXES = ['/donor', '/welfare', '/admin'];
+const PROTECTED_PREFIXES = ['/donor', '/welfare', '/admin', '/volunteer'];
 const MUTATING_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 const SESSION_COOKIE = 'fb_session';
 
@@ -40,5 +40,5 @@ export function middleware(req) {
 }
 
 export const config = {
-  matcher: ['/donor/:path*', '/welfare/:path*', '/admin/:path*', '/api/:path*'],
+  matcher: ['/donor/:path*', '/welfare/:path*', '/admin/:path*', '/volunteer/:path*', '/api/:path*'],
 };

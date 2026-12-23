@@ -2,9 +2,9 @@
 
 **Rescue Food. Reduce Waste. Feed Hope.**
 
-FOODBRIDGE is a full-stack, database-connected food donation and welfare management platform for Karachi. Donors list surplus food. Verified welfare organizations request it. Donors approve requests, hand over food with a one-time pickup code or QR token, and organizations record how the food was distributed. Admins verify organizations, moderate listings and monitor the platform.
+FOODBRIDGE is a full-stack, database-connected food donation and welfare management platform for Karachi. Donors list surplus food. Verified welfare organizations request it. Donors approve requests, hand over food with a one-time pickup code or QR token, and organizations record how the food was distributed (partial distributions supported). Approved volunteers can be assigned collection/delivery tasks. Admins verify organizations and volunteers, moderate listings, review distributions and reconciliation issues, and monitor the platform.
 
-It is built with **Next.js App Router (JavaScript and JSX only — no TypeScript)**, **MongoDB with Mongoose**, **Tailwind CSS**, **OpenRouter or Google Gemini** (server-side only), **GSAP**, **Lucide React**, **Recharts**, **React Hook Form**, **Zod**, and **bcryptjs** password hashing.
+It is built with **Next.js App Router (JavaScript and JSX only — no TypeScript)**, **MongoDB with Mongoose**, **Tailwind CSS**, **OpenRouter or Google Gemini** (server-side only), **GSAP**, **Font Awesome**, **Recharts**, **React Hook Form**, **Zod**, and **bcryptjs** password hashing.
 
 ---
 
@@ -62,6 +62,7 @@ See `.env.example`:
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Optional | Upload food images to Cloudinary. Without them, uploads are saved to `public/uploads/`. |
 | `RESEND_API_KEY`, `EMAIL_FROM` | Optional | Send verification and password-reset emails through Resend. Without them, links are shown in the API response only when development links are allowed. |
 | `ALLOW_DEV_LINKS` | Optional | Set `true` to show verification and reset links in API responses when email is not delivered. Not for a public deployment. |
+| `DEMO_ADMIN_EMAIL`/`DEMO_ADMIN_PASSWORD`, `DEMO_DONOR_EMAIL`/`DEMO_DONOR_PASSWORD`, `DEMO_WELFARE_EMAIL`/`DEMO_WELFARE_PASSWORD`, `DEMO_VOLUNTEER_EMAIL`/`DEMO_VOLUNTEER_PASSWORD` | Optional | Env-synced demo accounts (names only here; values live in the environment, never in source or docs). Unset volunteer pair = no demo volunteer created. |
 
 Secrets are only read on the server. No API key is sent to the browser.
 
@@ -99,10 +100,13 @@ Seeded sample helpers (development only):
 Overview with statistics, six-month trend chart, recent donations and activity · Add Food Donation (validation, timing and safety rules, AI description draft that the donor must review before publishing, AI food safety guidance, image upload, save draft or publish, live smart matching of verified organizations) · My Donations (search, filters, pagination, cancel) · Donation Details and Edit · Incoming Requests (view, approve with optional note, reject with note, one organization per donation) · Pickup Status (one-time 6-digit code and QR code, mark ready, generate new code, timeline) · Donation History · Profile Settings (profile, password change, email verification) · Notifications.
 
 ### Welfare portal (`/welfare`)
-Overview with statistics, six-month request trend and ranked recommendations · Browse Available Food (search, category, area, minimum quantity, sorting) · Food Details with request form (approved organizations only) · My Requests (withdraw pending requests) · Accepted Donations (exact pickup address and donor contact revealed only after acceptance) · Pickup Management (timeline per pickup) · Pickup Verification (6-digit code or QR link, single use, expiry, attempt limit) · Distribution History (record distributed count and notes to complete the donation) · Organization Profile (edit details and documents, resubmit after rejection, password change) · Notifications.
+Overview with statistics, six-month request trend and ranked recommendations · Browse Available Food (search, category, area, minimum quantity, sorting) · Food Details with request form (approved organizations only) · My Requests (withdraw pending requests) · Accepted Donations (exact pickup address and donor contact revealed only after acceptance) · Pickup Management (timeline per pickup) · Pickup Verification (6-digit code or QR link, single use, expiry, attempt limit) · Distribution History (record full or partial distribution events with quantity, beneficiaries, location and method; remaining quantity is tracked and completion is a separate step) · Volunteers (assign approved volunteers to accepted requests, cancel assignments) · Organization Profile (edit details and documents, resubmit after rejection, password change) · Notifications.
+
+### Volunteer portal (`/volunteer`)
+Overview with rewards computed from delivered tasks · My Tasks (assigned → accepted → on the way → arrived → collected → delivered, contacts visible only while a task is live) · Task History · Profile (approval status is admin-controlled) · Notifications. Registration starts `pending` until an admin approves.
 
 ### Admin portal (`/admin`)
-Overview (statistics, monthly analytics, verification queue, recent activity) · Donor Management (search, suspend with a required reason, reactivate) · Welfare Organization Management (filters, full detail view with documents) · Organization Verification (approve, or reject with a required note) · Donation Management (filters, status tabs, reject or cancel with a note; open requests and active pickup codes are closed automatically) · Request Management · Pickup Management (including awaiting-ready, active, used, expired, revoked; codes are never shown to admins) · Reports (CSV export for donations, organizations, requests and users with date filters) · Analytics (date filters, monthly trend, category, status, organization activity, area completion table) · AI Insights (verified facts from the database plus AI analysis, cached) · Notifications · Activity Logs plus contact messages · System Settings (contact details and dashboard announcement) and password change.
+Overview (statistics, monthly analytics, verification queue, recent activity) · Donor Management (search, suspend with a required reason, reactivate) · Welfare Organization Management (filters, full detail view with documents) · Organization Verification (approve, or reject with a required note) · Donation Management (filters, status tabs, reject or cancel with a note; open requests and active pickup codes are closed automatically) · Request Management · Pickup Management (including awaiting-ready, active, used, expired, revoked; codes are never shown to admins) · Reports (CSV export for donations, organizations, requests and users with date filters) · Analytics (date filters, monthly trend, category, status, organization activity, area completion table) · AI Insights (verified facts from the database plus AI analysis, cached) · Notifications · Activity Logs plus contact messages · Volunteer Management (approve/reject/suspend/reactivate) · Distributions (all events with organization, remaining quantity, partial/full filter) · Reconciliation (read-only lifecycle inconsistency report with severity counts, search/filter and CSV download) · System Settings (contact details and dashboard announcement) and password change.
 
 ### Donation lifecycle
 `draft → available → requested → accepted → ready_for_pickup → picked_up → completed`, plus `cancelled`, `rejected`, `expired`.
@@ -132,7 +136,7 @@ Overview (statistics, monthly analytics, verification queue, recent activity) ·
 - Audit log for registrations, logins, donation lifecycle, requests, pickups, admin decisions, exports and settings changes.
 
 ### Database models
-`User`, `DonorProfile`, `WelfareOrganization`, `Donation` (2dsphere location index), `DonationRequest`, `PickupVerification`, `Notification`, `Conversation`, `Message`, `ActivityLog`, `PasswordResetToken`, `ContactMessage`, `Setting`.
+`User`, `DonorProfile`, `WelfareOrganization`, `VolunteerProfile`, `Donation` (2dsphere location index), `DonationRequest`, `PickupVerification`, `VolunteerAssignment`, `Distribution`, `Review`, `Notification`, `Conversation`, `Message`, `ActivityLog`, `PasswordResetToken`, `ContactMessage`, `Setting`. See `DATABASE_SCHEMA.md`.
 
 ---
 
@@ -202,6 +206,8 @@ If no AI key is configured, steps that use AI show a clear "AI not configured" s
 
 - **Optional services may not be configured**: OpenRouter/Gemini, Cloudinary and Resend. AI chat, AI descriptions and AI insights return `503 AI_NOT_CONFIGURED` until `OPENROUTER_API_KEY` (or `GEMINI_API_KEY`) is set. Uploads go to local `public/uploads/` (not suitable for serverless hosting). Without an email service, users do not receive verification or reset emails unless development links are enabled.
 - **Rate limiting is in memory**. It works for a single Node process. A multi-instance deployment should use a shared store such as Redis.
+- **Pickup codes/tokens are stored plaintext server-side** (`select:false`, never shown to admins/public), not hashed at rest.
+- **Reconciliation is read-only**: it reports lifecycle inconsistencies with severities; it never auto-repairs records. Distribution events do not complete a donation by themselves — completion is the separate request-complete step.
 - **Lazy expiry**: donations expire when lifecycle code runs during API requests (and during `npm run seed`). There is no background scheduler in this project.
 - **Quantity is informational per listing**: a donation is accepted or rejected as one request; partial quantity splitting into several accepted organizations is not implemented. The requested quantity is recorded and checked against the listed quantity.
 - **Karachi areas only**: locations are area-level coordinates from a fixed list. The map shows the approximate area circle; there is no geocoding or turn-by-turn directions.
@@ -210,6 +216,8 @@ If no AI key is configured, steps that use AI show a clear "AI not configured" s
 - AI output quality depends on the configured OpenRouter or Gemini model and quota.
 
 ---
+
+More documentation: `DATABASE_SCHEMA.md`, `API_DOCUMENTATION.md`, `ROLE_PERMISSIONS.md`, `DONATION_WORKFLOW.md`, `PICKUP_WORKFLOW.md`, `DISTRIBUTION_WORKFLOW.md`, `SECURITY.md`, `TESTING.md`, `DEPLOYMENT.md`.
 
 ## 10. Food safety notice
 

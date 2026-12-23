@@ -1,9 +1,10 @@
 import { connectDB } from '@/lib/mongodb';
 import Donation from '@/models/Donation';
 import DonorProfile from '@/models/DonorProfile';
-import { requireUser, ok, readJson, handleError, checkRate, zodFail, escapeRegex, parsePagination } from '@/lib/api';
+import { requireUser, ok, fail, readJson, handleError, checkRate, zodFail, parsePagination } from '@/lib/api';
 import { donationSchema } from '@/lib/validation';
-import { AREA_MAP, AREA_NAMES, CATEGORY_VALUES, NOTIFICATION_TYPES } from '@/lib/constants';
+import { AREA_MAP, NOTIFICATION_TYPES } from '@/lib/constants';
+import { buildLiveDonationQuery, donationSortSpec } from '@/lib/search';
 import { expireStaleDonations } from '@/lib/lifecycle';
 import { logActivity } from '@/lib/activity';
 import { notifyAdmins } from '@/lib/notifications';
@@ -19,30 +20,22 @@ export async function GET(req) {
 
     const { searchParams } = new URL(req.url);
     const { page, limit, skip } = parsePagination(searchParams, { defaultLimit: 9, maxLimit: 24 });
-    const q = (searchParams.get('q') || '').trim().slice(0, 80);
-    const category = (searchParams.get('category') || '').trim();
-    const area = (searchParams.get('area') || '').trim();
     const sort = searchParams.get('sort') || 'soonest';
-    const minQuantity = Number(searchParams.get('minQuantity'));
 
-    const query = {
-      status: { $in: ['available', 'requested'] },
-      pickupWindowEnd: { $gt: new Date() },
-    };
-    if (q) {
-      const rx = new RegExp(escapeRegex(q), 'i');
-      query.$or = [{ title: rx }, { description: rx }, { pickupArea: rx }];
+    // Shared browse logic (lib/search.js): tokenised search so extra spaces,
+    // "&"/"and" and word order don't hide donations; accepted donations are
+    // excluded by design. Unrecognised filter values fail loudly instead of
+    // silently returning unfiltered results.
+    const { query, applied, invalid } = buildLiveDonationQuery({
+      q: (searchParams.get('q') || '').slice(0, 80),
+      category: searchParams.get('category') || '',
+      area: searchParams.get('area') || '',
+      minQuantity: searchParams.get('minQuantity') ?? '',
+    });
+    if (invalid.length) {
+      return fail(`Unrecognised filter value: ${invalid.join(', ')}. Clear the filter or pick a listed value.`, 400);
     }
-    if (category && CATEGORY_VALUES.includes(category)) query.category = category;
-    if (area && AREA_NAMES.includes(area)) query.pickupArea = area;
-    if (Number.isFinite(minQuantity) && minQuantity > 0) query.quantity = { $gte: minQuantity };
-
-    const sortMap = {
-      soonest: { pickupWindowEnd: 1 },
-      newest: { createdAt: -1 },
-      quantity: { quantity: -1 },
-    };
-    const sortSpec = sortMap[sort] || sortMap.soonest;
+    const sortSpec = donationSortSpec(sort);
 
     const [docs, total] = await Promise.all([
       Donation.find(query).sort(sortSpec).skip(skip).limit(limit).lean(),
@@ -60,6 +53,7 @@ export async function GET(req) {
     return ok({
       donations,
       pagination: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) },
+      filters: applied,
     });
   } catch (error) {
     return handleError(error);

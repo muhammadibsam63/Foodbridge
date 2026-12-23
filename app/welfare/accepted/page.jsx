@@ -24,6 +24,8 @@ import { StatusBadge } from '@/components/ui/Badge';
 import EmptyState from '@/components/ui/EmptyState';
 import FoodImage from '@/components/ui/FoodImage';
 import { TableSkeleton } from '@/components/ui/Skeleton';
+import AssignVolunteer from '@/components/welfare/AssignVolunteer';
+import { asArray } from '@/components/volunteer/ops';
 
 function stepsFor(d) {
   const ready = ['ready_for_pickup', 'picked_up', 'completed'].includes(d?.status);
@@ -39,7 +41,9 @@ function stepsFor(d) {
 
 export default function WelfareAcceptedPage() {
   const { data, loading, error, reload } = useFetch('/api/requests?status=approved&limit=50');
+  const volunteersFetch = useFetch('/api/welfare/volunteers');
   const requests = data?.requests || [];
+  const volunteers = asArray(volunteersFetch.data, ['volunteers', 'items']);
 
   return (
     <div>
@@ -183,6 +187,17 @@ export default function WelfareAcceptedPage() {
                     ) : null}
                   </div>
                 </div>
+
+                {!['picked_up', 'completed', 'cancelled', 'expired'].includes(d?.status) ? (
+                  <AssignVolunteer
+                    request={r}
+                    volunteers={volunteers}
+                    loading={volunteersFetch.loading}
+                    error={volunteersFetch.error}
+                    onReload={() => volunteersFetch.reload()}
+                    onAssigned={() => reload({ silent: true })}
+                  />
+                ) : null}
               </article>
             );
           })}

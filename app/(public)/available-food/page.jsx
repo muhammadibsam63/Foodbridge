@@ -14,7 +14,7 @@ import DonorProfile from '@/models/DonorProfile';
 import { AREA_NAMES, CATEGORIES, CATEGORY_VALUES, SAFETY_DISCLAIMER, categoryLabel } from '@/lib/constants';
 import { expireStaleDonations } from '@/lib/lifecycle';
 import { publicDonation } from '@/lib/shapes';
-import { escapeRegex } from '@/lib/api';
+import { buildLiveDonationQuery, donationSortSpec } from '@/lib/search';
 import FoodFilters from '@/components/public/FoodFilters';
 import DonationCard from '@/components/public/DonationCard';
 import PaginationLinks from '@/components/public/PaginationLinks';
@@ -43,19 +43,13 @@ export default async function AvailableFoodPage({ searchParams }) {
   await connectDB();
   await expireStaleDonations();
 
-  const query = { status: { $in: ['available', 'requested'] }, pickupWindowEnd: { $gt: new Date() } };
-  if (category) query.category = category;
-  if (area) query.pickupArea = area;
-  if (q) {
-    const rx = new RegExp(escapeRegex(q), 'i');
-    query.$or = [{ title: rx }, { description: rx }, { pickupArea: rx }];
-  }
-
-  const sortMap = { soonest: { pickupWindowEnd: 1 }, newest: { createdAt: -1 }, quantity: { quantity: -1 } };
+  // Shared live-donation query (lib/search): tokenised search, category/area
+  // normalisation, exhausted listings hidden.
+  const { query } = buildLiveDonationQuery({ q, category, area });
 
   const [docs, total] = await Promise.all([
     Donation.find(query)
-      .sort(sortMap[sort])
+      .sort(donationSortSpec(sort))
       .skip((page - 1) * LIMIT)
       .limit(LIMIT)
       .lean(),

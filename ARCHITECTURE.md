@@ -100,7 +100,8 @@ tailwind.config.js     design tokens (emerald palette, Jakarta/Inter)
 | Auth | `/login`, `/register`, `/register/donor`, `/register/welfare`, `/forgot-password`, `/reset-password`, `/verify-email`, `/account-status`, `/unauthorized` |
 | Donor | `/donor`, `/donor/donations`, `/donor/donations/new`, `/donor/donations/[id]`, `/donor/requests`, `/donor/pickups`, `/donor/history`, `/donor/profile`, `/donor/notifications` |
 | Welfare | `/welfare`, `/welfare/browse`, `/welfare/browse/[id]`, `/welfare/requests`, `/welfare/accepted`, `/welfare/pickups`, `/welfare/verify`, `/welfare/distribution`, `/welfare/profile`, `/welfare/notifications` |
-| Admin | `/admin`, `/admin/donors`, `/admin/organizations`, `/admin/verifications`, `/admin/donations`, `/admin/requests`, `/admin/pickups`, `/admin/reports`, `/admin/analytics`, `/admin/ai-insights`, `/admin/notifications`, `/admin/activity`, `/admin/settings` |
+| Volunteer | `/volunteer`, `/volunteer/tasks`, `/volunteer/history`, `/volunteer/profile`, `/volunteer/notifications` |
+| Admin | `/admin`, `/admin/donors`, `/admin/organizations`, `/admin/verifications`, `/admin/donations`, `/admin/requests`, `/admin/pickups`, `/admin/volunteers`, `/admin/distributions`, `/admin/reconciliation`, `/admin/reports`, `/admin/analytics`, `/admin/ai-insights`, `/admin/notifications`, `/admin/activity`, `/admin/settings` |
 
 ## 5. Authentication and RBAC
 
@@ -108,7 +109,7 @@ tailwind.config.js     design tokens (emerald palette, Jakarta/Inter)
 - On login the server issues a signed session token (HMAC-SHA256 over a payload of user id, role, issued-at, expiry, keyed by `AUTH_SECRET`) in an **HTTP-only cookie** (`fb_session`, 7-day TTL).
 - `middleware.js` redirects unauthenticated visitors away from `/donor`, `/welfare`, `/admin`, and blocks cross-site mutating `/api` calls (Origin host must match Host) as CSRF protection.
 - Dashboard layouts and **every API route** re-verify the token and load the user from MongoDB; role and resource ownership are checked server-side (`lib/permissions.js`). The role in the token is never trusted on its own for authorization decisions.
-- Registration only creates Donor or Welfare Organization accounts — **Admin cannot be self-registered**. Welfare organizations additionally require admin verification before they can request donations.
+- Registration creates Donor, Welfare Organization or Volunteer accounts — **Admin cannot be self-registered**. Welfare organizations require admin verification before requesting; volunteer profiles start `pending` and require admin approval before assignment (suspending a volunteer also suspends their login).
 - Email-verification and password-reset tokens are random, stored **hashed** (SHA-256), single-use, and expiring (`PasswordResetToken` model; verification fields on `User`).
 - Sensitive endpoints are rate-limited (`lib/rateLimit.js`). Suspended users are blocked at login and on authenticated requests.
 
@@ -142,7 +143,11 @@ All routes live under `app/api/`. Mutating routes require authentication and rol
 
 **Donor:** `GET /donor/summary`, `GET /donor/donations`, `GET|PATCH /donor/profile`
 
-**Welfare:** `GET /welfare/summary`, `GET /welfare/recommendations`, `GET|PATCH /welfare/profile`
+**Welfare:** `GET /welfare/summary`, `GET /welfare/recommendations`, `GET|PATCH /welfare/profile`, `GET /welfare/volunteers`, `GET|POST|PATCH /welfare/assignments`, `GET|POST /welfare/distributions`
+
+**Volunteer:** `GET|PATCH /volunteer/profile`, `GET|PATCH /volunteer/tasks`, `GET /volunteer/rewards`
+
+**Reviews:** `GET|POST /reviews` (participants of picked-up/completed donations)
 
 **Notifications:** `GET /notifications`, `POST /notifications/[id]/read`, `POST /notifications/read-all`
 
@@ -150,7 +155,9 @@ All routes live under `app/api/`. Mutating routes require authentication and rol
 
 **AI:** `GET|POST /ai/chat`, `POST /ai/describe`, `POST /ai/safety`, `GET|POST /ai/insights`
 
-**Admin (admin role only):** `GET /admin/summary`, `GET /admin/users`, `POST /admin/users/[id]/suspend`, `GET /admin/organizations`, `POST /admin/organizations/[id]/review`, `GET /admin/donations`, `POST /admin/donations/[id]/moderate`, `GET /admin/analytics`, `GET /admin/reports` (CSV), `GET /admin/activity`, `GET|PATCH /admin/settings`
+**Admin (admin role only):** `GET /admin/summary`, `GET /admin/users`, `POST /admin/users/[id]/suspend`, `GET /admin/organizations`, `POST /admin/organizations/[id]/review`, `GET /admin/donations`, `POST /admin/donations/[id]/moderate`, `GET|PATCH /admin/volunteers`, `GET /admin/distributions`, `GET /admin/reconciliation` (read-only), `GET /admin/analytics`, `GET /admin/reports` (CSV), `GET /admin/activity`, `GET|PATCH /admin/settings`, `GET|PATCH /admin/profile`
+
+Full inventory with payloads: `API_DOCUMENTATION.md`. Browse surfaces (public API, public available-food, welfare browse) share `lib/search.js` `buildLiveDonationQuery`/`donationSortSpec`.
 
 ## 7. Data Models
 
@@ -257,7 +264,7 @@ Names and purpose only — values live in Vercel environment settings / local `.
 | `GEMINI_MODEL` | Gemini model id override |
 | `CLOUDINARY_CLOUD_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | Optional image uploads |
 | `RESEND_API_KEY` / `EMAIL_FROM` / `CONTACT_EMAIL` | Email sending configuration (not yet live) |
-| `DEMO_ADMIN_EMAIL` / `DEMO_ADMIN_PASSWORD` | Demo admin provisioning for hackathon demo |
+| `DEMO_ADMIN_EMAIL` / `DEMO_ADMIN_PASSWORD`, `DEMO_DONOR_*`, `DEMO_WELFARE_*`, `DEMO_VOLUNTEER_EMAIL` / `DEMO_VOLUNTEER_PASSWORD` | Env-synced demo accounts (volunteer unset = not created) |
 | `ALLOW_DEV_LINKS` | Development-only: show verification/reset links instead of emailing |
 | `SMOKE_BASE_URL` | Target URL for the smoke-test script |
 
@@ -300,3 +307,5 @@ Not yet tested: physical phone/iOS Safari, real email delivery, Cloudinary live 
 - Welfare document upload is in the organization profile, not registration.
 - Donor/welfare settings are the profile surface (no separate settings backend).
 - Rate limiting is per-instance (in-memory), suitable for the demo scale.
+- Pickup code/token stored plaintext server-side (`select:false`), not hashed.
+- Distribution events (partial allowed) track received/distributed/remaining by computation; completion remains the separate request-complete step. Reconciliation is a read-only detector (`lib/lifecycle.js`), never an auto-repair.
