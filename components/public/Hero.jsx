@@ -111,10 +111,10 @@ export default function Hero({ stats }) {
             </span>
           </div>
 
-          <h1 className="mt-6 font-display text-[40px] font-extrabold leading-[1.04] tracking-tight text-ink sm:text-[56px] lg:text-[64px]">
+          <h1 className="mt-6 font-display text-[42px] font-extrabold leading-[1.03] tracking-tight text-ink sm:text-[56px] lg:text-[68px]">
             {WORDS.map((word, index) => (
               <span key={index} className="-mb-1.5 inline-block overflow-hidden pb-1.5 align-bottom">
-                <span className={cn('fb-hero-word inline-block', word.accent && 'text-emerald')}>
+                <span className={cn('fb-hero-word inline-block', word.accent && 'bg-gradient-to-r from-forest via-emerald to-fresh bg-clip-text text-transparent')}>
                   {word.t}
                   {index < WORDS.length - 1 ? '\u00A0' : ''}
                 </span>
@@ -225,7 +225,7 @@ export default function Hero({ stats }) {
           </div>
 
           {/* Floating: verified organizations (real count when available) */}
-          <div className="fb-hero-float absolute -left-2 top-8 w-[242px] rounded-2xl border border-line bg-white/95 p-3.5 shadow-pop backdrop-blur sm:-left-6">
+          <div className="fb-hero-float absolute -left-2 top-8 w-[242px] rounded-2xl border border-emerald-100 bg-white/95 p-3.5 shadow-pop ring-1 ring-white/60 backdrop-blur sm:-left-6">
             <div className="flex items-center gap-2.5">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald">
                 <Icon icon={faShieldHalved} className="h-4 w-4" />
@@ -247,7 +247,7 @@ export default function Hero({ stats }) {
           </div>
 
           {/* Floating: AI matching */}
-          <div className="fb-hero-float absolute -right-2 top-[42%] hidden w-[214px] rounded-2xl border border-line bg-white/95 p-3.5 shadow-pop backdrop-blur md:block lg:-right-5">
+          <div className="fb-hero-float absolute -right-2 top-[42%] hidden w-[214px] rounded-2xl border border-emerald-100 bg-white/95 p-3.5 shadow-pop ring-1 ring-white/60 backdrop-blur md:block lg:-right-5">
             <div className="flex items-center gap-2.5">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-mint text-forest">
                 <Icon icon={faRobot} className="h-4 w-4" />

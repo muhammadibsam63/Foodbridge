@@ -1,4 +1,4 @@
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import { Inter, Sora } from 'next/font/google';
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import './globals.css';
 import Script from 'next/script';
@@ -6,11 +6,11 @@ import { ToastProvider } from '@/components/ui/Toast';
 import ServiceWorkerRegister from '@/components/pwa/ServiceWorkerRegister';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
-const jakarta = Plus_Jakarta_Sans({
+const sora = Sora({
   subsets: ['latin'],
-  variable: '--font-jakarta',
+  variable: '--font-sora',
   display: 'swap',
-  weight: ['500', '600', '700', '800'],
+  weight: ['600', '700', '800'],
 });
 
 export const metadata = {
@@ -66,7 +66,7 @@ const IOS_SPLASH = [
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
+    <html lang="en" className={`${inter.variable} ${sora.variable}`}>
       <body>
         {IOS_SPLASH.map(([href, media]) => (
           <link key={href} rel="apple-touch-startup-image" href={href} media={media} />

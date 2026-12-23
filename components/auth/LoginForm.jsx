@@ -33,6 +33,10 @@ import { AuthCard, ErrorBanner, PasswordField, TextField, useAuthEntrance } from
 const DEMO_ACCOUNTS = [
   {
     role: 'admin',
+    cardBg: 'bg-gradient-to-br from-[#FFF8E6] via-white to-[#FFF1CC]',
+    accentBar: 'bg-gradient-to-r from-[#B8860B] via-[#E5A000] to-[#F2C94C]',
+    credBox: 'border-[#E5A000]/25 bg-white/80',
+    credIcon: 'bg-[#FFF1CC] text-[#8A5A00]',
     title: 'Admin',
     description: 'Full command center access',
     email: 'muhammadibsam321@gmail.com',
@@ -47,6 +51,10 @@ const DEMO_ACCOUNTS = [
   },
   {
     role: 'donor',
+    cardBg: 'bg-gradient-to-br from-mint via-white to-emerald-50',
+    accentBar: 'bg-gradient-to-r from-forest via-emerald to-fresh',
+    credBox: 'border-emerald/20 bg-white/80',
+    credIcon: 'bg-mint text-forest',
     title: 'Donor',
     description: 'Shahzain · donate surplus food',
     email: 'donar@gmail.com',
@@ -61,6 +69,10 @@ const DEMO_ACCOUNTS = [
   },
   {
     role: 'welfare',
+    cardBg: 'bg-gradient-to-br from-[#E6F7EE] via-white to-[#D9F1E3]',
+    accentBar: 'bg-gradient-to-r from-[#0B6B4C] via-[#12865A] to-[#20A66A]',
+    credBox: 'border-fresh/25 bg-white/80',
+    credIcon: 'bg-emerald-50 text-emerald-700',
     title: 'Welfare Organization',
     description: 'Muhammad Ali · Al-Noor Community Kitchen',
     email: 'welfareorganization@gmail.com',
@@ -75,6 +87,10 @@ const DEMO_ACCOUNTS = [
   },
   {
     role: 'volunteer',
+    cardBg: 'bg-gradient-to-br from-[#E0F5F1] via-white to-[#CCEEE6]',
+    accentBar: 'bg-gradient-to-r from-[#0F766E] via-[#0E9F6E] to-[#2FBF8F]',
+    credBox: 'border-[#0E9F6E]/25 bg-white/80',
+    credIcon: 'bg-[#E0F5F1] text-[#0B5C4B]',
     title: 'Volunteer',
     description: 'Collect and deliver food to organizations',
     email: 'volunteer@foodbridge.pk',
@@ -183,7 +199,7 @@ export default function LoginForm({ next = '' }) {
           <Icon icon={faLeaf} className="h-3.5 w-3.5" />
           Karachi food rescue network
         </span>
-        <h1 className="mt-4 font-display text-[34px] font-extrabold leading-[1.08] tracking-tight text-ink sm:text-[40px]">
+        <h1 className="mt-4 font-display text-[36px] font-extrabold leading-[1.06] tracking-tight text-ink sm:text-[40px]">
           Welcome back to{' '}
           <span className="bg-gradient-to-r from-forest via-emerald to-fresh bg-clip-text text-transparent">
             FoodBridge
@@ -279,7 +295,7 @@ export default function LoginForm({ next = '' }) {
               <p className="mt-1 text-center text-xs text-muted">
                 One tap fills the form and opens that dashboard.
               </p>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="mt-4 grid gap-3.5 sm:grid-cols-2">
                 {DEMO_ACCOUNTS.map((account) => {
                   const selected = selectedDemo === account.role;
                   return (
@@ -290,49 +306,64 @@ export default function LoginForm({ next = '' }) {
                       disabled={busy}
                       aria-busy={selected && demoBusy}
                       aria-label={`Sign in as demo ${account.title}`}
-                      className={`group relative h-full w-full overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-white to-soft/70 p-3.5 text-left transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald/60 disabled:cursor-not-allowed disabled:opacity-70 ${account.hover} ${selected ? `ring-2 ${account.ring}` : ''}`}
+                      className={`group relative h-full w-full overflow-hidden rounded-[20px] border border-line p-4 text-left shadow-soft transition-all duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald/60 disabled:cursor-not-allowed disabled:opacity-70 ${account.cardBg} ${account.hover} ${selected ? `ring-2 ${account.ring}` : ''}`}
                     >
+                      <span className={`absolute inset-x-0 top-0 h-1 ${account.accentBar}`} aria-hidden="true" />
                       <span
-                        className="pointer-events-none absolute -right-10 -top-10 h-24 w-24 rounded-full bg-mint/50 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
+                        className="pointer-events-none absolute -right-12 -top-12 h-28 w-28 rounded-full bg-white/60 blur-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                         aria-hidden="true"
                       />
-                      <span className="relative flex items-start gap-3">
-                        <span className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white ${account.iconWrap}`}>
-                          {selected && demoBusy ? (
-                            <Icon icon={faCircleNotch} className="h-5 w-5 animate-spin" />
-                          ) : (
-                            <Icon icon={account.icon} className="h-5 w-5" />
-                          )}
-                          <span className="absolute -bottom-1 -right-1 flex h-4.5 w-4.5 items-center justify-center rounded-full border-2 border-white bg-forest text-white" style={{ height: 18, width: 18 }}>
-                            <Icon icon={account.badgeIcon} className="h-2 w-2" />
-                          </span>
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="flex flex-wrap items-center gap-2">
-                            <span className="font-display text-sm font-extrabold tracking-tight text-ink">
-                              {account.title}
-                            </span>
-                            <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${account.chip}`}>
-                              <Icon icon={faShieldHalved} className="h-2.5 w-2.5" />
-                              Demo
+                      <span className="relative block">
+                        <span className="flex items-start gap-3">
+                          <span className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 ${account.iconWrap}`}>
+                            {selected && demoBusy ? (
+                              <Icon icon={faCircleNotch} className="h-[22px] w-[22px] animate-spin" />
+                            ) : (
+                              <Icon icon={account.icon} className="h-[22px] w-[22px]" />
+                            )}
+                            <span className="absolute -bottom-1 -right-1 flex items-center justify-center rounded-full border-2 border-white bg-forest text-white" style={{ height: 18, width: 18 }}>
+                              <Icon icon={account.badgeIcon} className="h-2 w-2" />
                             </span>
                           </span>
-                          <span className="mt-0.5 block text-xs text-muted">{account.description}</span>
-                          <span className="mt-2 flex items-center gap-1.5 font-mono text-[11.5px] leading-snug text-ink/80">
-                            <Icon icon={faEnvelope} className="h-3 w-3 shrink-0 text-emerald" />
-                            <span className="break-all">{account.email}</span>
+                          <span className="min-w-0 flex-1 pt-0.5">
+                            <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                              <span className="font-display text-[15px] font-extrabold leading-tight tracking-tight text-ink">
+                                {account.title}
+                              </span>
+                              <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9.5px] font-extrabold uppercase tracking-[0.12em] ${account.chip}`}>
+                                <Icon icon={faShieldHalved} className="h-2.5 w-2.5" />
+                                Demo
+                              </span>
+                            </span>
+                            <span className="mt-1 block text-xs leading-snug text-muted">{account.description}</span>
                           </span>
-                          <span className="mt-0.5 flex items-center gap-1.5 font-mono text-[11.5px] leading-snug text-muted">
-                            <Icon icon={faKey} className="h-3 w-3 shrink-0 text-emerald" />
-                            <span className="break-all">{account.password}</span>
+                          <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white shadow-soft transition-all duration-300 group-hover:translate-x-0.5 ${account.arrow}`}>
+                            {selected && demoBusy ? (
+                              <Icon icon={faCircleNotch} className="h-3.5 w-3.5 animate-spin" />
+                            ) : (
+                              <Icon icon={faArrowRight} className="h-3.5 w-3.5" />
+                            )}
                           </span>
                         </span>
-                        <span className={`mt-1 shrink-0 transition-transform duration-300 group-hover:translate-x-1 ${account.arrow}`}>
-                          {selected && demoBusy ? (
-                            <Icon icon={faCircleNotch} className="h-4 w-4 animate-spin" />
-                          ) : (
-                            <Icon icon={faArrowRight} className="h-4 w-4" />
-                          )}
+                        <span className={`mt-3.5 block space-y-1.5 rounded-xl border px-3 py-2.5 backdrop-blur ${account.credBox}`}>
+                          <span className="flex items-center gap-2">
+                            <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${account.credIcon}`}>
+                              <Icon icon={faEnvelope} className="h-3 w-3" />
+                            </span>
+                            <span className="min-w-0 text-[11.5px] font-semibold leading-snug tracking-[-0.01em] text-ink">
+                              {account.email.split('@')[0]}
+                              <span className="text-muted">@</span>
+                              <span className="whitespace-nowrap">{account.email.split('@')[1]}</span>
+                            </span>
+                          </span>
+                          <span className="flex items-center gap-2">
+                            <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${account.credIcon}`}>
+                              <Icon icon={faKey} className="h-3 w-3" />
+                            </span>
+                            <span className="min-w-0 break-words text-[11.5px] font-semibold leading-snug tracking-[-0.01em] text-muted">
+                              {account.password}
+                            </span>
+                          </span>
                         </span>
                       </span>
                     </button>

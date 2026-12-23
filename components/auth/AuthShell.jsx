@@ -6,6 +6,7 @@ import Link from 'next/link';
 import {
   faArrowLeft,
   faCircleCheck,
+  faHandHoldingHeart,
   faLeaf,
   faLocationDot,
   faQrcode,
@@ -81,6 +82,9 @@ export default function AuthShell({ children }) {
         />
         <div className="pointer-events-none absolute -right-28 top-16 h-80 w-80 rounded-full bg-emerald/40 blur-3xl" aria-hidden="true" />
         <div className="pointer-events-none absolute -bottom-28 -left-16 h-80 w-80 rounded-full bg-warn/25 blur-3xl" aria-hidden="true" />
+        <span className="pointer-events-none absolute -right-10 bottom-24 text-white/[0.06]" aria-hidden="true">
+          <Icon icon={faHandHoldingHeart} className="h-64 w-64" />
+        </span>
 
         <div data-shell-brand className="relative p-10 xl:p-12">
           <Logo variant="light" href="/" />
@@ -96,7 +100,7 @@ export default function AuthShell({ children }) {
             <br />
             Reduce Waste.
             <br />
-            <span className="text-mint">Feed Hope.</span>
+            <span className="bg-gradient-to-r from-mint via-[#7FE3B2] to-fresh bg-clip-text text-transparent">Feed Hope.</span>
           </h2>
           <p className="mt-5 max-w-lg text-[15.5px] leading-relaxed text-emerald-50/85">
             Join Karachi&apos;s food rescue network. Donors list surplus food in minutes. Verified welfare
@@ -195,7 +199,7 @@ export default function AuthShell({ children }) {
         </div>
 
         <div className="relative flex flex-1 items-start justify-center px-4 pb-12 pt-6 min-[400px]:px-5 sm:px-8 lg:items-center lg:py-10">
-          <div data-shell-form className="w-full min-w-0 max-w-[580px]">
+          <div data-shell-form className="w-full min-w-0 max-w-[640px]">
             {children}
           </div>
         </div>
