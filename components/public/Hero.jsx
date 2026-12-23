@@ -19,6 +19,7 @@ import Button from '@/components/ui/Button';
 import { gsap, useGSAP } from '@/components/anim/gsap';
 import { formatNumber } from '@/utils/format';
 import { cn } from '@/utils/cn';
+import { ProminentInstallButton } from '@/components/pwa/InstallApp';
 
 const WORDS = [
   { t: 'Good' },
@@ -135,6 +136,7 @@ export default function Hero({ stats }) {
               <Icon icon={faBowlFood} className="h-4 w-4 text-emerald" />
               Explore Donations
             </Button>
+            <ProminentInstallButton variant="hero" />
           </div>
 
           <ul className="fb-hero-fade mt-9 grid gap-2.5 border-t border-line/80 pt-6 sm:grid-cols-3 sm:gap-4">

@@ -21,6 +21,7 @@ import Logo from '@/components/ui/Logo';
 import Button from '@/components/ui/Button';
 import { cn } from '@/utils/cn';
 import { ROLE_HOME, ROLE_LABEL } from '@/lib/constants';
+import { ProminentInstallButton } from '@/components/pwa/InstallApp';
 
 const LINKS = [
   { href: '/', label: 'Home', icon: faHouse },
@@ -111,6 +112,7 @@ export default function PublicNavbar() {
         </nav>
 
         <div className="hidden shrink-0 items-center gap-2 lg:flex">
+          <ProminentInstallButton variant="navbar" />
           {!loaded ? (
             <span className="flex items-center gap-2" aria-hidden="true">
               <span className="skeleton h-9 w-16 rounded-xl" />
@@ -142,7 +144,9 @@ export default function PublicNavbar() {
           )}
         </div>
 
-        <button
+        <div className="flex shrink-0 items-center gap-2 lg:hidden">
+          <ProminentInstallButton variant="mobileHeader" />
+          <button
           type="button"
           className={cn(
             'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border text-ink transition active:scale-95 lg:hidden',
@@ -156,7 +160,8 @@ export default function PublicNavbar() {
           <span className={cn('transition-transform duration-300', open && 'rotate-90')}>
             <Icon icon={open ? faXmark : faBars} className="h-5 w-5" />
           </span>
-        </button>
+          </button>
+        </div>
       </div>
 
       {/* Mobile menu: animated panel, staggered links, closes on route change / Escape */}
@@ -216,6 +221,7 @@ export default function PublicNavbar() {
               </ul>
 
               <div className="mt-2.5 border-t border-line px-1.5 pb-1.5 pt-4">
+                <ProminentInstallButton variant="mobileMenu" className="mb-2.5" onNavigate={() => setOpen(false)} />
                 {loaded && user ? (
                   <Button href={ROLE_HOME[user.role] || '/'} className="w-full" tabIndex={open ? 0 : -1}>
                     <Icon icon={faGaugeHigh} className="h-4 w-4" />

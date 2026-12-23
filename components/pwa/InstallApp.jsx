@@ -188,6 +188,133 @@ export function InstallButton({ className }) {
   );
 }
 
+/* Helpful options when the browser install prompt is unavailable. */
+export function InstallOptionsModal({ open, onClose, platform }) {
+  const browserSteps =
+    platform === 'android'
+      ? 'In Chrome, open the menu (⋮) and tap “Install app” or “Add to Home screen”.'
+      : 'In Chrome or Edge, click the install icon in the address bar, or open the browser menu and choose “Install FoodBridge”.';
+  return (
+    <Modal
+      open={open}
+      onClose={onClose}
+      title="Install FoodBridge"
+      description="Get the full-screen FoodBridge app on your device — same account, same live donations."
+      size="sm"
+    >
+      <div className="space-y-3 px-6 py-5">
+        {platform !== 'ios' ? (
+          <a
+            href="/downloads/foodbridge.apk"
+            download="foodbridge.apk"
+            className="flex items-center gap-3.5 rounded-2xl bg-forest px-5 py-4 text-left text-white transition hover:bg-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald"
+          >
+            <Icon icon={faAndroid} className="h-6 w-6 shrink-0 text-mint" />
+            <span>
+              <span className="block text-sm font-bold">Download Android APK</span>
+              <span className="mt-0.5 block text-xs leading-relaxed text-emerald-50/85">
+                Direct install for Android phones and tablets. Allow “install unknown apps” if asked.
+              </span>
+            </span>
+            <Icon icon={faArrowRight} className="ml-auto h-4 w-4 shrink-0" />
+          </a>
+        ) : null}
+        <div className="flex items-start gap-3.5 rounded-2xl border border-line bg-soft px-5 py-4">
+          <Icon icon={platform === 'ios' ? faApple : faChrome} className="mt-0.5 h-5 w-5 shrink-0 text-forest" />
+          <span>
+            <span className="block text-sm font-bold text-ink">
+              {platform === 'ios' ? 'Add to Home Screen' : 'Install from your browser'}
+            </span>
+            <span className="mt-0.5 block text-sm leading-relaxed text-muted">
+              {platform === 'ios'
+                ? 'In Safari, tap Share, choose “Add to Home Screen”, then tap Add.'
+                : browserSteps}
+            </span>
+          </span>
+        </div>
+        <p className="flex items-center gap-2 text-xs font-medium text-muted">
+          <Icon icon={faShieldHalved} className="h-3.5 w-3.5 text-emerald" />
+          Free to install · No app store needed · Private data is never cached
+        </p>
+      </div>
+    </Modal>
+  );
+}
+
+/*
+ * Always-visible Install App button (navbar / mobile menu / hero).
+ * Never hidden, never dead: native prompt when available, iOS guidance on
+ * Apple devices, otherwise an options modal with the APK + instructions.
+ */
+export function ProminentInstallButton({ variant = 'navbar', className, onNavigate }) {
+  const { platform, installed, canPrompt, promptInstall } = useInstallState();
+  const [modalOpen, setModalOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+
+  const styles = {
+    navbar:
+      'h-9 gap-2 rounded-xl bg-forest px-3.5 text-[13px] font-bold text-white shadow-soft hover:bg-emerald xl:px-4 xl:text-sm',
+    mobileHeader:
+      'h-11 gap-1.5 rounded-xl bg-forest px-3 text-[13px] font-bold text-white shadow-soft hover:bg-emerald',
+    mobileMenu:
+      'w-full justify-center gap-2.5 rounded-2xl bg-forest px-5 py-3.5 text-[15px] font-bold text-white shadow-soft hover:bg-emerald',
+    hero:
+      'w-full justify-center gap-2.5 rounded-2xl border-2 border-forest bg-mint/70 px-6 py-3.5 text-[15px] font-extrabold text-forest shadow-soft hover:bg-mint sm:w-auto',
+  };
+
+  if (installed) {
+    return (
+      <span
+        className={cn(
+          'inline-flex shrink-0 items-center',
+          variant === 'hero'
+            ? 'w-full justify-center gap-2.5 rounded-2xl border-2 border-emerald/40 bg-mint px-6 py-3.5 text-[15px] font-extrabold text-forest sm:w-auto'
+            : styles[variant],
+          className
+        )}
+      >
+        <Icon icon={faCircleCheck} className="h-4 w-4" />
+        App Installed
+      </span>
+    );
+  }
+
+  const onClick = async () => {
+    if (canPrompt && platform !== 'ios') {
+      setBusy(true);
+      const outcome = await promptInstall();
+      setBusy(false);
+      if (outcome === 'accepted') onNavigate?.();
+      return;
+    }
+    setModalOpen(true);
+  };
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={onClick}
+        disabled={busy}
+        aria-label="Install the FoodBridge app"
+        className={cn(
+          'group inline-flex shrink-0 items-center transition duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald focus-visible:ring-offset-2 disabled:opacity-60 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+          styles[variant],
+          className
+        )}
+      >
+        <Icon
+          icon={faMobileScreenButton}
+          className={cn('h-4 w-4 transition-transform duration-300 group-hover:scale-110', variant === 'hero' ? 'text-emerald' : 'text-mint')}
+        />
+        {busy ? 'Opening…' : 'Install App'}
+        {variant === 'hero' ? <Icon icon={faDownload} className="h-3.5 w-3.5 text-emerald" /> : null}
+      </button>
+      <InstallOptionsModal open={modalOpen} onClose={() => setModalOpen(false)} platform={platform} />
+    </>
+  );
+}
+
 /* Android APK download — rendered only when the APK file really exists. */
 export function ApkDownloadButton({ className }) {
   const { platform, apkAvailable } = useInstallState();
