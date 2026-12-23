@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.foodbridge.twa",
+      "sha256_cert_fingerprints": [
+        "56:86:3A:4B:89:3D:E3:55:89:CC:0A:49:2C:D4:51:92:41:13:F8:0E:A5:83:07:1B:89:13:60:35:2B:37:07:A9"
+      ]
+    }
+  }
+]
