@@ -2,12 +2,12 @@ import { STATUS_META } from '@/lib/constants';
 import { cn } from '@/utils/cn';
 
 const TONES = {
-  green: 'border-emerald-100 bg-emerald-50 text-forest',
-  mint: 'border-emerald-200 bg-mint text-forest',
-  dark: 'border-forest bg-forest text-white',
-  amber: 'border-[#F6E3B4] bg-[#FDF4DF] text-[#8A5A00]',
-  red: 'border-[#F7CCCC] bg-[#FDECEC] text-[#B42E2E]',
-  slate: 'border-line bg-canvas text-muted',
+  green: 'border-emeralddeep/50 bg-[#223128] text-[#9DBFA9]',
+  mint: 'border-gold/40 bg-[#2E2A1E] text-gold-soft',
+  dark: 'border-emeralddeep bg-emeralddeep text-ivory',
+  amber: 'border-amberbrand/40 bg-[#332B1C] text-[#D9B878]',
+  red: 'border-mutedred/40 bg-[#3A2622] text-[#D89A91]',
+  slate: 'border-line bg-charcoal text-cream/80',
 };
 
 export default function Badge({ tone = 'slate', className, children, ...props }) {

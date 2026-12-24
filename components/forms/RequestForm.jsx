@@ -101,7 +101,7 @@ export default function RequestForm({ donationId, maxQuantity, unit, defaults = 
           onChange={(e) => setQuantity(Number(e.target.value))}
           aria-label="Quantity slider"
           className="mt-4 h-2 w-full cursor-pointer appearance-none rounded-full bg-emerald-100 accent-emerald"
-          style={{ background: `linear-gradient(to right, #12865A ${pct}%, #D9F1E3 ${pct}%)` }}
+          style={{ background: `linear-gradient(to right, #477A60 ${pct}%, #26362B ${pct}%)` }}
         />
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {[25, 50, 75, 100].map((share) => {
@@ -115,14 +115,14 @@ export default function RequestForm({ donationId, maxQuantity, unit, defaults = 
                 aria-pressed={active}
                 className={cn(
                   'min-h-10 rounded-full border px-3.5 text-xs font-semibold transition active:scale-95',
-                  active ? 'border-forest bg-forest text-white shadow-soft' : 'border-line bg-white text-ink hover:border-emerald/50 hover:text-forest'
+                  active ? 'border-forest bg-forest text-white shadow-soft' : 'border-line bg-graphite text-ink hover:border-emerald/50 hover:text-softemerald'
                 )}
               >
                 {share === 100 ? 'All of it' : `${share}%`}
               </button>
             );
           })}
-          <span className="num ml-auto text-xs font-semibold text-forest">
+          <span className="num ml-auto text-xs font-semibold text-softemerald">
             {quantity > 0 ? `${formatQuantity(quantity, unitLabel(unit))} · ${pct}%` : 'Set a quantity'}
           </span>
         </div>

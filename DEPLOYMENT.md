@@ -64,3 +64,20 @@ npm run dev                  # http://127.0.0.1:3000
   rate-limit AI calls.
 - Local-upload fallback does not persist on serverless hosting — configure
   Cloudinary for production uploads.
+
+## 2.0 deployment notes
+
+- Same Vercel project serves production; the demo deployment is a
+  separate project/database (`DEMO_MODE` + `NEXT_PUBLIC_DEMO_MODE`,
+  demo DB name must contain "demo" or boot hard-fails).
+- `prebuild` regenerates PWA icons/splashes (obsidian/gold) into
+  `public/icons/`; binary icons are not committed.
+- Required env: `MONGODB_URI`, `AUTH_SECRET`, `NEXT_PUBLIC_APP_URL`.
+  Optional: `OPENROUTER_API_KEY`/`OPENROUTER_MODEL` (AI; basic fallback
+  without it), `GEMINI_API_KEY` (blocked by age verification),
+  `CLOUDINARY_*` (uploads; local-disk fallback does not persist on
+  Vercel), `RESEND_API_KEY` + `EMAIL_FROM` (email; unconfigured),
+  demo-only `DEMO_*` variables on the demo deployment only.
+- Cold starts: first request pays Mongo connect + expiry sweep; public
+  stats are cached 60s per instance. Verify homepage timing after each
+  deploy (target ~1.3s warm).

@@ -21,6 +21,7 @@ import { categoryImage, categoryLabel } from '@/lib/constants';
 import { formatQuantity, relativeTime } from '@/utils/format';
 import Icon from '@/components/ui/Icon';
 import PageHeader from '@/components/dashboard/PageHeader';
+import GamificationPanel from '@/components/dashboard/GamificationPanel';
 import StatCard from '@/components/dashboard/StatCard';
 import Stagger from '@/components/dashboard/Stagger';
 import { AlertBanner, ErrorCard, QuickAction, SectionCard, ViewAllLink } from '@/components/dashboard/blocks';
@@ -120,6 +121,7 @@ export default function WelfareOverviewPage() {
         <StatCard label="Approved requests" value={stats.approvedRequests} icon={faHandHoldingHeart} tone="white" hint="Accepted pickups in progress" href="/welfare/accepted" />
         <StatCard label="Completed pickups" value={stats.completedPickups} icon={faCircleCheck} tone="forest" hint="Verified pickups with distribution recorded" href="/welfare/distribution" />
       </Stagger>
+      <GamificationPanel data={data} title="Organization recognition" className="mt-5" />
 
       <Stagger className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4" stagger={0.05}>
         <QuickAction href="/welfare/browse" icon={faBookOpen} title="Browse available food" description={approved ? 'Live donations near you' : 'Opens fully after verification'} tone="forest" />
@@ -159,7 +161,7 @@ export default function WelfareOverviewPage() {
           action={<ViewAllLink href="/welfare/browse" label="Browse all" />}
         >
           {!approved ? (
-            <div className="rounded-2xl border border-[#F6E3B4] bg-[#FDF8EA] p-4 text-sm leading-relaxed text-[#7a5200]">
+            <div className="rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] p-4 text-sm leading-relaxed text-[#D9B878]">
               <p className="flex items-start gap-2.5">
                 <Icon icon={faShieldHalved} className="mt-0.5 h-4 w-4 shrink-0" />
                 Recommendations unlock after an admin verifies your organization.
@@ -182,7 +184,7 @@ export default function WelfareOverviewPage() {
                     <FoodImage src={rec.donation.imageUrl || categoryImage(rec.donation.category)} alt={rec.donation.title} sizes="56px" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold text-ink group-hover:text-forest">{rec.donation.title}</span>
+                    <span className="block truncate text-sm font-semibold text-ink group-hover:text-softemerald">{rec.donation.title}</span>
                     <span className="mt-0.5 flex items-center gap-1 text-xs text-muted">
                       {formatQuantity(rec.donation.quantity, rec.donation.quantityUnit)} ·
                       <Icon icon={faLocationDot} className="h-3 w-3 text-emerald" />
@@ -190,7 +192,7 @@ export default function WelfareOverviewPage() {
                     </span>
                     <span className="mt-1 block truncate text-[11px] text-muted">{rec.reasons.join(' · ')}</span>
                   </span>
-                  <span className="num shrink-0 rounded-full bg-mint px-2.5 py-1 text-[11px] font-extrabold text-forest" title="Match score">
+                  <span className="num shrink-0 rounded-full bg-mint px-2.5 py-1 text-[11px] font-extrabold text-softemerald" title="Match score">
                     {rec.score}
                   </span>
                 </Link>
@@ -221,7 +223,7 @@ export default function WelfareOverviewPage() {
           </ul>
         ) : (
           <div className="px-6 py-10 text-center">
-            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-mint text-forest">
+            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-mint text-softemerald">
               <Icon icon={faTruckFast} className="h-5 w-5" />
             </span>
             <p className="mt-4 text-sm font-bold text-ink">No requests yet</p>

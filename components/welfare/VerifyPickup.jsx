@@ -233,7 +233,7 @@ export default function VerifyPickup({ token = '', presetRequestId = '' }) {
           ) : (
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FDECEC] text-[#B42E2E]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#3A2622] text-[#D89A91]">
                   <Icon icon={faCircleExclamation} className="h-5 w-5" />
                 </span>
                 <div>
@@ -263,7 +263,7 @@ export default function VerifyPickup({ token = '', presetRequestId = '' }) {
           <div className="relative">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="eyebrow !text-mint">
+                <p className="eyebrow !text-cream">
                   <Icon icon={faQrcode} className="h-3.5 w-3.5" /> Secure handover
                 </p>
                 <h2 className="mt-2 font-display text-[22px] font-extrabold leading-tight text-white">Enter the pickup code</h2>
@@ -273,7 +273,7 @@ export default function VerifyPickup({ token = '', presetRequestId = '' }) {
                 </p>
               </div>
               <span className="relative hidden h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-white/25 bg-white/10 backdrop-blur sm:flex" aria-hidden="true">
-                <Icon icon={faQrcode} className="h-8 w-8 text-mint" />
+                <Icon icon={faQrcode} className="h-8 w-8 text-cream" />
                 <span className="absolute inset-x-2 top-1/2 h-0.5 animate-pulseSoft rounded bg-fresh" />
               </span>
             </div>
@@ -302,20 +302,20 @@ export default function VerifyPickup({ token = '', presetRequestId = '' }) {
                 {selected ? (
                   <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/75">
                     <span className="inline-flex items-center gap-1.5">
-                      <Icon icon={faLocationDot} className="h-3.5 w-3.5 text-mint" />
+                      <Icon icon={faLocationDot} className="h-3.5 w-3.5 text-cream" />
                       {selected.donation?.pickupAddress || selected.donation?.pickupArea}
                     </span>
                     {selected.expiresAt && selected.status === 'active' ? (
                       <span>Code valid until {formatShortDateTime(selected.expiresAt)} · {timeUntil(selected.expiresAt)}</span>
                     ) : null}
-                    {selected.status === 'expired' ? <span className="font-semibold text-[#F6E3B4]">This code expired — ask the donor for a new one.</span> : null}
+                    {selected.status === 'expired' ? <span className="font-semibold text-[#5A4A2A]">This code expired — ask the donor for a new one.</span> : null}
                   </p>
                 ) : null}
               </div>
 
               <div>
                 <p className="mb-2 flex items-center gap-2 text-sm font-medium text-white">
-                  <Icon icon={faKey} className="h-4 w-4 text-mint" />
+                  <Icon icon={faKey} className="h-4 w-4 text-cream" />
                   6-digit pickup code
                   <span className="num ml-auto text-xs font-semibold text-white/60">{code.length}/6</span>
                 </p>
@@ -344,7 +344,7 @@ export default function VerifyPickup({ token = '', presetRequestId = '' }) {
               <Button
                 type="submit"
                 loading={submitting}
-                className="min-h-12 w-full !bg-white !text-forest shadow-lift hover:!bg-mint"
+                className="min-h-12 w-full !bg-graphite !text-softemerald shadow-lift hover:!bg-mint"
                 size="lg"
                 disabled={!verifiable.length}
               >
@@ -368,7 +368,7 @@ export default function VerifyPickup({ token = '', presetRequestId = '' }) {
             <button
               type="button"
               onClick={() => reload()}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-[13px] font-semibold text-emerald transition hover:bg-mint/60 hover:text-forest active:scale-95"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-[13px] font-semibold text-emerald transition hover:bg-mint/60 hover:text-softemerald active:scale-95"
             >
               <Icon icon={faRotateRight} className="h-3.5 w-3.5" />
               Refresh
@@ -431,7 +431,7 @@ export default function VerifyPickup({ token = '', presetRequestId = '' }) {
                         {!expired && p.expiresAt ? ` · code valid until ${formatShortDateTime(p.expiresAt)}` : ''}
                       </span>
                       {expired ? (
-                        <span className="mt-2 block text-[11px] font-medium text-[#8A5A00]">
+                        <span className="mt-2 block text-[11px] font-medium text-[#D9B878]">
                           Code expired. Ask the donor to generate a new code.
                         </span>
                       ) : null}
@@ -460,7 +460,7 @@ export default function VerifyPickup({ token = '', presetRequestId = '' }) {
 
           <Link
             href="/welfare/distribution"
-            className="group mt-4 inline-flex min-h-10 items-center gap-1.5 rounded-lg text-sm font-semibold text-emerald transition hover:text-forest"
+            className="group mt-4 inline-flex min-h-10 items-center gap-1.5 rounded-lg text-sm font-semibold text-emerald transition hover:text-softemerald"
           >
             Need to record a distribution for a picked-up donation?
             <Icon icon={faArrowRight} className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

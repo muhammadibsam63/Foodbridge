@@ -15,7 +15,7 @@ export function useToast() {
 const TONE_STYLES = {
   success: { icon: faCircleCheck, bar: 'bg-emerald', iconColor: 'text-emerald' },
   error: { icon: faCircleExclamation, bar: 'bg-danger', iconColor: 'text-danger' },
-  info: { icon: faCircleInfo, bar: 'bg-forest', iconColor: 'text-forest' },
+  info: { icon: faCircleInfo, bar: 'bg-forest', iconColor: 'text-softemerald' },
 };
 
 export function ToastProvider({ children }) {
@@ -64,7 +64,7 @@ export function ToastProvider({ children }) {
             <div
               key={item.id}
               role="status"
-              className="pointer-events-auto relative flex w-full animate-fadeUp items-start gap-3 overflow-hidden rounded-xl border border-line bg-white p-4 pr-10 shadow-pop"
+              className="pointer-events-auto relative flex w-full animate-fadeUp items-start gap-3 overflow-hidden rounded-xl border border-line bg-graphite p-4 pr-10 shadow-pop"
             >
               <span className={`absolute inset-y-0 left-0 w-1 ${style.bar}`} aria-hidden="true" />
               <Icon icon={toneIcon} className={`mt-0.5 h-5 w-5 shrink-0 ${style.iconColor}`} />

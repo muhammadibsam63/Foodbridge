@@ -4,18 +4,18 @@ import Icon from './Icon';
 import { cn } from '@/utils/cn';
 
 const VARIANTS = {
-  primary: 'bg-emerald text-white shadow-soft hover:bg-forest active:scale-[0.98]',
-  dark: 'bg-forest text-white shadow-soft hover:bg-forest-800 active:scale-[0.98]',
-  secondary: 'bg-mint text-forest hover:bg-emerald-100 active:scale-[0.98]',
-  outline: 'border border-line bg-white text-ink hover:border-emerald/40 hover:text-forest',
-  ghost: 'text-ink hover:bg-emerald-50',
-  white: 'bg-white text-forest shadow-soft hover:bg-mint',
-  danger: 'bg-danger text-white hover:bg-[#bf3232] active:scale-[0.98]',
-  dangerSoft: 'bg-[#FDECEC] text-[#B42E2E] hover:bg-[#f9dada]',
+  primary: 'bg-gold text-obsidian shadow-gold hover:bg-gold-soft active:scale-[0.98]',
+  dark: 'bg-emeralddeep text-ivory shadow-soft hover:bg-forest-600 active:scale-[0.98]',
+  secondary: 'border border-line bg-charcoal text-cream hover:border-gold/40 hover:text-gold active:scale-[0.98]',
+  outline: 'border border-line bg-graphite text-ivory hover:border-gold/50 hover:text-gold',
+  ghost: 'text-cream hover:bg-charcoal hover:text-ivory',
+  white: 'bg-ivory text-obsidian shadow-soft hover:bg-cream',
+  danger: 'bg-mutedred text-obsidian hover:bg-[#D08A80] active:scale-[0.98]',
+  dangerSoft: 'border border-mutedred/40 bg-[#3A2622] text-[#D89A91] hover:bg-[#452E29]',
 };
 
 const SIZES = {
-  sm: 'h-9 px-3.5 text-[13px]',
+  sm: 'h-10 px-3.5 text-[13px]',
   md: 'h-11 px-5 text-sm',
   lg: 'h-12 px-6 text-[15px]',
   icon: 'h-10 w-10',

@@ -79,14 +79,14 @@ export default function UnauthorizedPanel({ next = '' }) {
           </div>
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[13px] text-muted">
-            <Link href="/account-status" className="inline-flex items-center gap-1.5 font-semibold text-emerald transition hover:text-forest">
+            <Link href="/account-status" className="inline-flex items-center gap-1.5 font-semibold text-emerald transition hover:text-softemerald">
               Check account status
               <Icon icon={faArrowRight} className="h-3 w-3" />
             </Link>
             <span className="text-muted/40" aria-hidden="true">
               ·
             </span>
-            <Link href="/register" className="inline-flex items-center gap-1.5 font-semibold text-emerald transition hover:text-forest">
+            <Link href="/register" className="inline-flex items-center gap-1.5 font-semibold text-emerald transition hover:text-softemerald">
               <Icon icon={faUserPlus} className="h-3.5 w-3.5" />
               Create an account
             </Link>

@@ -89,11 +89,11 @@ export default async function ImpactPage() {
           </span>
           <span className="chip px-4 py-2 text-[13px]">
             <Icon icon={faQrcode} className="h-3.5 w-3.5 text-emerald" />
-            <span className="num font-bold text-forest">{formatNumber(stats.verifiedPickups)}</span> verified pickups
+            <span className="num font-bold text-softemerald">{formatNumber(stats.verifiedPickups)}</span> verified pickups
           </span>
           <span className="chip px-4 py-2 text-[13px]">
             <Icon icon={faChartColumn} className="h-3.5 w-3.5 text-emerald" />
-            <span className="num font-bold text-forest">{formatNumber(stats.totalListed)}</span> donations listed in total
+            <span className="num font-bold text-softemerald">{formatNumber(stats.totalListed)}</span> donations listed in total
           </span>
         </div>
       </PageHero>
@@ -103,7 +103,7 @@ export default async function ImpactPage() {
           <Reveal stagger className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {cards.map((card) => (
               <article key={card.label} className="group card card-hover relative overflow-hidden p-6">
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-forest via-emerald to-fresh opacity-0 transition duration-300 group-hover:opacity-100" aria-hidden="true" />
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-goldmuted via-gold to-emeralddeep opacity-0 transition duration-300 group-hover:opacity-100" aria-hidden="true" />
                 <div className="flex items-start justify-between gap-3">
                   <span className="text-sm font-semibold leading-snug text-muted">{card.label}</span>
                   <span className="icon-tile h-10 w-10 shrink-0 rounded-xl transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105">
@@ -123,7 +123,7 @@ export default async function ImpactPage() {
               <span className="mr-2 font-display text-sm font-extrabold text-ink">Food quantities distributed</span>
               {stats.distributedByUnit.map((item) => (
                 <span key={item.unit} className="chip px-3.5 py-1.5 text-[13px]">
-                  <span className="num font-extrabold text-forest">{formatNumber(item.total, 1)}</span>
+                  <span className="num font-extrabold text-softemerald">{formatNumber(item.total, 1)}</span>
                   {unitLabel(item.unit)}
                 </span>
               ))}
@@ -195,7 +195,7 @@ export default async function ImpactPage() {
                           <span className="flex min-w-0 items-center gap-2.5 font-semibold text-ink">
                             <span
                               className={`num flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-extrabold ${
-                                index === 0 ? 'bg-forest text-white' : 'bg-mint text-forest'
+                                index === 0 ? 'bg-forest text-white' : 'bg-mint text-softemerald'
                               }`}
                             >
                               {index + 1}
@@ -230,7 +230,7 @@ export default async function ImpactPage() {
           <Reveal className="relative mt-10 overflow-hidden rounded-[32px] bg-forest p-7 text-white shadow-lift sm:p-9">
             <div
               className="pointer-events-none absolute inset-0 opacity-25"
-              style={{ backgroundImage: 'radial-gradient(rgba(232,247,239,0.15) 1px, transparent 1px)', backgroundSize: '24px 24px' }}
+              style={{ backgroundImage: 'radial-gradient(rgba(244,240,231,0.15) 1px, transparent 1px)', backgroundSize: '24px 24px' }}
               aria-hidden="true"
             />
             <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-emerald/40 blur-3xl" aria-hidden="true" />

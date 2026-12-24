@@ -118,7 +118,7 @@ export function IosInstallModal({ open, onClose }) {
       <ol className="space-y-4 px-6 py-5">
         {steps.map((step, index) => (
           <li key={step.title} className="flex items-start gap-4">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-mint text-forest ring-1 ring-emerald-100">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-mint text-softemerald ring-1 ring-emerald-100">
               <Icon icon={step.icon} className="h-5 w-5" />
             </span>
             <span>
@@ -144,7 +144,7 @@ export function InstallButton({ className }) {
     return (
       <span
         className={cn(
-          'inline-flex items-center gap-2.5 rounded-2xl border border-mint/30 bg-mint/10 px-5 py-3.5 text-sm font-bold text-mint',
+          'inline-flex items-center gap-2.5 rounded-2xl border border-gold/30 bg-mint/10 px-5 py-3.5 text-sm font-bold text-cream',
           className
         )}
       >
@@ -176,11 +176,11 @@ export function InstallButton({ className }) {
         onClick={onClick}
         disabled={busy}
         className={cn(
-          'group inline-flex items-center gap-2.5 rounded-2xl border border-white/20 bg-white/[0.06] px-5 py-3.5 text-sm font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:border-mint/50 hover:bg-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint disabled:opacity-60 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+          'group inline-flex items-center gap-2.5 rounded-2xl border border-white/20 bg-white/[0.06] px-5 py-3.5 text-sm font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:border-gold/50 hover:bg-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/40 disabled:opacity-60 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
           className
         )}
       >
-        <Icon icon={faMobileScreenButton} className="h-5 w-5 text-mint" />
+        <Icon icon={faMobileScreenButton} className="h-5 w-5 text-cream" />
         {busy ? 'Opening install…' : 'Install App'}
       </button>
       <IosInstallModal open={iosOpen} onClose={() => setIosOpen(false)} />
@@ -207,9 +207,9 @@ export function InstallOptionsModal({ open, onClose, platform }) {
           <a
             href="/downloads/foodbridge.apk"
             download="foodbridge.apk"
-            className="flex items-center gap-3.5 rounded-2xl bg-forest px-5 py-4 text-left text-white transition hover:bg-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald"
+            className="flex items-center gap-3.5 rounded-2xl bg-gold px-5 py-4 text-left text-obsidian transition hover:bg-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
-            <Icon icon={faAndroid} className="h-6 w-6 shrink-0 text-mint" />
+            <Icon icon={faAndroid} className="h-6 w-6 shrink-0 text-cream" />
             <span>
               <span className="block text-sm font-bold">Download Android APK</span>
               <span className="mt-0.5 block text-xs leading-relaxed text-emerald-50/85">
@@ -220,7 +220,7 @@ export function InstallOptionsModal({ open, onClose, platform }) {
           </a>
         ) : null}
         <div className="flex items-start gap-3.5 rounded-2xl border border-line bg-soft px-5 py-4">
-          <Icon icon={platform === 'ios' ? faApple : faChrome} className="mt-0.5 h-5 w-5 shrink-0 text-forest" />
+          <Icon icon={platform === 'ios' ? faApple : faChrome} className="mt-0.5 h-5 w-5 shrink-0 text-softemerald" />
           <span>
             <span className="block text-sm font-bold text-ink">
               {platform === 'ios' ? 'Add to Home Screen' : 'Install from your browser'}
@@ -253,13 +253,13 @@ export function ProminentInstallButton({ variant = 'navbar', className, onNaviga
 
   const styles = {
     navbar:
-      'h-9 gap-2 rounded-xl bg-forest px-3.5 text-[13px] font-bold text-white shadow-soft hover:bg-emerald xl:px-4 xl:text-sm',
+      'h-10 gap-2 rounded-xl border border-gold/50 bg-[#2E2A1E] px-3.5 text-[13px] font-bold text-gold shadow-soft hover:bg-gold hover:text-obsidian xl:px-4 xl:text-sm',
     mobileHeader:
-      'h-11 gap-1.5 rounded-xl bg-forest px-3 text-[13px] font-bold text-white shadow-soft hover:bg-emerald',
+      'h-11 gap-1.5 rounded-xl border border-gold/50 bg-[#2E2A1E] px-3 text-[13px] font-bold text-gold shadow-soft hover:bg-gold hover:text-obsidian',
     mobileMenu:
-      'w-full justify-center gap-2.5 rounded-2xl bg-forest px-5 py-3.5 text-[15px] font-bold text-white shadow-soft hover:bg-emerald',
+      'w-full justify-center gap-2.5 rounded-2xl bg-gold px-5 py-3.5 text-[15px] font-bold text-obsidian shadow-gold hover:bg-gold-soft',
     hero:
-      'h-[52px] justify-center gap-2 whitespace-nowrap rounded-2xl border-2 border-forest/80 bg-mint/80 px-4 text-sm font-extrabold text-forest shadow-soft hover:border-forest hover:bg-mint hover:shadow-lift xl:px-6 xl:text-[15px]',
+      'h-[52px] justify-center gap-2 whitespace-nowrap rounded-2xl border border-gold/60 bg-[#2E2A1E] px-4 text-sm font-extrabold text-gold shadow-soft hover:bg-gold hover:text-obsidian hover:shadow-gold xl:px-6 xl:text-[15px]',
   };
 
   if (installed) {
@@ -268,7 +268,7 @@ export function ProminentInstallButton({ variant = 'navbar', className, onNaviga
         className={cn(
           'inline-flex shrink-0 items-center',
           variant === 'hero'
-            ? 'h-[52px] justify-center gap-2 whitespace-nowrap rounded-2xl border-2 border-emerald/40 bg-mint px-4 text-sm font-extrabold text-forest shadow-soft xl:px-6 xl:text-[15px]'
+            ? 'h-[52px] justify-center gap-2 whitespace-nowrap rounded-2xl border border-emeralddeep/60 bg-[#223128] px-4 text-sm font-extrabold text-[#9DBFA9] shadow-soft xl:px-6 xl:text-[15px]'
             : styles[variant],
           className
         )}
@@ -305,7 +305,7 @@ export function ProminentInstallButton({ variant = 'navbar', className, onNaviga
       >
         <Icon
           icon={faMobileScreenButton}
-          className={cn('h-4 w-4 transition-transform duration-300 group-hover:scale-110', variant === 'hero' ? 'text-emerald' : 'text-mint')}
+          className={cn('h-4 w-4 transition-transform duration-300 group-hover:scale-110', variant === 'hero' ? 'text-emerald' : 'text-cream')}
         />
         {busy ? 'Opening…' : 'Install App'}
         {variant === 'hero' ? <Icon icon={faDownload} className="h-3.5 w-3.5 text-emerald" /> : null}
@@ -324,11 +324,11 @@ export function ApkDownloadButton({ className }) {
       href="/downloads/foodbridge.apk"
       download="foodbridge.apk"
       className={cn(
-        'group inline-flex items-center justify-center gap-2.5 rounded-2xl border border-white/20 bg-white/[0.06] px-5 py-3.5 text-sm font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:border-mint/50 hover:bg-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+        'group inline-flex items-center justify-center gap-2.5 rounded-2xl border border-white/20 bg-white/[0.06] px-5 py-3.5 text-sm font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:border-gold/50 hover:bg-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/40 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
         className
       )}
     >
-      <Icon icon={faAndroid} className="h-5 w-5 text-mint" />
+      <Icon icon={faAndroid} className="h-5 w-5 text-cream" />
       Download Android APK
     </a>
   );
@@ -384,22 +384,22 @@ export function InstallSection() {
   return (
     <section id="install-app" className="section scroll-mt-24 bg-canvas">
       <div className="container-x">
-        <div className="relative overflow-hidden rounded-[2rem] bg-forest-900 px-6 py-12 shadow-pop sm:px-10 lg:px-14 lg:py-16">
+        <div className="relative overflow-hidden rounded-[2rem] border border-gold/25 bg-graphite px-6 py-12 shadow-pop sm:px-10 lg:px-14 lg:py-16">
           <div
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(32,166,106,0.28),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(18,134,90,0.22),transparent_50%),linear-gradient(135deg,#064C36_0%,#04382A_60%,#03291E_100%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(200,169,107,0.28),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(71,122,96,0.22),transparent_50%),linear-gradient(135deg,#22231F_0%,#191A17_60%,#111210_100%)]"
             aria-hidden="true"
           />
           <div
             className="pointer-events-none absolute inset-0 opacity-25 [mask-image:linear-gradient(180deg,black,transparent_80%)]"
             style={{
-              backgroundImage: 'radial-gradient(rgba(232,247,239,0.16) 1px, transparent 1px)',
+              backgroundImage: 'radial-gradient(rgba(244,240,231,0.16) 1px, transparent 1px)',
               backgroundSize: '26px 26px',
             }}
             aria-hidden="true"
           />
           <div className="relative grid items-center gap-10 lg:grid-cols-[1.25fr_0.75fr]">
             <div>
-              <p className="inline-flex items-center gap-2 rounded-full border border-mint/25 bg-white/[0.06] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-mint">
+              <p className="inline-flex items-center gap-2 rounded-full border border-gold/25 bg-white/[0.06] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-cream">
                 <Icon icon={faMobileScreenButton} className="h-3.5 w-3.5" />
                 FoodBridge App
               </p>
@@ -417,7 +417,7 @@ export function InstallSection() {
                     key={chip.label}
                     className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 text-xs font-semibold text-emerald-50/90"
                   >
-                    <Icon icon={chip.icon} className="h-3.5 w-3.5 text-mint" />
+                    <Icon icon={chip.icon} className="h-3.5 w-3.5 text-cream" />
                     {chip.label}
                   </li>
                 ))}
@@ -425,7 +425,7 @@ export function InstallSection() {
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 {installed ? (
-                  <span className="inline-flex items-center gap-2.5 rounded-2xl bg-mint px-6 py-3.5 text-sm font-bold text-forest-900">
+                  <span className="inline-flex items-center gap-2.5 rounded-2xl bg-mint px-6 py-3.5 text-sm font-bold text-ivory">
                     <Icon icon={faCircleCheck} className="h-5 w-5" />
                     App Installed
                   </span>
@@ -434,7 +434,7 @@ export function InstallSection() {
                     type="button"
                     onClick={onPrimary}
                     disabled={busy}
-                    className="group inline-flex items-center gap-2.5 rounded-2xl bg-fresh px-6 py-3.5 text-sm font-bold text-white shadow-[0_16px_32px_-14px_rgba(32,166,106,0.9)] transition duration-300 hover:-translate-y-0.5 hover:bg-emerald-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2 focus-visible:ring-offset-forest-900 disabled:opacity-60 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                    className="group inline-flex items-center gap-2.5 rounded-2xl bg-gold px-6 py-3.5 text-sm font-bold text-obsidian shadow-[0_16px_32px_-14px_rgba(200,169,107,0.9)] transition duration-300 hover:-translate-y-0.5 hover:bg-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/40 focus-visible:ring-offset-2 focus-visible:ring-offset-graphite disabled:opacity-60 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                   >
                     <Icon icon={platform === 'ios' ? faShareFromSquare : faDownload} className="h-5 w-5" />
                     {busy ? 'Opening install…' : primaryLabel}
@@ -449,31 +449,31 @@ export function InstallSection() {
                   <a
                     href="/downloads/foodbridge.apk"
                     download="foodbridge.apk"
-                    className="inline-flex items-center gap-2.5 rounded-2xl border border-white/20 bg-white/[0.06] px-6 py-3.5 text-sm font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:border-mint/50 hover:bg-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                    className="inline-flex items-center gap-2.5 rounded-2xl border border-white/20 bg-white/[0.06] px-6 py-3.5 text-sm font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:border-gold/50 hover:bg-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/40 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                   >
-                    <Icon icon={faAndroid} className="h-5 w-5 text-mint" />
+                    <Icon icon={faAndroid} className="h-5 w-5 text-cream" />
                     Download Android APK
                   </a>
                 ) : null}
               </div>
 
               {message ? (
-                <p className="mt-4 max-w-xl rounded-2xl border border-mint/25 bg-white/[0.06] px-4 py-3 text-sm leading-relaxed text-emerald-50/90" role="status">
+                <p className="mt-4 max-w-xl rounded-2xl border border-gold/25 bg-white/[0.06] px-4 py-3 text-sm leading-relaxed text-emerald-50/90" role="status">
                   {message}
                 </p>
               ) : null}
 
               <ul className="mt-8 grid gap-3 text-sm text-emerald-50/80 sm:grid-cols-3">
                 <li className="flex items-start gap-2.5">
-                  <Icon icon={faBolt} className="mt-0.5 h-4 w-4 shrink-0 text-mint" />
+                  <Icon icon={faBolt} className="mt-0.5 h-4 w-4 shrink-0 text-cream" />
                   Full-screen, fast app experience
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Icon icon={faWifi} className="mt-0.5 h-4 w-4 shrink-0 text-mint" />
+                  <Icon icon={faWifi} className="mt-0.5 h-4 w-4 shrink-0 text-cream" />
                   Helpful offline screen when connection drops
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Icon icon={faShieldHalved} className="mt-0.5 h-4 w-4 shrink-0 text-mint" />
+                  <Icon icon={faShieldHalved} className="mt-0.5 h-4 w-4 shrink-0 text-cream" />
                   Private data is never cached on the device
                 </li>
               </ul>
@@ -481,7 +481,7 @@ export function InstallSection() {
 
             <div className="mx-auto w-full max-w-[280px]">
               <div className="relative rounded-[2.2rem] border border-white/15 bg-white/[0.05] p-3 shadow-[0_32px_64px_-24px_rgba(0,0,0,0.55)]">
-                <div className="overflow-hidden rounded-[1.8rem] bg-gradient-to-b from-[#0A6E4C] via-forest to-forest-900 px-5 pb-8 pt-10 text-center">
+                <div className="overflow-hidden rounded-[1.8rem] bg-gradient-to-b from-[#477A60] via-forest to-forest-900 px-5 pb-8 pt-10 text-center">
                   <Image
                     src="/icons/icon-512.png"
                     alt="FoodBridge app icon"
@@ -494,7 +494,7 @@ export function InstallSection() {
                   <p className="mt-1.5 text-xs leading-relaxed text-emerald-50/75">
                     Good food deserves a better destination.
                   </p>
-                  <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-mint">
+                  <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-cream">
                     <Icon icon={installed ? faCircleCheck : faDownload} className="h-3 w-3" />
                     {installed ? 'Installed' : 'Free to install'}
                   </span>

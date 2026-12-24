@@ -29,6 +29,9 @@ import { formatDateTime, formatQuantity, relativeTime, timeUntil } from '@/utils
 import { cn } from '@/utils/cn';
 import Icon from '@/components/ui/Icon';
 import PageHeader from '@/components/dashboard/PageHeader';
+import SafetyPanel from '@/components/public/SafetyPanel';
+import ReportDisputeActions from '@/components/dashboard/ReportDisputeActions';
+import ExpiryChip from '@/components/public/ExpiryChip';
 import Stagger from '@/components/dashboard/Stagger';
 import { ErrorCard, InfoTile, ProgressSteps, SectionCard } from '@/components/dashboard/blocks';
 import Badge, { StatusBadge } from '@/components/ui/Badge';
@@ -177,7 +180,7 @@ export default function DonorDonationDetailPage() {
 
   return (
     <div>
-      <Link href="/donor/donations" className="group mb-4 inline-flex min-h-10 items-center gap-1.5 rounded-lg text-sm font-semibold text-emerald transition hover:text-forest">
+      <Link href="/donor/donations" className="group mb-4 inline-flex min-h-10 items-center gap-1.5 rounded-lg text-sm font-semibold text-emerald transition hover:text-softemerald">
         <Icon icon={faArrowLeft} className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
         Back to my donations
       </Link>
@@ -212,7 +215,7 @@ export default function DonorDonationDetailPage() {
                 <Badge tone="dark" className="bg-forest/90 backdrop-blur">
                   {categoryLabel(d.category)}
                 </Badge>
-                {isLive && ['available', 'requested'].includes(d.status) ? <Badge tone="mint">{timeUntil(d.pickupWindowEnd)}</Badge> : null}
+                {isLive && ['available', 'requested'].includes(d.status) ? <ExpiryChip endsAt={d.expiryAt || d.pickupWindowEnd} /> : null}
               </div>
               <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center gap-2 text-white">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur">
@@ -245,6 +248,9 @@ export default function DonorDonationDetailPage() {
                 />
               </dl>
 
+              <SafetyPanel donation={d} className="mt-4 shadow-none" />
+              <ReportDisputeActions donationId={d._id} status={d.status} canDispute onDisputed={() => reload()} className="mt-4 shadow-none" />
+
               <div className="mt-4 rounded-2xl border border-line bg-soft/50 p-4">
                 <h2 className="flex items-center gap-2 text-sm font-bold text-ink">
                   <Icon icon={faLocationDot} className="h-4 w-4 text-emerald" /> Pickup location
@@ -263,7 +269,7 @@ export default function DonorDonationDetailPage() {
               ) : null}
 
               {d.moderationNote ? (
-                <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#F7CCCC] bg-[#FDECEC] p-4 text-sm leading-relaxed text-[#8f2626]">
+                <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#5A3A34] bg-[#3A2622] p-4 text-sm leading-relaxed text-[#D89A91]">
                   <Icon icon={faTriangleExclamation} className="mt-0.5 h-4 w-4 shrink-0" />
                   <p>
                     <strong className="font-semibold">Moderation note:</strong> {d.moderationNote}
@@ -285,7 +291,7 @@ export default function DonorDonationDetailPage() {
               {TIMELINE.filter((step) => d[step.key]).map((step, index, arr) => (
                 <li key={step.key} className="relative flex gap-4 pb-5 last:pb-0">
                   {index < arr.length - 1 ? <span className="absolute left-[13px] top-7 h-full w-px bg-line" aria-hidden="true" /> : null}
-                  <span className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mint text-forest">
+                  <span className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mint text-softemerald">
                     <Icon icon={faCircleCheck} className="h-4 w-4" />
                   </span>
                   <div>
@@ -344,7 +350,7 @@ export default function DonorDonationDetailPage() {
                             {m.area}, Karachi{m.distanceKm != null ? ` · ${m.distanceKm} km away` : ''}
                           </p>
                         </div>
-                        <span className="num shrink-0 rounded-full bg-mint px-2.5 py-1 text-xs font-extrabold text-forest">{m.score}/100</span>
+                        <span className="num shrink-0 rounded-full bg-mint px-2.5 py-1 text-xs font-extrabold text-softemerald">{m.score}/100</span>
                       </div>
                       <div className="mt-3 h-2 overflow-hidden rounded-full bg-soft">
                         <div className="h-full rounded-full bg-gradient-to-r from-forest to-fresh transition-[width] duration-700" style={{ width: `${m.score}%` }} />
@@ -355,7 +361,7 @@ export default function DonorDonationDetailPage() {
                 </ol>
 
                 {explanation ? (
-                  <div className="mt-4 rounded-2xl border border-emerald-100 bg-mint/60 p-4 text-[13px] leading-relaxed text-forest">
+                  <div className="mt-4 rounded-2xl border border-emerald-100 bg-mint/60 p-4 text-[13px] leading-relaxed text-softemerald">
                     <p className="mb-1 flex items-center gap-1.5 font-bold">
                       <Icon icon={faRobot} className="h-3.5 w-3.5" /> AI explanation
                     </p>
@@ -374,7 +380,7 @@ export default function DonorDonationDetailPage() {
                   </Button>
                 </div>
                 {matchesError ? (
-                  <p className="mt-3 rounded-2xl border border-[#F6E3B4] bg-[#FDF8EA] px-3.5 py-2.5 text-[12px] leading-relaxed text-[#7a5200]">{matchesError}</p>
+                  <p className="mt-3 rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] px-3.5 py-2.5 text-[12px] leading-relaxed text-[#D9B878]">{matchesError}</p>
                 ) : null}
                 <p className="mt-3 text-[11px] leading-relaxed text-muted">
                   Recommendations are a guide. Organizations still send a request that you approve or decline.
@@ -403,7 +409,7 @@ export default function DonorDonationDetailPage() {
             ) : null}
           </SectionCard>
 
-          <p className="flex items-start gap-2.5 rounded-2xl border border-line bg-white px-4 py-3.5 text-[12px] leading-relaxed text-muted">
+          <p className="flex items-start gap-2.5 rounded-2xl border border-line bg-graphite px-4 py-3.5 text-[12px] leading-relaxed text-muted">
             <Icon icon={faShieldHalved} className="mt-0.5 h-4 w-4 shrink-0 text-emerald" />
             <span>
               <strong className="font-semibold text-ink">Safety note:</strong> {SAFETY_DISCLAIMER}

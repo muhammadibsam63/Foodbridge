@@ -92,7 +92,7 @@ export default function AboutPage() {
             See how it works
             <Icon icon={faArrowRight} className="h-4 w-4" />
           </Button>
-          <Button href="/impact" size="lg" variant="outline" className="w-full bg-white sm:w-auto">
+          <Button href="/impact" size="lg" variant="outline" className="w-full bg-graphite sm:w-auto">
             Our impact so far
           </Button>
         </div>
@@ -103,7 +103,7 @@ export default function AboutPage() {
         <div className="container-x">
           <div className="grid gap-6 lg:grid-cols-2">
             <Reveal className="card card-hover relative overflow-hidden p-7 sm:p-9">
-              <span className="pointer-events-none absolute -right-4 -top-6 select-none font-display text-[120px] font-extrabold leading-none text-mint" aria-hidden="true">
+              <span className="pointer-events-none absolute -right-4 -top-6 select-none font-display text-[120px] font-extrabold leading-none text-cream" aria-hidden="true">
                 M
               </span>
               <span className="relative flex h-14 w-14 items-center justify-center rounded-3xl bg-forest text-white shadow-lift">
@@ -134,10 +134,10 @@ export default function AboutPage() {
               <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-emerald/40 blur-3xl" aria-hidden="true" />
               <div
                 className="pointer-events-none absolute inset-0 opacity-30"
-                style={{ backgroundImage: 'radial-gradient(rgba(232,247,239,0.15) 1px, transparent 1px)', backgroundSize: '24px 24px' }}
+                style={{ backgroundImage: 'radial-gradient(rgba(244,240,231,0.15) 1px, transparent 1px)', backgroundSize: '24px 24px' }}
                 aria-hidden="true"
               />
-              <span className="relative flex h-14 w-14 items-center justify-center rounded-3xl bg-white/10 text-mint">
+              <span className="relative flex h-14 w-14 items-center justify-center rounded-3xl bg-white/10 text-cream">
                 <Icon icon={faEye} className="h-6 w-6" />
               </span>
               <h2 className="relative mt-6 font-display text-2xl font-extrabold text-white sm:text-3xl">Our vision</h2>
@@ -148,11 +148,11 @@ export default function AboutPage() {
               <div className="relative mt-7 grid gap-3 sm:grid-cols-2">
                 <div className="rounded-2xl border border-white/10 bg-white/[0.07] p-4 backdrop-blur-sm">
                   <p className="font-display text-sm font-extrabold text-white">For donors</p>
-                  <p className="mt-1 text-[13px] leading-relaxed text-mint/85">A simple, trustworthy way to give surplus food.</p>
+                  <p className="mt-1 text-[13px] leading-relaxed text-cream/85">A simple, trustworthy way to give surplus food.</p>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-white/[0.07] p-4 backdrop-blur-sm">
                   <p className="font-display text-sm font-extrabold text-white">For organizations</p>
-                  <p className="mt-1 text-[13px] leading-relaxed text-mint/85">A dependable source of meals with clear records.</p>
+                  <p className="mt-1 text-[13px] leading-relaxed text-cream/85">A dependable source of meals with clear records.</p>
                 </div>
               </div>
             </Reveal>
@@ -173,7 +173,7 @@ export default function AboutPage() {
       </section>
 
       {/* The problem */}
-      <section className="section bg-white">
+      <section className="section bg-graphite">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="min-w-0">
             <SectionHeading eyebrow="The food wastage problem" title="Karachi cooks more food than it shares." />
@@ -201,7 +201,7 @@ export default function AboutPage() {
                   { icon: faBuilding, stat: 'Missing', text: 'No trusted link between the two' },
                 ].map((item) => (
                   <div key={item.stat} className="rounded-3xl border border-line bg-canvas p-4 transition hover:border-emerald/30 hover:bg-mint/40">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-emerald shadow-soft">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-graphite text-emerald shadow-soft">
                       <Icon icon={item.icon} className="h-4 w-4" />
                     </span>
                     <p className="mt-3 font-display text-sm font-extrabold text-ink">{item.stat}</p>
@@ -224,7 +224,7 @@ export default function AboutPage() {
                 <Image src="/images/fruits.jpg" alt="Fresh fruit basket" fill sizes="(max-width: 1024px) 45vw, 260px" className="object-cover" />
               </div>
             </div>
-            <div className="mt-4 flex items-start gap-3 rounded-3xl border border-emerald-100 bg-mint/70 px-5 py-4 text-sm leading-relaxed text-forest">
+            <div className="mt-4 flex items-start gap-3 rounded-3xl border border-emerald-100 bg-mint/70 px-5 py-4 text-sm leading-relaxed text-softemerald">
               <Icon icon={faHandHoldingHeart} className="mt-0.5 h-5 w-5 shrink-0 text-emerald" />
               <p>
                 <strong className="font-extrabold">Our answer:</strong> a shared platform where surplus food is listed in
@@ -247,7 +247,7 @@ export default function AboutPage() {
           <Reveal stagger className="relative mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {WORKFLOW.map((step, index) => (
               <article key={step.title} className="group card card-hover relative overflow-hidden p-6 sm:p-7">
-                <span className="pointer-events-none absolute -right-1 -top-4 select-none font-display text-[84px] font-extrabold leading-none text-mint transition-colors group-hover:text-emerald-100" aria-hidden="true">
+                <span className="pointer-events-none absolute -right-1 -top-4 select-none font-display text-[84px] font-extrabold leading-none text-cream transition-colors group-hover:text-emerald-100" aria-hidden="true">
                   {index + 1}
                 </span>
                 <span className="num relative flex h-11 w-11 items-center justify-center rounded-2xl bg-forest font-display text-sm font-extrabold text-white shadow-lift">
@@ -268,7 +268,7 @@ export default function AboutPage() {
       </section>
 
       {/* Food safety commitment */}
-      <section className="section bg-white">
+      <section className="section bg-graphite">
         <div className="container-x">
           <SectionHeading
             align="center"

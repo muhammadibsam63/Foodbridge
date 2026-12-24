@@ -9,6 +9,7 @@ import { NOTIFICATION_TYPES } from '@/lib/constants';
 import { notify, notifyMany } from '@/lib/notifications';
 import { logActivity } from '@/lib/activity';
 import { fullDonation } from '@/lib/shapes';
+import { transitionUpdate } from '@/lib/lifecycle';
 
 const schema = z.object({
   action: z.enum(['reject', 'cancel'], { errorMap: () => ({ message: 'Choose reject or cancel.' }) }),
@@ -45,9 +46,14 @@ export async function POST(req, { params }) {
     }
 
     const nextStatus = action === 'reject' ? 'rejected' : 'cancelled';
+    const update = transitionUpdate(donation.status, nextStatus, auth.user, {
+      moderationNote: note,
+      ...(action === 'cancel' ? { cancelledAt: now } : {}),
+    }, note);
+    if (!update) return fail('This moderation action is not allowed from the current status.', 409);
     const updated = await Donation.findOneAndUpdate(
-      { _id: id, status: { $in: allowedFrom } },
-      { $set: { status: nextStatus, moderationNote: note, ...(action === 'cancel' ? { cancelledAt: now } : {}) } },
+      { _id: id, status: donation.status },
+      update,
       { new: true }
     );
     if (!updated) return fail('The donation changed before moderation could be applied. Refresh and try again.', 409);

@@ -61,7 +61,7 @@ export function CardsSkeleton({ count = 6 }) {
 export function PageLoader({ label = 'Loading…' }) {
   return (
     <div className="flex min-h-[240px] flex-col items-center justify-center gap-3 text-muted" role="status">
-      <div className="h-8 w-8 animate-spin rounded-full border-[3px] border-emerald-100 border-t-emerald" aria-hidden="true" />
+      <div className="h-8 w-8 animate-spin rounded-full border-[3px] border-charcoal border-t-gold" aria-hidden="true" />
       <p className="text-sm font-medium">{label}</p>
     </div>
   );

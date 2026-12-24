@@ -8,6 +8,7 @@ import { NOTIFICATION_TYPES } from '@/lib/constants';
 import { notify, notifyMany } from '@/lib/notifications';
 import { logActivity } from '@/lib/activity';
 import { fullDonation } from '@/lib/shapes';
+import { transitionUpdate } from '@/lib/lifecycle';
 
 const CANCELLABLE = ['draft', 'available', 'requested', 'accepted', 'ready_for_pickup'];
 
@@ -33,8 +34,8 @@ export async function POST(req, { params }) {
 
     const now = new Date();
     const updated = await Donation.findOneAndUpdate(
-      { _id: id, status: { $in: CANCELLABLE } },
-      { $set: { status: 'cancelled', cancelledAt: now } },
+      { _id: id, status: donation.status },
+      transitionUpdate(donation.status, 'cancelled', auth.user, { cancelledAt: now }, isAdmin ? 'Cancelled by admin' : 'Cancelled by donor'),
       { new: true }
     );
     if (!updated) return fail('The donation changed before it could be cancelled. Refresh and try again.', 409);

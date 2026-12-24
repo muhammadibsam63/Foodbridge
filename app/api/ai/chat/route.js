@@ -5,15 +5,15 @@ import Message from '@/models/Message';
 import { getCurrentUser } from '@/lib/auth';
 import { ok, readJson, handleError, checkRate, zodFail, aiFail } from '@/lib/api';
 import { aiChatSchema as chatSchema } from '@/lib/validation';
-import { chatReply } from '@/services/aiService';
-import { isAiConfigured } from '@/lib/gemini';
+import { chatReplyDetailed } from '@/services/aiService';
+import { isAiConfigured, aiStatus } from '@/lib/gemini';
 import { serialize } from '@/lib/serialize';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(req) {
   const user = await getCurrentUser();
-  if (!user) return ok({ conversations: [], messages: [], configured: isAiConfigured() });
+  if (!user) return ok({ conversations: [], messages: [], configured: isAiConfigured(), ai: aiStatus(), mode: isAiConfigured() ? 'ai' : 'basic' });
 
   try {
     await connectDB();
@@ -39,6 +39,8 @@ export async function GET(req) {
       messages: serialize(messages),
       conversationId: activeId,
       configured: isAiConfigured(),
+      ai: aiStatus(),
+      mode: isAiConfigured() ? 'ai' : 'basic',
     });
   } catch (error) {
     return handleError(error);
@@ -63,8 +65,8 @@ export async function POST(req) {
 
     // Guests can try the assistant. Only signed-in users get saved conversation history.
     if (!user) {
-      const reply = await chatReply([], message);
-      return ok({ reply, conversationId: null, guest: true });
+      const result = await chatReplyDetailed([], message, { actor: null, req });
+      return ok({ reply: result.reply, conversationId: null, guest: true, mode: result.mode, aiUsed: result.aiUsed, label: result.label });
     }
 
     await connectDB();
@@ -79,14 +81,15 @@ export async function POST(req) {
     const history = recent.reverse().map((m) => ({ role: m.role, content: m.content }));
 
     await Message.create({ conversation: conversation._id, role: 'user', content: message });
-    const reply = await chatReply(history, message);
+    const result = await chatReplyDetailed(history, message, { actor: user, req });
+    const reply = result.reply;
     await Message.create({ conversation: conversation._id, role: 'assistant', content: reply });
 
     const update = { lastMessageAt: new Date() };
     if (isNew || conversation.title === 'New conversation') update.title = message.slice(0, 60);
     await Conversation.updateOne({ _id: conversation._id }, { $set: update });
 
-    return ok({ reply, conversationId: String(conversation._id) });
+    return ok({ reply, conversationId: String(conversation._id), mode: result.mode, aiUsed: result.aiUsed, label: result.label });
   } catch (error) {
     const aiResponse = aiFail(error);
     if (aiResponse) return aiResponse;

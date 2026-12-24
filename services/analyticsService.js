@@ -9,6 +9,34 @@ import { expireStaleDonations } from '../lib/lifecycle.js';
 
 const TZ = 'Asia/Karachi';
 
+// Meals-served estimate (documented assumption, not a measured count):
+//   1 serving = 1 meal; 1 kg of food ~= 2.5 meals; 1 litre ~= 2.5 meals
+//   (roughly water density). Boxes/packs/pieces have no reliable meal
+//   conversion and are excluded (factor 0) rather than guessed.
+export const MEALS_PER_UNIT = { servings: 1, kg: 2.5, litres: 2.5, boxes: 0, packs: 0, pieces: 0 };
+export function mealsEstimate(quantity, unit) {
+  return (Number(quantity) || 0) * (MEALS_PER_UNIT[unit] ?? 0);
+}
+export function mealsFromByUnit(rows = []) {
+  return Math.round(rows.reduce((sum, r) => sum + mealsEstimate(r.total ?? r.quantity, r.unit ?? r._id), 0));
+}
+// Mongo expression equivalent of mealsEstimate for aggregations.
+const MEALS_EXPR = {
+  $multiply: [
+    '$quantity',
+    {
+      $switch: {
+        branches: [
+          { case: { $eq: ['$quantityUnit', 'servings'] }, then: 1 },
+          { case: { $eq: ['$quantityUnit', 'kg'] }, then: 2.5 },
+          { case: { $eq: ['$quantityUnit', 'litres'] }, then: 2.5 },
+        ],
+        default: 0,
+      },
+    },
+  ],
+};
+
 function rangeMatch(from, to) {
   const match = {};
   if (from || to) {
@@ -102,6 +130,7 @@ async function computePublicStats() {
     approvedOrganizations,
     distributedByUnit,
     mealsDistributed: unitTotal('servings'),
+    mealsServedEstimate: mealsFromByUnit(distributedByUnit),
     kgDistributed: unitTotal('kg'),
     verifiedPickups,
   };
@@ -159,10 +188,10 @@ export async function getCategoryDistribution(match = {}) {
   await connectDB();
   const rows = await Donation.aggregate([
     { $match: { ...match, status: { $ne: 'draft' } } },
-    { $group: { _id: '$category', count: { $sum: 1 }, quantity: { $sum: '$quantity' } } },
+    { $group: { _id: '$category', count: { $sum: 1 }, quantity: { $sum: '$quantity' }, completed: { $sum: { $cond: [{ $eq: ['$status', 'completed'] }, 1, 0] } }, mealsEstimate: { $sum: { $cond: [{ $eq: ['$status', 'completed'] }, MEALS_EXPR, 0] } } } },
     { $sort: { count: -1 } },
   ]);
-  return rows.map((r) => ({ category: r._id, label: categoryLabel(r._id), count: r.count, quantity: Math.round(r.quantity * 10) / 10 }));
+  return rows.map((r) => ({ category: r._id, label: categoryLabel(r._id), count: r.count, completed: r.completed || 0, quantity: Math.round(r.quantity * 10) / 10, mealsEstimate: Math.round(r.mealsEstimate || 0) }));
 }
 
 export async function getStatusDistribution(match = {}) {
@@ -174,7 +203,7 @@ export async function getStatusDistribution(match = {}) {
   return rows.map((r) => ({ status: r._id, count: r.count }));
 }
 
-export async function getAreaDistribution(match = {}) {
+export async function getAreaDistribution(match = {}, limit = 12) {
   await connectDB();
   const rows = await Donation.aggregate([
     { $match: { ...match, status: { $ne: 'draft' } } },
@@ -184,21 +213,24 @@ export async function getAreaDistribution(match = {}) {
         donations: { $sum: 1 },
         completed: { $sum: { $cond: [{ $eq: ['$status', 'completed'] }, 1, 0] } },
         quantity: { $sum: '$quantity' },
+        mealsEstimate: { $sum: { $cond: [{ $eq: ['$status', 'completed'] }, MEALS_EXPR, 0] } },
       },
     },
     { $sort: { donations: -1 } },
-    { $limit: 12 },
+    { $limit: limit },
   ]);
-  return rows.map((r) => ({ area: r._id || 'Unknown', donations: r.donations, completed: r.completed, quantity: Math.round(r.quantity * 10) / 10 }));
+  return rows.map((r) => ({ area: r._id || 'Unknown', donations: r.donations, completed: r.completed, quantity: Math.round(r.quantity * 10) / 10, mealsEstimate: Math.round(r.mealsEstimate || 0) }));
 }
 
-export async function getAdminAnalytics({ from, to } = {}) {
+export async function getAdminAnalytics({ from, to, category, area } = {}) {
   await connectDB();
   await expireStaleDonations();
   const match = rangeMatch(from, to);
+  if (category) match.category = category;
+  if (area) match.pickupArea = area;
 
   const [monthly, categories, statuses, areas, topOrganizations, statusTotals, verifiedPickups] = await Promise.all([
-    getMonthlyTrend({ from, to, months: 6 }),
+    getMonthlyTrend({ from, to, months: 6, match: { ...(category ? { category } : {}), ...(area ? { pickupArea: area } : {}) } }),
     getCategoryDistribution(match),
     getStatusDistribution(match),
     getAreaDistribution(match),
@@ -228,6 +260,9 @@ export async function getAdminAnalytics({ from, to } = {}) {
 
   return {
     range: { from: from || null, to: to || null },
+    filters: { category: category || null, area: area || null },
+    mealsServedEstimate: categories.reduce((sum, c) => sum + (c.mealsEstimate || 0), 0),
+    mealsFormula: '1 serving = 1 meal; 1 kg ~= 2.5 meals; 1 litre ~= 2.5 meals; boxes/packs/pieces excluded.',
     monthly,
     categories,
     statuses,

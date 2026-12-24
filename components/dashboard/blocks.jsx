@@ -20,7 +20,7 @@ export function SectionCard({ icon, title, description, action, children, classN
   return (
     <section className={cn('card overflow-hidden', className)}>
       {title ? (
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line bg-gradient-to-r from-soft/80 to-white px-5 py-4 sm:px-6">
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line bg-gradient-to-r from-soft/80 to-graphite px-5 py-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             {icon ? (
               <span className="icon-tile !h-10 !w-10 !rounded-xl">
@@ -44,7 +44,7 @@ export function ViewAllLink({ href, label = 'View all' }) {
   return (
     <Link
       href={href}
-      className="group inline-flex min-h-10 items-center gap-1.5 rounded-lg px-1 text-[13px] font-semibold text-emerald transition hover:text-forest"
+      className="group inline-flex min-h-10 items-center gap-1.5 rounded-lg px-1 text-[13px] font-semibold text-emerald transition hover:text-softemerald"
     >
       {label}
       <Icon icon={faArrowRight} className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -55,7 +55,7 @@ export function ViewAllLink({ href, label = 'View all' }) {
 export function ErrorCard({ message, onRetry, backHref, backLabel = 'Go back', className }) {
   return (
     <div className={cn('card px-6 py-12 text-center', className)} role="alert">
-      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FDECEC] text-danger">
+      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#3A2622] text-danger">
         <Icon icon={faCircleExclamation} className="h-6 w-6" />
       </span>
       <h2 className="mt-4 font-display text-lg font-bold text-ink">Something went wrong</h2>
@@ -91,16 +91,16 @@ export function InfoTile({ icon, label, value, sub, className }) {
 }
 
 const BANNER_TONES = {
-  amber: 'border-[#F6E3B4] bg-[#FDF8EA] text-[#7a5200]',
-  red: 'border-[#F7CCCC] bg-[#FDECEC] text-[#8F2626]',
-  green: 'border-emerald-100 bg-mint/60 text-forest',
-  slate: 'border-line bg-white text-muted',
+  amber: 'border-[#5A4A2A] bg-[#2E2A1E] text-[#D9B878]',
+  red: 'border-[#5A3A34] bg-[#3A2622] text-[#D89A91]',
+  green: 'border-emerald-100 bg-mint/60 text-softemerald',
+  slate: 'border-line bg-graphite text-muted',
 };
 const BANNER_ICON_TONES = {
-  amber: 'bg-white text-[#8A5A00]',
-  red: 'bg-white text-[#B42E2E]',
-  green: 'bg-white text-forest',
-  slate: 'bg-soft text-forest',
+  amber: 'bg-graphite text-[#D9B878]',
+  red: 'bg-graphite text-[#D89A91]',
+  green: 'bg-graphite text-softemerald',
+  slate: 'bg-soft text-softemerald',
 };
 
 export function AlertBanner({ tone = 'amber', icon = faTriangleExclamation, title, children, action, className }) {
@@ -134,11 +134,11 @@ export function ProgressSteps({ steps = [], className }) {
       <div className="flex items-center gap-3">
         <div className="h-2 flex-1 overflow-hidden rounded-full bg-soft" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Progress">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-forest via-emerald to-fresh transition-[width] duration-700"
+            className="h-full rounded-full bg-gradient-to-r from-goldmuted via-gold to-emeralddeep transition-[width] duration-700"
             style={{ width: `${Math.max(pct, steps.some((s) => s.state === 'current') ? 8 : 0)}%` }}
           />
         </div>
-        <span className="num shrink-0 text-xs font-bold text-forest">{pct}%</span>
+        <span className="num shrink-0 text-xs font-bold text-softemerald">{pct}%</span>
       </div>
       <ol className={cn('mt-3 grid gap-2', cols)}>
         {steps.map((step) => (
@@ -147,18 +147,18 @@ export function ProgressSteps({ steps = [], className }) {
             className={cn(
               'rounded-xl border px-3 py-2.5 transition',
               step.state === 'done' && 'border-emerald-100 bg-mint/60',
-              step.state === 'current' && 'border-emerald/50 bg-white shadow-soft ring-2 ring-emerald/10',
+              step.state === 'current' && 'border-emerald/50 bg-graphite shadow-soft ring-2 ring-emerald/10',
               step.state === 'todo' && 'border-line bg-canvas',
-              step.state === 'bad' && 'border-[#F7CCCC] bg-[#FDECEC]'
+              step.state === 'bad' && 'border-[#5A3A34] bg-[#3A2622]'
             )}
           >
             <p
               className={cn(
                 'flex items-center gap-1.5 text-xs font-semibold leading-snug',
-                step.state === 'done' && 'text-forest',
+                step.state === 'done' && 'text-softemerald',
                 step.state === 'current' && 'text-emerald',
                 step.state === 'todo' && 'text-muted',
-                step.state === 'bad' && 'text-[#B42E2E]'
+                step.state === 'bad' && 'text-[#D89A91]'
               )}
             >
               <Icon
@@ -177,10 +177,10 @@ export function ProgressSteps({ steps = [], className }) {
 
 export function QuickAction({ href, icon, title, description, tone = 'mint' }) {
   const tones = {
-    mint: 'bg-mint text-forest',
+    mint: 'bg-mint text-softemerald',
     forest: 'bg-forest text-white',
-    amber: 'bg-[#FDF4DF] text-[#8A5A00]',
-    white: 'bg-soft text-forest',
+    amber: 'bg-[#332B1C] text-[#D9B878]',
+    white: 'bg-soft text-softemerald',
   };
   return (
     <Link
@@ -191,7 +191,7 @@ export function QuickAction({ href, icon, title, description, tone = 'mint' }) {
         <Icon icon={icon} className="h-5 w-5" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-sm font-bold text-ink group-hover:text-forest">{title}</span>
+        <span className="block truncate text-sm font-bold text-ink group-hover:text-softemerald">{title}</span>
         {description ? <span className="mt-0.5 block text-xs leading-relaxed text-muted">{description}</span> : null}
       </span>
       <Icon icon={faArrowRight} className="h-4 w-4 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-emerald" />
@@ -203,7 +203,7 @@ export function FormAlert({ message, className }) {
   if (!message) return null;
   return (
     <div
-      className={cn('flex items-start gap-2.5 rounded-2xl border border-[#F7CCCC] bg-[#FDECEC] px-4 py-3.5 text-sm leading-relaxed text-[#B42E2E]', className)}
+      className={cn('flex items-start gap-2.5 rounded-2xl border border-[#5A3A34] bg-[#3A2622] px-4 py-3.5 text-sm leading-relaxed text-[#D89A91]', className)}
       role="alert"
     >
       <Icon icon={faCircleExclamation} className="mt-0.5 h-4 w-4 shrink-0" />

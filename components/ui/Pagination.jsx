@@ -30,7 +30,7 @@ export default function Pagination({ page = 1, totalPages = 1, onChange, classNa
         type="button"
         onClick={() => onChange?.(page - 1)}
         disabled={page <= 1}
-        className="btn h-9 w-9 border border-line bg-white text-ink transition hover:border-emerald/40 disabled:opacity-40"
+        className="btn h-9 w-9 border border-line bg-graphite text-ink transition hover:border-emerald/40 disabled:opacity-40"
         aria-label="Previous page"
       >
         <Icon icon={faChevronLeft} className="h-3.5 w-3.5" />
@@ -48,7 +48,7 @@ export default function Pagination({ page = 1, totalPages = 1, onChange, classNa
             aria-current={item === page ? 'page' : undefined}
             className={cn(
               'btn h-9 min-w-9 px-3 text-sm',
-              item === page ? 'bg-forest text-white' : 'border border-line bg-white text-ink hover:border-emerald/40'
+              item === page ? 'bg-forest text-white' : 'border border-line bg-graphite text-ink hover:border-emerald/40'
             )}
           >
             {item}
@@ -59,7 +59,7 @@ export default function Pagination({ page = 1, totalPages = 1, onChange, classNa
         type="button"
         onClick={() => onChange?.(page + 1)}
         disabled={page >= totalPages}
-        className="btn h-9 w-9 border border-line bg-white text-ink transition hover:border-emerald/40 disabled:opacity-40"
+        className="btn h-9 w-9 border border-line bg-graphite text-ink transition hover:border-emerald/40 disabled:opacity-40"
         aria-label="Next page"
       >
         <Icon icon={faChevronRight} className="h-3.5 w-3.5" />

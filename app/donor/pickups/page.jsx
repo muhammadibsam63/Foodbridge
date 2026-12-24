@@ -66,7 +66,7 @@ function PickupCard({ item, onReady, busy }) {
     let cancelled = false;
     if (live && item.qrPayload) {
       import('qrcode')
-        .then((mod) => mod.toDataURL(item.qrPayload, { width: 220, margin: 1, color: { dark: '#075C42', light: '#ffffff' } }))
+        .then((mod) => mod.toDataURL(item.qrPayload, { width: 220, margin: 1, color: { dark: '#477A60', light: '#ffffff' } }))
         .then((url) => {
           if (!cancelled) setQr(url);
         })
@@ -168,7 +168,7 @@ function PickupCard({ item, onReady, busy }) {
             ) : null}
 
             {item.status === 'used' ? (
-              <p className="mt-4 flex items-start gap-2.5 rounded-2xl border border-emerald-100 bg-mint/60 px-4 py-3 text-[13px] leading-relaxed text-forest">
+              <p className="mt-4 flex items-start gap-2.5 rounded-2xl border border-emerald-100 bg-mint/60 px-4 py-3 text-[13px] leading-relaxed text-softemerald">
                 <Icon icon={faShieldHalved} className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>
                   Pickup verified {item.usedAt ? `on ${formatDateTime(item.usedAt)}` : ''} via {item.method === 'qr' ? 'QR code' : '6-digit code'}.
@@ -182,14 +182,14 @@ function PickupCard({ item, onReady, busy }) {
             ) : null}
 
             {item.status === 'revoked' ? (
-              <p className="mt-4 rounded-2xl border border-[#F7CCCC] bg-[#FDECEC] px-4 py-3 text-[13px] leading-relaxed text-[#8F2626]">
+              <p className="mt-4 rounded-2xl border border-[#5A3A34] bg-[#3A2622] px-4 py-3 text-[13px] leading-relaxed text-[#D89A91]">
                 This pickup code was revoked because the donation was cancelled.
               </p>
             ) : null}
 
             <Link
               href={`/donor/donations/${d?._id}`}
-              className="group mt-4 inline-flex min-h-10 items-center gap-1.5 rounded-lg text-[13px] font-semibold text-emerald transition hover:text-forest"
+              className="group mt-4 inline-flex min-h-10 items-center gap-1.5 rounded-lg text-[13px] font-semibold text-emerald transition hover:text-softemerald"
             >
               View donation details
               <Icon icon={faArrowRight} className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -201,14 +201,14 @@ function PickupCard({ item, onReady, busy }) {
           <div className="relative w-full shrink-0 overflow-hidden rounded-3xl bg-gradient-to-br from-forest-900 via-forest to-emerald p-5 text-white shadow-lift lg:w-[264px]">
             <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-fresh/25 blur-2xl" aria-hidden="true" />
             <div className="relative">
-              <p className="text-center text-[11px] font-bold uppercase tracking-[0.18em] text-mint">One-time pickup code</p>
+              <p className="text-center text-[11px] font-bold uppercase tracking-[0.18em] text-cream">One-time pickup code</p>
               <p className="num mt-2 text-center font-display text-[38px] font-extrabold leading-none tracking-[0.22em] text-white">{item.code}</p>
               {qr ? (
-                <div className="mx-auto mt-4 w-fit rounded-2xl bg-white p-2.5 shadow-soft">
+                <div className="mx-auto mt-4 w-fit rounded-2xl bg-graphite p-2.5 shadow-soft">
                   <img src={qr} alt="Pickup QR code" width={144} height={144} className="h-36 w-36" />
                 </div>
               ) : (
-                <div className="mx-auto mt-4 flex h-36 w-36 items-center justify-center rounded-2xl bg-white/10 text-mint">
+                <div className="mx-auto mt-4 flex h-36 w-36 items-center justify-center rounded-2xl bg-white/10 text-cream">
                   <Icon icon={faQrcode} className="h-10 w-10" />
                 </div>
               )}
@@ -229,7 +229,7 @@ function PickupCard({ item, onReady, busy }) {
                 <Icon icon={faRotateRight} className="h-4 w-4" />
                 {busy ? 'Generating…' : 'Generate a new code'}
               </button>
-              <p className="mt-3 text-center text-[12px] font-medium leading-relaxed text-mint">
+              <p className="mt-3 text-center text-[12px] font-medium leading-relaxed text-cream">
                 {item.expiresAt ? `Valid until ${formatShortDateTime(item.expiresAt)} (${timeUntil(item.expiresAt)})` : ''}
               </p>
               <p className="mt-2 flex items-start gap-1.5 rounded-xl bg-white/10 px-3 py-2.5 text-[11px] leading-relaxed text-white/80">
@@ -243,7 +243,7 @@ function PickupCard({ item, onReady, busy }) {
         {item.kind === 'awaiting_ready' ? (
           <div className="flex w-full shrink-0 items-center justify-center rounded-3xl border border-dashed border-line bg-canvas p-6 text-center lg:w-[220px]">
             <div>
-              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-mint text-forest">
+              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-mint text-softemerald">
                 <Icon icon={faQrcode} className="h-6 w-6" />
               </span>
               <p className="mt-3 text-sm font-bold text-ink">No code yet</p>

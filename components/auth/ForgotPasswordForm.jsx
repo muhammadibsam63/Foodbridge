@@ -68,7 +68,7 @@ export default function ForgotPasswordForm() {
             <h1 className="mt-5 font-display text-[26px] font-extrabold leading-tight text-ink">Check your email</h1>
             <p className="mt-2 text-sm leading-relaxed text-muted">{result.message}</p>
             {sentEmail ? (
-              <p className="mt-3 inline-flex max-w-full items-center gap-2 rounded-full bg-mint px-3.5 py-1.5 text-[13px] font-semibold text-forest">
+              <p className="mt-3 inline-flex max-w-full items-center gap-2 rounded-full bg-mint px-3.5 py-1.5 text-[13px] font-semibold text-softemerald">
                 <Icon icon={faEnvelope} className="h-3.5 w-3.5 shrink-0" />
                 <span className="truncate">{sentEmail}</span>
               </p>
@@ -78,15 +78,15 @@ export default function ForgotPasswordForm() {
               a new link below.
             </p>
             {resent ? (
-              <p className="mt-3 rounded-2xl border border-emerald-100 bg-emerald-50 px-4 py-3 text-sm font-medium text-forest" role="status">
+              <p className="mt-3 rounded-2xl border border-emerald-100 bg-emerald-50 px-4 py-3 text-sm font-medium text-softemerald" role="status">
                 A new reset link is on its way. Use the newest email — older links stop working.
               </p>
             ) : null}
             <ErrorBanner message={formError} className="mt-4" />
             {result.resetUrl ? (
-              <div className="mt-4 rounded-2xl border border-[#F6E3B4] bg-[#FDF8EA] p-4">
-                <p className="text-[13px] font-semibold text-[#7a5200]">Development mode: email delivery is not configured</p>
-                <p className="mt-1 text-[13px] leading-relaxed text-[#7a5200]">
+              <div className="mt-4 rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] p-4">
+                <p className="text-[13px] font-semibold text-[#D9B878]">Development mode: email delivery is not configured</p>
+                <p className="mt-1 text-[13px] leading-relaxed text-[#D9B878]">
                   Use this one-time reset link directly. It expires in 30 minutes.
                 </p>
                 <a href={result.resetUrl} className="link mt-2 inline-block break-all text-sm">
@@ -116,7 +116,7 @@ export default function ForgotPasswordForm() {
                 setResult(null);
                 setFormError('');
               }}
-              className="mt-4 text-sm font-semibold text-emerald transition hover:text-forest hover:underline hover:underline-offset-4"
+              className="mt-4 text-sm font-semibold text-emerald transition hover:text-softemerald hover:underline hover:underline-offset-4"
             >
               Use a different email
             </button>
@@ -153,7 +153,7 @@ export default function ForgotPasswordForm() {
             loading={isSubmitting}
             disabled={isSubmitting}
             aria-busy={isSubmitting}
-            className="h-[52px] w-full rounded-2xl bg-gradient-to-r from-forest to-emerald text-[15px] font-bold shadow-[0_14px_30px_-12px_rgba(7,92,66,0.55)]"
+            className="h-[52px] w-full rounded-2xl bg-gradient-to-r from-forest to-emerald text-[15px] font-bold shadow-[0_14px_30px_-12px_rgba(0,0,0,0.55)]"
             size="lg"
           >
             {!isSubmitting ? <Icon icon={faPaperPlane} className="h-4 w-4" /> : null}

@@ -5,11 +5,11 @@ import Icon, { AnyIcon } from '@/components/ui/Icon';
 import CountUp from '@/components/anim/CountUp';
 
 const TONES = {
-  mint: 'bg-mint text-forest',
+  mint: 'border border-gold/25 bg-charcoal text-gold',
   forest: 'bg-forest text-white',
-  amber: 'bg-[#FDF4DF] text-[#8A5A00]',
-  red: 'bg-[#FDECEC] text-[#B42E2E]',
-  white: 'bg-soft text-forest',
+  amber: 'bg-[#332B1C] text-[#D9B878]',
+  red: 'bg-[#3A2622] text-[#D89A91]',
+  white: 'bg-soft text-softemerald',
 };
 
 export default function StatCard({ label, value, icon, hint, tone = 'mint', href, suffix = '' }) {
@@ -17,7 +17,7 @@ export default function StatCard({ label, value, icon, hint, tone = 'mint', href
   const content = (
     <>
       <span
-        className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-forest via-emerald to-fresh opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-goldmuted via-gold to-emeralddeep opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         aria-hidden="true"
       />
       <div className="flex items-start justify-between gap-3">
@@ -35,7 +35,7 @@ export default function StatCard({ label, value, icon, hint, tone = 'mint', href
       <div className="mt-2 flex items-end justify-between gap-2">
         {hint ? <p className="text-xs leading-relaxed text-muted">{hint}</p> : <span />}
         {href ? (
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-soft text-muted transition group-hover:bg-mint group-hover:text-forest">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-soft text-muted transition group-hover:bg-mint group-hover:text-softemerald">
             <Icon icon={faArrowRight} className="h-3 w-3" />
           </span>
         ) : null}
@@ -47,7 +47,7 @@ export default function StatCard({ label, value, icon, hint, tone = 'mint', href
     return (
       <Link
         href={href}
-        className="card group relative block overflow-hidden p-5 transition duration-300 hover:-translate-y-1 hover:border-emerald/30 hover:shadow-lift active:scale-[0.99]"
+        className="card group relative block overflow-hidden p-5 transition duration-300 hover:-translate-y-1 hover:border-gold/40 hover:shadow-lift active:scale-[0.99]"
       >
         {content}
       </Link>

@@ -4,7 +4,7 @@ export default function PageHeader({ title, description, eyebrow, children }) {
       <div className="min-w-0">
         {eyebrow ? (
           <p className="eyebrow mb-2">
-            <span className="h-1.5 w-6 rounded-full bg-gradient-to-r from-forest to-fresh" aria-hidden="true" />
+            <span className="gold-rule" aria-hidden="true" />
             {eyebrow}
           </p>
         ) : null}

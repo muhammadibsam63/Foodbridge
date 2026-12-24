@@ -222,3 +222,18 @@ More documentation: `DATABASE_SCHEMA.md`, `API_DOCUMENTATION.md`, `ROLE_PERMISSI
 ## 10. Food safety notice
 
 FoodBridge does not certify food as safe. Donors declare the details. Receiving organizations must inspect the food before accepting it. The safety checks on this platform reduce risk; they do not replace professional food safety judgment.
+
+## FoodBridge 2.0 (2026-12-24)
+
+Obsidian/Ivory/Champagne-Gold redesign, disputed lifecycle with status
+history, hashed pickup codes with lockout and legacy migration,
+food-safety declarations, notification categories/preferences, abuse
+reports and disputes with admin queues, admin health/AI-usage/platform
+config, gamification with certificates, mode-labelled AI with basic
+fallback, demand/matching/fraud/report endpoints, privacy-aware maps,
+`/transparency`, and regenerated PWA icons. See `AUDIT_REPORT.md`,
+`FEATURE_STATUS.md`, `IMPLEMENTATION_PLAN.md` and `CHANGELOG.md` for the
+honest status, including blockers: email (Resend) and Cloudinary are not
+configured, Gemini is age-verification blocked (OpenRouter is used),
+maintenance mode is stored but not enforced, and caches/rate limits are
+per-process with opportunistic (non-cron) sweeps.

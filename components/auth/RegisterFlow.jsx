@@ -109,7 +109,7 @@ const TYPE_CARDS = [
       'For restaurants, hotels, caterers, bakeries, grocery stores, event organizers and households.',
     points: ['List surplus food in minutes', 'Approve pickup requests yourself', 'Signed in right after registering'],
     badge: 'Start in minutes',
-    iconClasses: 'bg-forest text-mint',
+    iconClasses: 'bg-forest text-cream',
   },
   {
     type: 'welfare',
@@ -129,7 +129,7 @@ const TYPE_CARDS = [
       'For individuals who can collect surplus food from donors and deliver it to welfare organizations.',
     points: ['Get pickup and delivery tasks near you', 'Update each step from your phone', 'Admin approval before your first task'],
     badge: 'Admin approval',
-    iconClasses: 'bg-[#0F766E] text-white',
+    iconClasses: 'bg-[#477A60] text-white',
   },
 ];
 
@@ -371,7 +371,7 @@ export default function RegisterFlow({ initialType = null }) {
             </a>
           </div>
           {isWelfare ? (
-            <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#F6E3B4] bg-[#FDF8EA] px-4 py-3 text-sm text-[#7a5200]">
+            <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] px-4 py-3 text-sm text-[#D9B878]">
               <Icon icon={faClock} className="mt-0.5 h-4 w-4 shrink-0" />
               <p>
                 Verification is <strong>pending</strong>. You can browse now, and request food once an admin
@@ -453,7 +453,7 @@ export default function RegisterFlow({ initialType = null }) {
         <AuthHeading eyebrow={copy.eyebrow} title={copy.title} description={copy.description} />
       </div>
 
-      <div data-auth-animate className="mt-6 rounded-3xl border border-line bg-white/80 px-4 py-4 shadow-soft backdrop-blur sm:px-6">
+      <div data-auth-animate className="mt-6 rounded-3xl border border-line bg-graphite/80 px-4 py-4 shadow-soft backdrop-blur sm:px-6">
         <StepProgress steps={STEP_LABELS} current={step} furthest={furthest} onSelect={goToStep} />
       </div>
 
@@ -474,7 +474,7 @@ export default function RegisterFlow({ initialType = null }) {
                       aria-checked={selected}
                       onClick={() => chooseType(card.type)}
                       className={cn(
-                        'group flex w-full min-w-0 items-start gap-4 rounded-3xl border bg-gradient-to-br from-white to-canvas p-5 text-left transition duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald/25 sm:p-6',
+                        'group flex w-full min-w-0 items-start gap-4 rounded-3xl border bg-gradient-to-br from-graphite to-canvas p-5 text-left transition duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald/25 sm:p-6',
                         selected
                           ? 'border-emerald shadow-lift ring-4 ring-emerald/15'
                           : 'border-line hover:border-emerald/40 hover:shadow-lift'
@@ -486,7 +486,7 @@ export default function RegisterFlow({ initialType = null }) {
                       <span className="min-w-0 flex-1">
                         <span className="flex flex-wrap items-center gap-2">
                           <span className="font-display text-[17px] font-extrabold leading-tight text-ink">{card.title}</span>
-                          <span className="rounded-full bg-mint px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-forest">
+                          <span className="rounded-full bg-mint px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-softemerald">
                             {card.badge}
                           </span>
                         </span>
@@ -503,7 +503,7 @@ export default function RegisterFlow({ initialType = null }) {
                       <span
                         className={cn(
                           'mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition',
-                          selected ? 'border-emerald bg-emerald text-white' : 'border-line bg-white text-transparent'
+                          selected ? 'border-emerald bg-emerald text-white' : 'border-line bg-graphite text-transparent'
                         )}
                         aria-hidden="true"
                       >
@@ -704,7 +704,7 @@ export default function RegisterFlow({ initialType = null }) {
                   error={errors.address?.message}
                   {...register('address')}
                 />
-                <p className="flex items-start gap-2.5 rounded-2xl border border-[#F6E3B4] bg-[#FDF8EA] px-4 py-3 text-[13px] leading-relaxed text-[#7a5200]">
+                <p className="flex items-start gap-2.5 rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] px-4 py-3 text-[13px] leading-relaxed text-[#D9B878]">
                   <Icon icon={faShieldHalved} className="mt-0.5 h-4 w-4 shrink-0" />
                   An admin approves every volunteer. Your account stays <strong>pending</strong> until it is
                   approved — organizations can assign you tasks after that.
@@ -823,7 +823,7 @@ export default function RegisterFlow({ initialType = null }) {
                     {CATEGORIES.map((category) => (
                       <label
                         key={category.value}
-                        className="flex cursor-pointer items-center gap-2 rounded-2xl border border-line bg-canvas px-3 py-2.5 text-[13px] font-medium text-ink transition has-[:checked]:border-emerald has-[:checked]:bg-mint/60 has-[:checked]:text-forest has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-emerald/40"
+                        className="flex cursor-pointer items-center gap-2 rounded-2xl border border-line bg-canvas px-3 py-2.5 text-[13px] font-medium text-ink transition has-[:checked]:border-emerald has-[:checked]:bg-mint/60 has-[:checked]:text-softemerald has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-emerald/40"
                       >
                         <input
                           type="checkbox"
@@ -843,7 +843,7 @@ export default function RegisterFlow({ initialType = null }) {
                     </p>
                   ) : null}
                 </fieldset>
-                <p className="flex items-start gap-2.5 rounded-2xl border border-[#F6E3B4] bg-[#FDF8EA] px-4 py-3 text-[13px] leading-relaxed text-[#7a5200]">
+                <p className="flex items-start gap-2.5 rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] px-4 py-3 text-[13px] leading-relaxed text-[#D9B878]">
                   <Icon icon={faShieldHalved} className="mt-0.5 h-4 w-4 shrink-0" />
                   An admin verifies every organization. Your account stays <strong>pending</strong> until it is
                   approved — you can browse donations in the meantime.
@@ -874,12 +874,12 @@ export default function RegisterFlow({ initialType = null }) {
                 {reviewRows.map((group) => (
                   <section key={group.label} aria-label={`${group.label} summary`} className="rounded-2xl border border-line">
                     <div className="flex items-center justify-between gap-3 border-b border-line bg-canvas px-4 py-2.5">
-                      <h2 className="text-[13px] font-bold uppercase tracking-wider text-forest">{group.label}</h2>
+                      <h2 className="text-[13px] font-bold uppercase tracking-wider text-softemerald">{group.label}</h2>
                       <button
                         type="button"
                         onClick={() => goToStep(group.step)}
                         disabled={isSubmitting}
-                        className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[13px] font-semibold text-emerald transition hover:bg-mint hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald/40 disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[13px] font-semibold text-emerald transition hover:bg-mint hover:text-softemerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald/40 disabled:opacity-50"
                       >
                         <Icon icon={faPen} className="h-3 w-3" />
                         Edit
@@ -900,7 +900,7 @@ export default function RegisterFlow({ initialType = null }) {
                   <label
                     className={cn(
                       'flex cursor-pointer items-start gap-3 rounded-2xl border p-4 text-[13.5px] leading-relaxed transition',
-                      errors.agree ? 'border-danger/50 bg-[#FDECEC]' : 'border-line bg-canvas hover:border-emerald/40'
+                      errors.agree ? 'border-danger/50 bg-[#3A2622]' : 'border-line bg-canvas hover:border-emerald/40'
                     )}
                   >
                     <input
@@ -948,7 +948,7 @@ export default function RegisterFlow({ initialType = null }) {
                   size="lg"
                   disabled={step === 1 && !type}
                   onClick={handleContinue}
-                  className="h-[52px] flex-1 rounded-2xl bg-gradient-to-r from-forest to-emerald text-[15px] font-bold shadow-[0_14px_30px_-12px_rgba(7,92,66,0.55)]"
+                  className="h-[52px] flex-1 rounded-2xl bg-gradient-to-r from-forest to-emerald text-[15px] font-bold shadow-[0_14px_30px_-12px_rgba(0,0,0,0.55)]"
                 >
                   {step === 1 ? 'Continue' : 'Continue'}
                   <Icon icon={faArrowRight} className="h-4 w-4" />
@@ -960,7 +960,7 @@ export default function RegisterFlow({ initialType = null }) {
                   loading={isSubmitting}
                   disabled={isSubmitting}
                   aria-busy={isSubmitting}
-                  className="h-[52px] flex-1 rounded-2xl bg-gradient-to-r from-forest to-emerald text-[15px] font-bold shadow-[0_14px_30px_-12px_rgba(7,92,66,0.55)]"
+                  className="h-[52px] flex-1 rounded-2xl bg-gradient-to-r from-forest to-emerald text-[15px] font-bold shadow-[0_14px_30px_-12px_rgba(0,0,0,0.55)]"
                 >
                   {!isSubmitting ? <Icon icon={isWelfare ? faBuilding : isVolunteer ? faTruckFast : faUserPlus} className="h-4 w-4" /> : null}
                   {isSubmitting

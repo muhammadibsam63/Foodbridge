@@ -178,7 +178,7 @@ export default function AdminPickupsPage() {
                     <td className="table-td text-[13px] text-ink/85">{item.expiresAt ? formatShortDateTime(item.expiresAt) : <span className="text-xs text-muted">—</span>}</td>
                     <td className="table-td text-[13px] text-ink/85">
                       {item.usedAt ? (
-                        <span className="inline-flex items-center gap-1.5 font-medium text-forest">
+                        <span className="inline-flex items-center gap-1.5 font-medium text-softemerald">
                           <Icon icon={faCircleCheck} className="h-4 w-4 text-fresh" /> {formatDateTime(item.usedAt)}
                         </span>
                       ) : (

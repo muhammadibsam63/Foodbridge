@@ -98,8 +98,8 @@ export default function AdminProfilePage() {
       <div className="grid items-start gap-6 xl:grid-cols-[1.5fr_1fr]">
         <Stagger className="space-y-6">
           <section className="card overflow-hidden">
-            <div className="flex items-center gap-4 border-b border-line bg-gradient-to-r from-soft/80 to-white px-5 py-5 sm:px-6">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-mint font-display text-lg font-extrabold text-forest">
+            <div className="flex items-center gap-4 border-b border-line bg-gradient-to-r from-soft/80 to-graphite px-5 py-5 sm:px-6">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-mint font-display text-lg font-extrabold text-softemerald">
                 {initials(displayName)}
               </span>
               <div className="min-w-0">
@@ -128,7 +128,7 @@ export default function AdminProfilePage() {
                   {!isSubmitting ? <Icon icon={faFloppyDisk} className="h-4 w-4" /> : null}
                   {isSubmitting ? 'Saving…' : 'Save profile'}
                 </Button>
-                <span className={isDirty ? 'text-xs font-semibold text-[#8A5A00]' : 'text-xs text-muted'}>
+                <span className={isDirty ? 'text-xs font-semibold text-[#D9B878]' : 'text-xs text-muted'}>
                   {isDirty ? 'You have unsaved changes.' : 'No unsaved changes.'}
                 </span>
               </div>

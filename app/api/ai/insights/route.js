@@ -1,5 +1,5 @@
 import { requireUser, ok, handleError, checkRate, aiFail } from '@/lib/api';
-import { isAiConfigured, isAiConfigured as configured } from '@/lib/gemini';
+import { isAiConfigured, aiStatus } from '@/lib/gemini';
 import { getImpactFacts } from '@/services/analyticsService';
 import { impactInsights } from '@/services/aiService';
 import { getSettingValue, setSettingValue } from '@/lib/settings';
@@ -19,7 +19,9 @@ export async function GET() {
       facts,
       insights: cached?.insights || null,
       generatedAt: cached?.generatedAt || null,
-      aiConfigured: configured(),
+      aiConfigured: isAiConfigured(),
+      ai: aiStatus(),
+      mode: cached?.insights?.mode || (isAiConfigured() ? 'ai' : 'basic'),
     });
   } catch (error) {
     return handleError(error);
@@ -34,7 +36,7 @@ export async function POST(req) {
 
   try {
     const facts = await getImpactFacts();
-    const insights = await impactInsights(facts);
+    const insights = await impactInsights(facts, { actor: auth.user, req });
     const generatedAt = new Date().toISOString();
     await setSettingValue(CACHE_KEY, { insights, generatedAt, generatedBy: auth.user.name });
     await logActivity({
@@ -42,10 +44,10 @@ export async function POST(req) {
       action: 'ai.insights',
       entityType: 'Setting',
       entityId: CACHE_KEY,
-      description: 'Generated AI impact insights from current platform data',
+      description: `Generated impact insights from current platform data (${insights.mode} mode)`,
       req,
     });
-    return ok({ facts, insights, generatedAt, aiConfigured: isAiConfigured() });
+    return ok({ facts, insights, generatedAt, aiConfigured: isAiConfigured(), ai: aiStatus(), mode: insights.mode });
   } catch (error) {
     const aiResponse = aiFail(error);
     if (aiResponse) return aiResponse;

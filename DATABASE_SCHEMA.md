@@ -52,3 +52,23 @@ welfare **User** id (not the `WelfareOrganization` document id) throughout.
   only loaded explicitly for verification/donor display). They are not hashed.
 - No background scheduler: expiry/backfill runs lazily during requests
   (`lib/lifecycle.js` `expireStaleDonations`).
+
+## 2.0 schema changes
+
+- `Donation`: `statusHistory[]` (from/to/at/actor/actorRole/note),
+  `disputedAt`, `disputeReason`, safety fields `allergens[]` (enum),
+  `packaging` (enum), `preparedAt`, `handlingInstructions`,
+  `qualityNotes`, `safetyAcknowledged` (required true).
+- `PickupVerification`: `codeHash`/`tokenHash` (HMAC, select:false),
+  `codeCipher`/`tokenCipher` (encrypted display copy), `attempts`,
+  `lockedUntil`; legacy plaintext `code`/`token` dual-verified and
+  migrated on touch.
+- `Notification`: `category`, `dedupeKey`, expiry for reminders.
+- `User`: `notificationPreferences` map (account always delivered).
+- `Report` (new): reporter, targetType/targetId, category, description,
+  status (open/reviewing/resolved/dismissed), resolutionNote, reviewedBy.
+- `Setting`: `platform_config` document (maintenanceMode,
+  registrationsOpen, announcement, maxDonationQuantity,
+  pickupCodeMaxAttempts, expiryReminderHours).
+- `ActivityLog`: `ai.*` actions with feature/success/latency meta for
+  usage reporting; prompts and replies are never stored.

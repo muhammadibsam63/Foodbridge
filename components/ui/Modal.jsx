@@ -59,7 +59,7 @@ export default function Modal({ open, onClose, title, description, children, foo
       role="presentation"
     >
       <div
-        className="animate-backdrop absolute inset-0 bg-ink/55 backdrop-blur-[3px]"
+        className="animate-backdrop absolute inset-0 bg-black/55 backdrop-blur-[3px]"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -70,13 +70,13 @@ export default function Modal({ open, onClose, title, description, children, foo
         aria-labelledby="modal-title"
         tabIndex={-1}
         className={cn(
-          'animate-pop relative flex max-h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-pop outline-none',
+          'animate-pop relative flex max-h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] flex-col overflow-hidden rounded-3xl border border-line bg-graphite shadow-pop outline-none',
           'mb-2 sm:mb-0 sm:max-h-[calc(100dvh-3rem)] sm:w-full',
           widths[size] || widths.md
         )}
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
-        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-line bg-white px-5 py-4 sm:px-6 sm:py-5">
+        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-line bg-graphite px-5 py-4 sm:px-6 sm:py-5">
           <div className="min-w-0">
             <h2 id="modal-title" className="font-display text-lg font-bold text-ink">
               {title}
@@ -137,7 +137,7 @@ export function ConfirmDialog({
       }
     >
       {tone === 'danger' ? (
-        <div className="mb-4 flex items-start gap-3 rounded-xl border border-[#F7CCCC] bg-[#FDECEC] p-3.5 text-sm text-[#8f2626]">
+        <div className="mb-4 flex items-start gap-3 rounded-xl border border-[#5A3A34] bg-[#3A2622] p-3.5 text-sm text-[#D89A91]">
           <Icon icon={faTriangleExclamation} className="mt-0.5 h-5 w-5 shrink-0" />
           <p>This action is recorded in the activity log. The other party will be notified.</p>
         </div>

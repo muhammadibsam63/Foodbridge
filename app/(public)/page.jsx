@@ -145,10 +145,10 @@ export default async function HomePage() {
                     index > 1 ? 'border-t border-line lg:border-t-0' : ''
                   } ${index > 0 ? 'lg:border-l lg:border-line' : ''}`}
                 >
-                  <p className="num font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+                  <p className="num font-display text-3xl font-extrabold tracking-tight text-gold sm:text-4xl">
                     <CountUp value={item.value} suffix={item.suffix} />
                   </p>
-                  <p className="mt-1.5 text-sm font-bold text-forest">{item.label}</p>
+                  <p className="mt-1.5 text-sm font-bold text-softemerald">{item.label}</p>
                   <p className="mt-0.5 text-xs leading-relaxed text-muted">{item.note}</p>
                 </div>
               ))}
@@ -158,7 +158,7 @@ export default async function HomePage() {
                 <span className="h-2 w-2 rounded-full bg-emerald" aria-hidden="true" />
                 Live numbers from the FoodBridge database. They update as donations are completed.
               </span>
-              <Link href="/impact" className="inline-flex items-center gap-1.5 font-bold text-emerald transition hover:text-forest">
+              <Link href="/impact" className="inline-flex items-center gap-1.5 font-bold text-emerald transition hover:text-softemerald">
                 See the full impact report
                 <Icon icon={faArrowRight} className="h-3.5 w-3.5" />
               </Link>
@@ -181,7 +181,7 @@ export default async function HomePage() {
               className="max-w-xl"
             />
             <Reveal delay={0.08} className="shrink-0">
-              <Button href="/available-food" variant="outline" className="w-full bg-white sm:w-auto">
+              <Button href="/available-food" variant="outline" className="w-full bg-graphite sm:w-auto">
                 View all donations
                 <Icon icon={faArrowRight} className="h-4 w-4" />
               </Button>
@@ -205,7 +205,7 @@ export default async function HomePage() {
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-forest-900/55 via-transparent to-transparent" aria-hidden="true" />
-                <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-bold text-forest shadow-soft backdrop-blur">
+                <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-graphite/95 px-3.5 py-1.5 text-xs font-bold text-softemerald shadow-soft backdrop-blur">
                   <span className="h-2 w-2 animate-pulseSoft rounded-full bg-emerald" aria-hidden="true" />
                   New listings appear here live
                 </span>
@@ -248,7 +248,7 @@ export default async function HomePage() {
       </section>
 
       {/* Why FoodBridge */}
-      <section className="section bg-white">
+      <section className="section bg-graphite">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal className="relative order-2 lg:order-1">
             <div className="absolute -left-4 -top-4 h-36 w-36 rounded-[32px] bg-mint" aria-hidden="true" />
@@ -263,7 +263,7 @@ export default async function HomePage() {
                   className="object-cover"
                 />
               </div>
-              <div className="flex items-center gap-3.5 bg-white px-5 py-4">
+              <div className="flex items-center gap-3.5 bg-graphite px-5 py-4">
                 <span className="icon-tile">
                   <Icon icon={faHandHoldingHeart} className="h-5 w-5" />
                 </span>
@@ -272,7 +272,7 @@ export default async function HomePage() {
                 </p>
               </div>
             </div>
-            <div className="absolute -right-2 top-6 hidden rotate-3 overflow-hidden rounded-3xl border-4 border-white shadow-pop sm:block lg:-right-5">
+            <div className="absolute -right-2 top-6 hidden rotate-3 overflow-hidden rounded-3xl border-4 border-charcoal shadow-pop sm:block lg:-right-5">
               <div className="relative aspect-square w-32 bg-emerald-50">
                 <Image src="/images/bakery.jpg" alt="Fresh bakery bread ready to share" fill sizes="128px" className="object-cover" />
               </div>
@@ -281,7 +281,7 @@ export default async function HomePage() {
 
           <div className="order-1 min-w-0 lg:order-2">
             <SectionHeading
-              eyebrow="Why FoodBridge"
+              eyebrow="Our mission"
               title="Good food ends up in bins while neighbours go hungry. We built the bridge between them."
             />
             <Reveal delay={0.06}>
@@ -304,7 +304,7 @@ export default async function HomePage() {
                     key={item.text}
                     className="flex items-center gap-3 rounded-2xl border border-line bg-canvas px-4 py-3.5 text-sm font-semibold text-ink transition hover:border-emerald/30 hover:bg-mint/40"
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-emerald shadow-soft">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-graphite text-emerald shadow-soft">
                       <Icon icon={item.icon} className="h-4 w-4" />
                     </span>
                     {item.text}
@@ -337,7 +337,7 @@ export default async function HomePage() {
               className="max-w-2xl"
             />
             <Reveal delay={0.08} className="shrink-0">
-              <Button href="/how-it-works" variant="outline" className="w-full bg-white sm:w-auto">
+              <Button href="/how-it-works" variant="outline" className="w-full bg-graphite sm:w-auto">
                 <Icon icon={faRoute} className="h-4 w-4 text-emerald" />
                 Full walkthrough
               </Button>
@@ -346,10 +346,10 @@ export default async function HomePage() {
           <Reveal stagger className="relative mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
             {RESCUE_STAGES.map((stage, index) => (
               <article key={stage.title} className="group card card-hover relative overflow-hidden p-5">
-                <span className="pointer-events-none absolute -right-1 -top-3 select-none font-display text-6xl font-extrabold leading-none text-mint" aria-hidden="true">
+                <span className="pointer-events-none absolute -right-1 -top-3 select-none font-display text-6xl font-extrabold leading-none text-cream" aria-hidden="true">
                   {index + 1}
                 </span>
-                <span className="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-mint text-forest transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105">
+                <span className="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-mint text-softemerald transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105">
                   <Icon icon={stage.icon} className="h-5 w-5" />
                 </span>
                 <h3 className="relative mt-4 font-display text-[15px] font-extrabold text-ink">{stage.title}</h3>
@@ -366,7 +366,7 @@ export default async function HomePage() {
       </section>
 
       {/* Verified welfare organizations */}
-      <section className="section relative overflow-hidden bg-white">
+      <section className="section relative overflow-hidden bg-graphite">
         <div className="pointer-events-none absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-mint blur-3xl" aria-hidden="true" />
         <div className="container-x relative grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
           <div className="min-w-0">
@@ -376,7 +376,7 @@ export default async function HomePage() {
               description="Trust is the whole product. Donors share their address and food with organizations that passed admin review, and every collection is confirmed with a one-time code."
             />
             <Reveal delay={0.06} className="mt-7 flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2.5 rounded-2xl border border-emerald-100 bg-mint/70 px-4 py-3 text-sm font-bold text-forest">
+              <span className="inline-flex items-center gap-2.5 rounded-2xl border border-emerald-100 bg-mint/70 px-4 py-3 text-sm font-bold text-softemerald">
                 <Icon icon={faShieldHalved} className="h-5 w-5 text-emerald" />
                 {stats.approvedOrganizations > 0
                   ? `${formatNumber(stats.approvedOrganizations)} organizations verified so far`
@@ -414,7 +414,7 @@ export default async function HomePage() {
       <AiFeatures />
 
       {/* Benefits for both sides */}
-      <section className="section bg-white">
+      <section className="section bg-graphite">
         <div className="container-x">
           <SectionHeading
             align="center"
@@ -427,12 +427,12 @@ export default async function HomePage() {
                 <Image src="/images/rations.jpg" alt="Packed food rations ready for donation" fill sizes="(max-width: 1024px) 92vw, 560px" className="object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-forest-900/70 via-forest-900/10 to-transparent" aria-hidden="true" />
                 <div className="absolute bottom-4 left-5 right-5 flex items-center gap-3">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-forest shadow-soft">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-graphite text-softemerald shadow-soft">
                     <Icon icon={faUtensils} className="h-5 w-5" />
                   </span>
                   <div>
                     <h3 className="font-display text-lg font-extrabold text-white">For donors</h3>
-                    <p className="text-[13px] text-mint/90">Restaurants, caterers, hotels, bakeries and households</p>
+                    <p className="text-[13px] text-cream/90">Restaurants, caterers, hotels, bakeries and households</p>
                   </div>
                 </div>
               </div>
@@ -457,12 +457,12 @@ export default async function HomePage() {
                 <Image src="/images/fruits.jpg" alt="Fresh fruit collected for community distribution" fill sizes="(max-width: 1024px) 92vw, 560px" className="object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-forest-900/70 via-forest-900/10 to-transparent" aria-hidden="true" />
                 <div className="absolute bottom-4 left-5 right-5 flex items-center gap-3">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-forest shadow-soft">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-graphite text-softemerald shadow-soft">
                     <Icon icon={faBuilding} className="h-5 w-5" />
                   </span>
                   <div>
                     <h3 className="font-display text-lg font-extrabold text-white">For welfare organizations</h3>
-                    <p className="text-[13px] text-mint/90">Charities, community kitchens and relief teams</p>
+                    <p className="text-[13px] text-cream/90">Charities, community kitchens and relief teams</p>
                   </div>
                 </div>
               </div>
@@ -509,12 +509,12 @@ export default async function HomePage() {
           <Reveal className="card mt-6 p-6 sm:p-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h3 className="flex items-center gap-2.5 font-display text-[16px] font-extrabold text-ink">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-mint text-forest">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-mint text-softemerald">
                   <Icon icon={faLocationDot} className="h-4 w-4" />
                 </span>
                 Areas covered across Karachi
               </h3>
-              <Link href="/available-food" className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald transition hover:text-forest">
+              <Link href="/available-food" className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald transition hover:text-softemerald">
                 See food near you
                 <Icon icon={faArrowRight} className="h-3.5 w-3.5" />
               </Link>
@@ -537,17 +537,17 @@ export default async function HomePage() {
       </section>
 
       {/* Social impact band */}
-      <section className="relative overflow-hidden bg-forest py-16 text-white sm:py-20">
+      <section className="relative overflow-hidden border-y border-gold/20 bg-[#1B241E] py-16 text-ivory sm:py-20">
         <div
           className="pointer-events-none absolute inset-0 opacity-30"
-          style={{ backgroundImage: 'radial-gradient(rgba(232,247,239,0.15) 1px, transparent 1px)', backgroundSize: '26px 26px' }}
+          style={{ backgroundImage: 'radial-gradient(rgba(244,240,231,0.15) 1px, transparent 1px)', backgroundSize: '26px 26px' }}
           aria-hidden="true"
         />
         <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-emerald/40 blur-3xl" aria-hidden="true" />
         <div className="pointer-events-none absolute -bottom-32 left-10 h-72 w-72 rounded-full bg-fresh/25 blur-3xl" aria-hidden="true" />
         <div className="container-x relative grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <Reveal>
-            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-mint">
+            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-cream">
               <Icon icon={faRecycle} className="h-4 w-4" />
               Social impact
             </span>
@@ -582,13 +582,91 @@ export default async function HomePage() {
                 <p className="num font-display text-3xl font-extrabold text-white sm:text-4xl">
                   <CountUp value={item.value} suffix={item.suffix} />
                 </p>
-                <p className="mt-1.5 text-sm font-medium text-mint/90">{item.label}</p>
+                <p className="mt-1.5 text-sm font-medium text-cream/90">{item.label}</p>
               </div>
             ))}
             <p className="col-span-2 text-xs leading-relaxed text-emerald-50/60">
               Current totals from the FoodBridge database, counted from real donation and pickup records.
             </p>
           </Reveal>
+        </div>
+      </section>
+
+
+      {/* Spotlights: the three roles, with real aggregates only */}
+      <section className="section bg-graphite" aria-label="Who FoodBridge serves">
+        <div className="container-x">
+          <SectionHeading
+            align="center"
+            eyebrow="Spotlights"
+            title="Three roles. One bridge."
+            description="No invented testimonials — just what each role does on FoodBridge, and the live totals behind it."
+          />
+          <Reveal stagger className="mt-12 grid gap-5 lg:grid-cols-3">
+            {[
+              {
+                image: '/images/rations.jpg',
+                alt: 'Packed food rations ready for donation',
+                role: 'Donors',
+                headline: 'Surplus becomes supper.',
+                text: 'Restaurants, caterers, bakeries and households list what would otherwise be thrown away, choose who collects, and track every verified pickup.',
+                stat: stats.activeDonors,
+                statLabel: 'donors active in the last 90 days',
+                href: '/register/donor',
+                cta: 'Become a donor',
+              },
+              {
+                image: '/images/fruits.jpg',
+                alt: 'Fresh fruit collected for community distribution',
+                role: 'Welfare organizations',
+                headline: 'Verified hands, trusted kitchens.',
+                text: 'Admin-reviewed organizations request live donations, collect with a one-time code, and record distribution for their own reports.',
+                stat: stats.approvedOrganizations,
+                statLabel: 'organizations verified by FoodBridge',
+                href: '/register/welfare',
+                cta: 'Register your organization',
+              },
+              {
+                image: '/images/cooked.jpg',
+                alt: 'Freshly cooked food ready to be shared',
+                role: 'Volunteers',
+                headline: 'The last mile, carried with care.',
+                text: 'Volunteer riders collect accepted donations and deliver them to welfare organizations, with every handover confirmed by code.',
+                stat: stats.verifiedPickups,
+                statLabel: 'pickups verified by one-time code',
+                href: '/register/volunteer',
+                cta: 'Volunteer with us',
+              },
+            ].map((card) => (
+              <article key={card.role} className="group card card-hover flex flex-col overflow-hidden">
+                <div className="relative h-44 overflow-hidden bg-charcoal">
+                  <Image src={card.image} alt={card.alt} fill sizes="(max-width: 1024px) 92vw, 400px" className="object-cover transition duration-500 group-hover:scale-[1.04]" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/15 to-transparent" aria-hidden="true" />
+                  <p className="absolute bottom-4 left-5 text-[11px] font-bold uppercase tracking-[0.24em] text-gold">{card.role}</p>
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className="font-display text-xl font-extrabold text-ivory">{card.headline}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{card.text}</p>
+                  <p className="mt-5 border-t border-line pt-4">
+                    <span className="num font-display text-3xl font-extrabold text-gold">
+                      <CountUp value={card.stat} />
+                    </span>
+                    <span className="mt-0.5 block text-xs font-medium text-muted">{card.statLabel}</span>
+                  </p>
+                  <Button href={card.href} variant="outline" className="mt-5 w-full">
+                    {card.cta}
+                    <Icon icon={faArrowRight} className="h-4 w-4" />
+                  </Button>
+                </div>
+              </article>
+            ))}
+          </Reveal>
+          <p className="mt-6 text-center text-sm text-muted">
+            Want the numbers behind the mission?{' '}
+            <Link href="/transparency" className="link">
+              See our transparency page
+            </Link>
+          </p>
         </div>
       </section>
 

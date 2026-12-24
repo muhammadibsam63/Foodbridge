@@ -18,6 +18,7 @@ import { Input, Select } from '@/components/ui/primitives';
 import { useToast } from '@/components/ui/Toast';
 import { cn } from '@/utils/cn';
 import { DialogError } from '../_shared';
+import { AbuseReportsPanel } from '@/components/dashboard/AdminOpsPanels';
 
 const REPORTS = [
   { value: 'donations', label: 'Donations', icon: faFileCsv, description: 'Every donation with category, status, quantity, storage, pickup area, preparation and pickup times, donor, accepting organization, and lifecycle timestamps.' },
@@ -104,7 +105,7 @@ export default function AdminReportsPage() {
                   )}
                 >
                   <span className="flex items-center gap-2.5">
-                    <span className={cn('flex h-10 w-10 items-center justify-center rounded-2xl', selected ? 'bg-forest text-white' : 'bg-mint text-forest')}>
+                    <span className={cn('flex h-10 w-10 items-center justify-center rounded-2xl', selected ? 'bg-forest text-white' : 'bg-mint text-softemerald')}>
                       <Icon icon={report.icon} className="h-4 w-4" />
                     </span>
                     <span className="font-display text-sm font-bold text-ink">{report.label}</span>
@@ -154,7 +155,7 @@ export default function AdminReportsPage() {
             </div>
 
             {lastExport && !error ? (
-              <p className="mt-1 flex items-center gap-2 rounded-xl border border-emerald-100 bg-mint/60 px-3.5 py-2.5 text-sm font-medium text-forest" role="status">
+              <p className="mt-1 flex items-center gap-2 rounded-xl border border-emerald-100 bg-mint/60 px-3.5 py-2.5 text-sm font-medium text-softemerald" role="status">
                 <Icon icon={faCircleCheck} className="h-4 w-4 shrink-0" />
                 {lastExport} CSV downloaded. Check your downloads folder.
               </p>
@@ -197,6 +198,7 @@ export default function AdminReportsPage() {
           </div>
         </aside>
       </div>
+      <AbuseReportsPanel className="mt-6" />
     </div>
   );
 }

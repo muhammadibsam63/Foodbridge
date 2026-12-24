@@ -35,75 +35,75 @@ import { DEMO_PASSWORD, DEMO_ROLE_ACCOUNTS } from '@/components/demo/demoAccount
 const DEMO_ACCOUNTS = [
   {
     role: 'admin',
-    cardBg: 'bg-gradient-to-br from-[#FFF8E6] via-white to-[#FFF1CC]',
-    accentBar: 'bg-gradient-to-r from-[#B8860B] via-[#E5A000] to-[#F2C94C]',
-    credBox: 'border-[#E5A000]/25 bg-white/80',
-    credIcon: 'bg-[#FFF1CC] text-[#8A5A00]',
+    cardBg: 'bg-charcoal/70',
+    accentBar: 'bg-gold',
+    credBox: 'border-line bg-obsidian/60',
+    credIcon: 'bg-charcoal text-gold',
     title: 'Admin',
     description: 'Full command center access',
     email: 'muhammadibsam321@gmail.com',
     password: 'ibsam321',
     icon: faCrown,
     badgeIcon: faShieldHalved,
-    iconWrap: 'bg-gradient-to-br from-[#B8860B] via-[#E5A000] to-[#F2C94C] shadow-[0_10px_20px_-8px_rgba(229,160,0,0.8)]',
-    ring: 'ring-[#E5A000]/60 border-[#E5A000]/60',
-    hover: 'hover:border-[#E5A000]/50 hover:shadow-[0_18px_36px_-16px_rgba(229,160,0,0.55)]',
-    chip: 'bg-[#FFF6E0] text-[#8A5A00]',
-    arrow: 'text-[#B8860B]',
+    iconWrap: 'border border-gold/35 bg-graphite text-gold',
+    ring: 'ring-gold/70 border-gold/70',
+    hover: 'hover:border-gold/50 hover:shadow-lift',
+    chip: 'border border-gold/35 bg-[#2E2A1E] text-gold',
+    arrow: 'text-gold',
   },
   {
     role: 'donor',
-    cardBg: 'bg-gradient-to-br from-mint via-white to-emerald-50',
-    accentBar: 'bg-gradient-to-r from-forest via-emerald to-fresh',
-    credBox: 'border-emerald/20 bg-white/80',
-    credIcon: 'bg-mint text-forest',
+    cardBg: 'bg-charcoal/70',
+    accentBar: 'bg-gold',
+    credBox: 'border-line bg-obsidian/60',
+    credIcon: 'bg-charcoal text-gold',
     title: 'Donor',
     description: 'Shahzain · donate surplus food',
     email: 'donar@gmail.com',
     password: 'donor321',
     icon: faHandHoldingHeart,
     badgeIcon: faLeaf,
-    iconWrap: 'bg-gradient-to-br from-forest via-emerald to-fresh shadow-[0_10px_20px_-8px_rgba(18,134,90,0.8)]',
-    ring: 'ring-emerald/60 border-emerald/60',
-    hover: 'hover:border-emerald/50 hover:shadow-[0_18px_36px_-16px_rgba(18,134,90,0.55)]',
-    chip: 'bg-mint text-forest',
-    arrow: 'text-emerald',
+    iconWrap: 'border border-gold/35 bg-graphite text-gold',
+    ring: 'ring-gold/70 border-gold/70',
+    hover: 'hover:border-gold/50 hover:shadow-lift',
+    chip: 'border border-gold/35 bg-[#2E2A1E] text-gold',
+    arrow: 'text-gold',
   },
   {
     role: 'welfare',
-    cardBg: 'bg-gradient-to-br from-[#E6F7EE] via-white to-[#D9F1E3]',
-    accentBar: 'bg-gradient-to-r from-[#0B6B4C] via-[#12865A] to-[#20A66A]',
-    credBox: 'border-fresh/25 bg-white/80',
-    credIcon: 'bg-emerald-50 text-emerald-700',
+    cardBg: 'bg-charcoal/70',
+    accentBar: 'bg-gold',
+    credBox: 'border-line bg-obsidian/60',
+    credIcon: 'bg-charcoal text-gold',
     title: 'Welfare Organization',
     description: 'Muhammad Ali · Al-Noor Community Kitchen',
     email: 'welfareorganization@gmail.com',
     password: 'welfareorganization321',
     icon: faPeopleGroup,
     badgeIcon: faHandHoldingHeart,
-    iconWrap: 'bg-gradient-to-br from-[#0B6B4C] via-[#12865A] to-[#20A66A] shadow-[0_10px_20px_-8px_rgba(11,107,76,0.8)]',
-    ring: 'ring-fresh/60 border-fresh/60',
-    hover: 'hover:border-fresh/50 hover:shadow-[0_18px_36px_-16px_rgba(32,166,106,0.55)]',
-    chip: 'bg-emerald-50 text-emerald-700',
-    arrow: 'text-fresh',
+    iconWrap: 'border border-gold/35 bg-graphite text-gold',
+    ring: 'ring-gold/70 border-gold/70',
+    hover: 'hover:border-gold/50 hover:shadow-lift',
+    chip: 'border border-gold/35 bg-[#2E2A1E] text-gold',
+    arrow: 'text-gold',
   },
   {
     role: 'volunteer',
-    cardBg: 'bg-gradient-to-br from-[#E0F5F1] via-white to-[#CCEEE6]',
-    accentBar: 'bg-gradient-to-r from-[#0F766E] via-[#0E9F6E] to-[#2FBF8F]',
-    credBox: 'border-[#0E9F6E]/25 bg-white/80',
-    credIcon: 'bg-[#E0F5F1] text-[#0B5C4B]',
+    cardBg: 'bg-charcoal/70',
+    accentBar: 'bg-gold',
+    credBox: 'border-line bg-obsidian/60',
+    credIcon: 'bg-charcoal text-gold',
     title: 'Volunteer',
     description: 'Collect and deliver food to organizations',
     email: 'volunteer@foodbridge.pk',
     password: 'volunteer321',
     icon: faTruckFast,
     badgeIcon: faHandHoldingHeart,
-    iconWrap: 'bg-gradient-to-br from-[#0F766E] via-[#0E9F6E] to-[#2FBF8F] shadow-[0_10px_20px_-8px_rgba(15,118,110,0.8)]',
-    ring: 'ring-[#0E9F6E]/60 border-[#0E9F6E]/60',
-    hover: 'hover:border-[#0E9F6E]/50 hover:shadow-[0_18px_36px_-16px_rgba(14,159,110,0.55)]',
-    chip: 'bg-[#E6F7F1] text-[#0B5C4B]',
-    arrow: 'text-[#0E9F6E]',
+    iconWrap: 'border border-gold/35 bg-graphite text-gold',
+    ring: 'ring-gold/70 border-gold/70',
+    hover: 'hover:border-gold/50 hover:shadow-lift',
+    chip: 'border border-gold/35 bg-[#2E2A1E] text-gold',
+    arrow: 'text-gold',
   },
 ];
 
@@ -215,13 +215,13 @@ export default function LoginForm({ next = '' }) {
   return (
     <div ref={rootRef}>
       <div data-auth-animate className="text-center sm:text-left">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald/20 bg-mint/70 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-forest">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald/20 bg-mint/70 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-softemerald">
           <Icon icon={faLeaf} className="h-3.5 w-3.5" />
           Karachi food rescue network
         </span>
         <h1 className="mt-4 font-display text-[36px] font-extrabold leading-[1.06] tracking-tight text-ink sm:text-[40px]">
           Welcome back to{' '}
-          <span className="bg-gradient-to-r from-forest via-emerald to-fresh bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-goldmuted via-gold to-emeralddeep bg-clip-text text-transparent">
             FoodBridge
           </span>
         </h1>
@@ -240,7 +240,7 @@ export default function LoginForm({ next = '' }) {
             <ErrorBanner message={formError} />
 
             {roleArea && !formError ? (
-              <div className="flex items-start gap-2.5 rounded-2xl border border-emerald-100 bg-emerald-50 px-4 py-3 text-sm font-medium text-forest">
+              <div className="flex items-start gap-2.5 rounded-2xl border border-emerald-100 bg-emerald-50 px-4 py-3 text-sm font-medium text-softemerald">
                 <Icon icon={faCircleInfo} className="mt-0.5 h-[18px] w-[18px] shrink-0" />
                 <p>
                   Sign in to open your {roleArea.label}. You will go straight there after signing in.
@@ -273,7 +273,7 @@ export default function LoginForm({ next = '' }) {
               labelAction={
                 <Link
                   href="/forgot-password"
-                  className="text-[13px] font-semibold text-emerald transition hover:text-forest hover:underline hover:underline-offset-4"
+                  className="text-[13px] font-semibold text-emerald transition hover:text-softemerald hover:underline hover:underline-offset-4"
                 >
                   Forgot password?
                 </Link>
@@ -286,7 +286,7 @@ export default function LoginForm({ next = '' }) {
               loading={busy}
               disabled={busy}
               aria-busy={busy}
-              className="h-[54px] w-full rounded-2xl bg-gradient-to-r from-forest to-emerald text-base font-bold shadow-[0_14px_30px_-12px_rgba(7,92,66,0.65)] transition hover:from-forest-800 hover:to-emerald-700 hover:shadow-[0_18px_36px_-12px_rgba(7,92,66,0.7)]"
+              className="h-[54px] w-full rounded-2xl text-base font-bold"
               size="lg"
             >
               {!busy ? <Icon icon={faRightToBracket} className="h-5 w-5" /> : null}
@@ -307,7 +307,7 @@ export default function LoginForm({ next = '' }) {
               <span className="h-px flex-1 bg-gradient-to-l from-transparent via-line to-line" />
             </div>
 
-            <div>
+            <div className="rounded-3xl border border-line bg-obsidian/50 p-4 sm:p-5" aria-label="Demo accounts">
               <h2 className="flex items-center justify-center gap-2 text-center font-display text-[15px] font-extrabold tracking-tight text-ink">
                 <Icon icon={faShieldHalved} className="h-4 w-4 text-emerald" />
                 {DEMO_ENVIRONMENT ? 'Demo Environment — tap a role to sign in' : 'Demo Accounts — tap to sign in'}
@@ -328,11 +328,11 @@ export default function LoginForm({ next = '' }) {
                       disabled={busy}
                       aria-busy={selected && demoBusy}
                       aria-label={`Sign in as demo ${account.title}`}
-                      className={`group relative h-full w-full overflow-hidden rounded-[20px] border border-line p-4 text-left shadow-soft transition-all duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald/60 disabled:cursor-not-allowed disabled:opacity-70 ${account.cardBg} ${account.hover} ${selected ? `ring-2 ${account.ring}` : ''}`}
+                      className={`group relative h-full w-full overflow-hidden rounded-[20px] border border-line p-4 text-left shadow-soft transition-all duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold disabled:cursor-not-allowed disabled:opacity-70 ${account.cardBg} ${account.hover} ${selected ? `ring-2 ${account.ring}` : ''}`}
                     >
                       <span className={`absolute inset-x-0 top-0 h-1 ${account.accentBar}`} aria-hidden="true" />
                       <span
-                        className="pointer-events-none absolute -right-12 -top-12 h-28 w-28 rounded-full bg-white/60 blur-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                        className="pointer-events-none absolute -right-12 -top-12 h-28 w-28 rounded-full bg-graphite/60 blur-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                         aria-hidden="true"
                       />
                       <span className="relative block">
@@ -343,7 +343,7 @@ export default function LoginForm({ next = '' }) {
                             ) : (
                               <Icon icon={account.icon} className="h-[22px] w-[22px]" />
                             )}
-                            <span className="absolute -bottom-1 -right-1 flex items-center justify-center rounded-full border-2 border-white bg-forest text-white" style={{ height: 18, width: 18 }}>
+                            <span className="absolute -bottom-1 -right-1 flex items-center justify-center rounded-full border-2 border-charcoal bg-forest text-white" style={{ height: 18, width: 18 }}>
                               <Icon icon={account.badgeIcon} className="h-2 w-2" />
                             </span>
                           </span>
@@ -359,7 +359,7 @@ export default function LoginForm({ next = '' }) {
                             </span>
                             <span className="mt-1 block text-xs leading-snug text-muted">{account.description}</span>
                           </span>
-                          <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white shadow-soft transition-all duration-300 group-hover:translate-x-0.5 ${account.arrow}`}>
+                          <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-graphite shadow-soft transition-all duration-300 group-hover:translate-x-0.5 ${account.arrow}`}>
                             {selected && demoBusy ? (
                               <Icon icon={faCircleNotch} className="h-3.5 w-3.5 animate-spin" />
                             ) : (
@@ -407,19 +407,19 @@ export default function LoginForm({ next = '' }) {
         data-auth-animate
         className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[13px] text-muted"
       >
-        <Link href="/register/donor" className="font-medium text-ink transition hover:text-forest">
+        <Link href="/register/donor" className="font-medium text-ink transition hover:text-softemerald">
           Register as a donor
         </Link>
         <span className="text-muted/40" aria-hidden="true">
           ·
         </span>
-        <Link href="/register/welfare" className="font-medium text-ink transition hover:text-forest">
+        <Link href="/register/welfare" className="font-medium text-ink transition hover:text-softemerald">
           Register an organization
         </Link>
         <span className="text-muted/40" aria-hidden="true">
           ·
         </span>
-        <Link href="/register/volunteer" className="font-medium text-ink transition hover:text-forest">
+        <Link href="/register/volunteer" className="font-medium text-ink transition hover:text-softemerald">
           Volunteer with us
         </Link>
       </div>

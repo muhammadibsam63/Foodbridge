@@ -60,7 +60,7 @@ export default function ContactForm() {
       <div className="card relative overflow-hidden p-8 text-center sm:p-10" role="status">
         <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-mint blur-3xl" aria-hidden="true" />
         <div className="relative flex flex-col items-center">
-          <span className="flex h-16 w-16 items-center justify-center rounded-3xl bg-mint text-forest shadow-soft">
+          <span className="flex h-16 w-16 items-center justify-center rounded-3xl bg-mint text-softemerald shadow-soft">
             <Icon icon={faCircleCheck} className="h-8 w-8" />
           </span>
           <h3 className="mt-5 font-display text-2xl font-extrabold text-ink">Message received</h3>
@@ -78,7 +78,7 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="card relative overflow-hidden p-6 shadow-lift sm:p-8" noValidate>
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-forest via-emerald to-fresh" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-goldmuted via-gold to-emeralddeep" aria-hidden="true" />
       <div className="flex items-start gap-3.5">
         <span className="icon-tile h-12 w-12">
           <Icon icon={faEnvelope} className="h-5 w-5" />
@@ -153,7 +153,7 @@ export default function ContactForm() {
           <label htmlFor="contact-message" className="field-label">
             Message
           </label>
-          <span className={cn('num text-xs', messageLength > 1900 ? 'font-semibold text-[#8A5A00]' : 'text-muted')}>
+          <span className={cn('num text-xs', messageLength > 1900 ? 'font-semibold text-[#D9B878]' : 'text-muted')}>
             {messageLength}/2000
           </span>
         </div>
@@ -171,7 +171,7 @@ export default function ContactForm() {
       </div>
 
       {formError ? (
-        <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-[#F7CCCC] bg-[#FDECEC] px-4 py-3.5 text-sm leading-relaxed text-[#B42E2E]" role="alert">
+        <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-[#5A3A34] bg-[#3A2622] px-4 py-3.5 text-sm leading-relaxed text-[#D89A91]" role="alert">
           <Icon icon={faCircleExclamation} className="mt-0.5 h-4 w-4 shrink-0" />
           <p>
             <strong className="font-bold">Message not sent.</strong> {formError}

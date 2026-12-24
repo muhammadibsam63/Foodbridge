@@ -49,6 +49,16 @@ import { ROLE_LABEL as BASE_ROLE_LABEL } from '@/lib/constants';
 import { isPublicDemoMode } from '@/lib/demoMode';
 
 const ROLE_LABEL = { volunteer: 'Volunteer', ...BASE_ROLE_LABEL };
+
+/* Distinct identity per dashboard, one cohesive shell:
+   donor = contribution (gold), welfare = discovery (emerald),
+   volunteer = delivery (amber), admin = operations (ivory). */
+const ROLE_IDENTITY = {
+  donor: { tagline: 'Contribution', accent: 'text-gold', dot: 'bg-gold', chip: 'border-gold/40 bg-[#2E2A1E] text-gold' },
+  welfare: { tagline: 'Discovery', accent: 'text-softemerald', dot: 'bg-softemerald', chip: 'border-emeralddeep/50 bg-[#223128] text-[#9DBFA9]' },
+  volunteer: { tagline: 'Delivery', accent: 'text-amberbrand', dot: 'bg-amberbrand', chip: 'border-amberbrand/40 bg-[#332B1C] text-[#D9B878]' },
+  admin: { tagline: 'Operations', accent: 'text-ivory', dot: 'bg-ivory', chip: 'border-line bg-charcoal text-cream' },
+};
 import { gsap, useGSAP } from '@/components/anim/gsap';
 
 // Shell contract (unchanged): <DashboardShell role="donor|welfare|admin" user={user}>{children}</DashboardShell>
@@ -356,24 +366,25 @@ export default function DashboardShell({ role, user, children }) {
   const initialsText = initials(user?.name || 'FB');
   const notifCount = Math.max(unread, badges.notifications || 0);
   const homeHref = `/${role}`;
+  const identity = ROLE_IDENTITY[role] || ROLE_IDENTITY.admin;
 
   return (
     <div ref={shellRef} className="min-h-screen bg-canvas">
       {/* Mobile overlay */}
       {mobileOpen ? (
-        <div className="animate-backdrop fixed inset-0 z-40 bg-ink/50 backdrop-blur-[2px] lg:hidden" onClick={() => setMobileOpen(false)} aria-hidden="true" />
+        <div className="animate-backdrop fixed inset-0 z-40 bg-black/70 backdrop-blur-[2px] lg:hidden" onClick={() => setMobileOpen(false)} aria-hidden="true" />
       ) : null}
 
       {/* Sidebar — deep forest */}
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-50 flex w-[280px] max-w-[86vw] flex-col overflow-hidden bg-gradient-to-b from-forest-900 via-forest to-forest-800 text-white shadow-pop transition-transform duration-300 lg:translate-x-0 lg:shadow-none',
+          'fixed inset-y-0 left-0 z-50 flex w-[280px] max-w-[86vw] flex-col overflow-hidden border-r border-line bg-graphite text-ivory shadow-pop transition-transform duration-300 lg:translate-x-0 lg:shadow-none',
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         )}
         aria-label="Dashboard navigation"
       >
-        <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-fresh/20 blur-3xl" aria-hidden="true" />
-        <div className="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-emerald/25 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-gold/[0.07] blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-emeralddeep/[0.12] blur-3xl" aria-hidden="true" />
 
         <div className="relative flex h-16 shrink-0 items-center justify-between border-b border-white/10 px-5">
           <Logo href={homeHref} variant="light" />
@@ -388,9 +399,9 @@ export default function DashboardShell({ role, user, children }) {
         </div>
 
         <div className="relative px-5 pb-1 pt-4">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-mint">
-            <span className="h-1.5 w-1.5 rounded-full bg-fresh" aria-hidden="true" />
-            {ROLE_LABEL[role]} Portal
+          <span className={cn('inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider', identity.chip)}>
+            <span className={cn('h-1.5 w-1.5 rounded-full', identity.dot)} aria-hidden="true" />
+            {ROLE_LABEL[role]} · {identity.tagline}
           </span>
         </div>
 
@@ -412,14 +423,14 @@ export default function DashboardShell({ role, user, children }) {
                     >
                       <Icon
                         icon={item.icon}
-                        className={cn('h-4 w-4 shrink-0 transition', active ? 'text-emerald' : 'text-white/50 group-hover:text-mint')}
+                        className={cn('h-4 w-4 shrink-0 transition', active ? identity.accent : 'text-cream/45 group-hover:text-cream')}
                       />
                       <span className="min-w-0 flex-1 truncate">{item.label}</span>
                       {count > 0 ? (
                         <span
                           className={cn(
                             'num inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full px-1.5 text-[11px] font-bold',
-                            active ? 'bg-forest text-white' : 'bg-fresh text-white'
+                            active ? 'bg-gold text-obsidian' : 'bg-charcoal text-gold ring-1 ring-gold/40'
                           )}
                         >
                           {count > 99 ? '99+' : count}
@@ -435,7 +446,7 @@ export default function DashboardShell({ role, user, children }) {
 
         <div className="relative border-t border-white/10 p-3">
           <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.07] px-3 py-2.5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-mint text-sm font-bold text-forest">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/35 bg-charcoal text-sm font-bold text-gold">
               {initialsText}
             </span>
             <div className="min-w-0 flex-1">
@@ -466,11 +477,11 @@ export default function DashboardShell({ role, user, children }) {
 
       {/* Main column */}
       <div className="flex min-h-screen min-w-0 flex-col lg:pl-[280px]">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-2.5 border-b border-line bg-white/90 px-4 backdrop-blur-xl sm:gap-3 sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-2.5 border-b border-line bg-obsidian/92 px-4 backdrop-blur-xl sm:gap-3 sm:px-6">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-white text-ink transition hover:border-emerald/40 hover:text-forest lg:hidden"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-graphite text-ink transition hover:border-emerald/40 hover:text-softemerald lg:hidden"
             aria-label="Open navigation"
           >
             <Icon icon={faBars} className="h-[18px] w-[18px]" />
@@ -478,7 +489,7 @@ export default function DashboardShell({ role, user, children }) {
 
           <div className="min-w-0 flex-1">
             <nav aria-label="Breadcrumb" className="hidden items-center gap-1.5 text-[11px] font-medium text-muted sm:flex">
-              <Link href={homeHref} className="inline-flex items-center gap-1 transition hover:text-forest">
+              <Link href={homeHref} className="inline-flex items-center gap-1 transition hover:text-softemerald">
                 <Icon icon={faHouse} className="h-3 w-3" />
                 {ROLE_LABEL[role]}
               </Link>
@@ -498,7 +509,7 @@ export default function DashboardShell({ role, user, children }) {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={role === 'welfare' ? 'Search food…' : role === 'volunteer' ? 'Search tasks…' : 'Search donations…'}
-              className="h-10 w-52 rounded-xl border border-line bg-canvas/70 pl-9 pr-3 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-emerald focus:bg-white focus:ring-4 focus:ring-emerald/10 xl:w-64"
+              className="h-10 w-52 rounded-xl border border-line bg-canvas/70 pl-9 pr-3 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-emerald focus:bg-charcoal focus:ring-4 focus:ring-emerald/10 xl:w-64"
               aria-label="Search"
             />
           </form>
@@ -509,29 +520,29 @@ export default function DashboardShell({ role, user, children }) {
               type="button"
               onClick={openNotifications}
               className={cn(
-                'relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-white text-ink transition hover:border-emerald/40 hover:text-forest',
-                notifOpen && 'border-emerald/50 bg-emerald-50 text-forest'
+                'relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-graphite text-ink transition hover:border-emerald/40 hover:text-softemerald',
+                notifOpen && 'border-emerald/50 bg-emerald-50 text-softemerald'
               )}
               aria-label={`Notifications${notifCount ? `, ${notifCount} unread` : ''}`}
               aria-expanded={notifOpen}
             >
               <Icon icon={faBell} className="h-[18px] w-[18px]" />
               {notifCount > 0 ? (
-                <span className="num absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold text-white ring-2 ring-white">
+                <span className="num absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold text-white ring-2 ring-obsidian">
                   {notifCount > 9 ? '9+' : notifCount}
                 </span>
               ) : null}
             </button>
 
             {notifOpen ? (
-              <div className="absolute right-0 top-12 z-50 w-[min(360px,calc(100vw-2rem))] animate-pop overflow-hidden rounded-2xl border border-line bg-white shadow-pop">
+              <div className="absolute right-0 top-12 z-50 w-[min(360px,calc(100vw-2rem))] animate-pop overflow-hidden rounded-2xl border border-line bg-graphite shadow-pop">
                 <div className="flex items-center justify-between border-b border-line px-4 py-3">
                   <p className="font-display text-sm font-bold text-ink">Notifications</p>
                   <button
                     type="button"
                     onClick={markAllRead}
                     disabled={!unread || markingAll}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-emerald transition hover:text-forest disabled:opacity-40"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-emerald transition hover:text-softemerald disabled:opacity-40"
                   >
                     <Icon icon={faCheckDouble} className="h-3.5 w-3.5" />
                     {markingAll ? 'Updating…' : 'Mark all read'}
@@ -547,13 +558,13 @@ export default function DashboardShell({ role, user, children }) {
                   ) : notifError ? (
                     <div className="px-4 py-8 text-center">
                       <p className="text-sm font-medium text-danger">{notifError}</p>
-                      <button type="button" onClick={loadNotifications} className="mt-2 text-xs font-semibold text-emerald hover:text-forest">
+                      <button type="button" onClick={loadNotifications} className="mt-2 text-xs font-semibold text-emerald hover:text-softemerald">
                         Try again
                       </button>
                     </div>
                   ) : notifications.length === 0 ? (
                     <div className="px-4 py-10 text-center">
-                      <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-mint text-forest">
+                      <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-mint text-softemerald">
                         <Icon icon={faBell} className="h-5 w-5" />
                       </span>
                       <p className="mt-3 text-sm font-semibold text-ink">No notifications yet</p>
@@ -585,7 +596,7 @@ export default function DashboardShell({ role, user, children }) {
                 <Link
                   href={`/${role}/notifications`}
                   onClick={() => setNotifOpen(false)}
-                  className="block border-t border-line bg-canvas/60 px-4 py-3 text-center text-[13px] font-semibold text-forest transition hover:bg-mint/60"
+                  className="block border-t border-line bg-canvas/60 px-4 py-3 text-center text-[13px] font-semibold text-softemerald transition hover:bg-mint/60"
                 >
                   View all notifications
                 </Link>
@@ -601,30 +612,30 @@ export default function DashboardShell({ role, user, children }) {
                 setProfileOpen((v) => !v);
                 setNotifOpen(false);
               }}
-              className="inline-flex items-center gap-2 rounded-xl border border-line bg-white py-1.5 pl-1.5 pr-2.5 transition hover:border-emerald/40"
+              className="inline-flex items-center gap-2 rounded-xl border border-line bg-graphite py-1.5 pl-1.5 pr-2.5 transition hover:border-emerald/40"
               aria-label="Account menu"
               aria-expanded={profileOpen}
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-mint text-xs font-bold text-forest">{initialsText}</span>
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-mint text-xs font-bold text-softemerald">{initialsText}</span>
               <span className="hidden max-w-[120px] truncate text-sm font-semibold text-ink sm:inline">{user?.name?.split(' ')[0]}</span>
               <Icon icon={faChevronDown} className="h-3.5 w-3.5 text-muted" />
             </button>
 
             {profileOpen ? (
-              <div className="absolute right-0 top-12 z-50 w-64 max-w-[calc(100vw-2rem)] animate-pop overflow-hidden rounded-2xl border border-line bg-white shadow-pop">
+              <div className="absolute right-0 top-12 z-50 w-64 max-w-[calc(100vw-2rem)] animate-pop overflow-hidden rounded-2xl border border-line bg-graphite shadow-pop">
                 <div className="border-b border-line bg-soft/60 px-4 py-3">
                   <p className="truncate text-sm font-bold text-ink">{user?.name}</p>
                   <p className="truncate text-xs text-muted">{user?.email}</p>
-                  <p className="mt-1.5 inline-flex rounded-full bg-mint px-2 py-0.5 text-[11px] font-bold text-forest">{ROLE_LABEL[role]}</p>
+                  <p className="mt-1.5 inline-flex rounded-full bg-mint px-2 py-0.5 text-[11px] font-bold text-softemerald">{ROLE_LABEL[role]}</p>
                   {user?.emailVerified === false ? (
-                    <p className="mt-1.5 rounded-md bg-[#FDF4DF] px-2 py-1 text-[11px] font-medium text-[#8A5A00]">Email not verified yet</p>
+                    <p className="mt-1.5 rounded-md bg-[#332B1C] px-2 py-1 text-[11px] font-medium text-[#D9B878]">Email not verified yet</p>
                   ) : null}
                 </div>
                 <div className="p-1.5">
                   <Link
                     href={PROFILE_LINK[role] || '#'}
                     onClick={() => setProfileOpen(false)}
-                    className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold text-forest transition hover:bg-mint/60"
+                    className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold text-softemerald transition hover:bg-mint/60"
                   >
                     <Icon icon={faUserPen} className="h-4 w-4 text-emerald" />
                     Edit Profile
@@ -654,7 +665,7 @@ export default function DashboardShell({ role, user, children }) {
                     type="button"
                     onClick={signOut}
                     disabled={signingOut}
-                    className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-medium text-danger transition hover:bg-[#FDECEC] disabled:opacity-50"
+                    className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-medium text-danger transition hover:bg-[#3A2622] disabled:opacity-50"
                   >
                     <Icon icon={faRightFromBracket} className="h-4 w-4" />
                     {signingOut ? 'Signing out…' : 'Sign out'}
@@ -667,13 +678,13 @@ export default function DashboardShell({ role, user, children }) {
 
         <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
           {announcement && !announcementHidden ? (
-            <div className="mx-auto mb-5 flex w-full max-w-[1320px] items-start gap-3 rounded-2xl border border-emerald-100 bg-mint/70 px-4 py-3 text-sm text-forest">
+            <div className="mx-auto mb-5 flex w-full max-w-[1320px] items-start gap-3 rounded-2xl border border-emerald-100 bg-mint/70 px-4 py-3 text-sm text-softemerald">
               <Icon icon={faBullhorn} className="mt-0.5 h-4 w-4 shrink-0" />
               <p className="min-w-0 flex-1 leading-relaxed">{announcement}</p>
               <button
                 type="button"
                 onClick={() => setAnnouncementHidden(true)}
-                className="shrink-0 rounded-md p-1 transition hover:bg-white/60"
+                className="shrink-0 rounded-md p-1 transition hover:bg-charcoal/60"
                 aria-label="Dismiss announcement"
               >
                 <Icon icon={faXmark} className="h-4 w-4" />

@@ -127,11 +127,11 @@ export default function VerifyEmailPanel({ token = '' }) {
             <div className="mt-6 border-t border-line pt-6">
               <h2 className="font-display text-[16px] font-extrabold text-ink">Send a new verification link</h2>
               {resendResult ? (
-                <div className="mt-3 rounded-2xl border border-emerald-100 bg-emerald-50 px-4 py-3 text-sm font-medium text-forest" role="status">
+                <div className="mt-3 rounded-2xl border border-emerald-100 bg-emerald-50 px-4 py-3 text-sm font-medium text-softemerald" role="status">
                   <p>{resendResult.message}</p>
                   {resendResult.verifyUrl ? (
                     <>
-                      <p className="mt-2 text-[13px] font-semibold text-[#7a5200]">
+                      <p className="mt-2 text-[13px] font-semibold text-[#D9B878]">
                         Development mode: email delivery is not configured. Use this link directly:
                       </p>
                       <a href={resendResult.verifyUrl} className="link mt-1 inline-block break-all text-sm">

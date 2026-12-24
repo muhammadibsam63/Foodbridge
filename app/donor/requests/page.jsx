@@ -152,7 +152,7 @@ export default function IncomingRequestsPage() {
                           <FoodImage src={r.donation.imageUrl || categoryImage(r.donation.category)} alt={r.donation.title} sizes="40px" />
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm font-semibold text-ink group-hover:text-forest">{r.donation.title}</span>
+                          <span className="block truncate text-sm font-semibold text-ink group-hover:text-softemerald">{r.donation.title}</span>
                           <span className="block text-xs text-muted">
                             {formatQuantity(r.donation.quantity, unitLabel(r.donation.quantityUnit))} listed
                           </span>
@@ -162,7 +162,7 @@ export default function IncomingRequestsPage() {
                     ) : null}
 
                     <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-                      <span className="inline-flex items-center gap-1.5 rounded-xl bg-mint px-3 py-1.5 font-semibold text-forest">
+                      <span className="inline-flex items-center gap-1.5 rounded-xl bg-mint px-3 py-1.5 font-semibold text-softemerald">
                         <Icon icon={faBoxOpen} className="h-3.5 w-3.5" />
                         Wants {formatQuantity(r.requestedQuantity, unitLabel(r.donation?.quantityUnit || ''))}
                       </span>
@@ -277,7 +277,7 @@ export default function IncomingRequestsPage() {
           hint={`${note.length} / 300 characters`}
         />
         {dialog?.action === 'approve' ? (
-          <p className="mt-3 rounded-2xl border border-emerald-100 bg-mint/60 px-4 py-3 text-[13px] leading-relaxed text-forest">
+          <p className="mt-3 rounded-2xl border border-emerald-100 bg-mint/60 px-4 py-3 text-[13px] leading-relaxed text-softemerald">
             Next step: open{' '}
             <Link href="/donor/pickups" className="font-semibold underline underline-offset-2">
               Pickup Status

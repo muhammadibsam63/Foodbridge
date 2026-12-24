@@ -40,7 +40,7 @@ function Timeline({ request }) {
       {steps.map((step, index) => (
         <li key={step.label} className="relative flex items-start gap-3 pb-4 last:pb-0">
           {index < steps.length - 1 ? <span className="absolute left-[5px] top-4 h-[calc(100%-12px)] w-px bg-line" aria-hidden="true" /> : null}
-          <span className={`relative mt-1 h-[11px] w-[11px] shrink-0 rounded-full border-2 border-white shadow-soft ring-1 ${step.done ? 'bg-fresh ring-emerald-100' : 'bg-line ring-line'}`} aria-hidden="true" />
+          <span className={`relative mt-1 h-[11px] w-[11px] shrink-0 rounded-full border-2 border-charcoal shadow-soft ring-1 ${step.done ? 'bg-fresh ring-emerald-100' : 'bg-line ring-line'}`} aria-hidden="true" />
           <div className="min-w-0">
             <p className={`text-[13px] font-semibold ${step.done ? 'text-ink' : 'text-muted'}`}>{step.label}</p>
             <p className="text-xs text-muted">{step.at ? `${formatShortDateTime(step.at)} (${relativeTime(step.at)})` : 'Not yet'}</p>
@@ -147,7 +147,7 @@ export default function AdminRequestsPage() {
                       <p>Sent {relativeTime(r.createdAt)}</p>
                       {r.respondedAt ? <p className="mt-0.5">Answered {formatShortDateTime(r.respondedAt)}</p> : null}
                       {r.pickedUpAt ? <p className="mt-0.5">Picked up {formatShortDateTime(r.pickedUpAt)}</p> : null}
-                      {r.completedAt ? <p className="mt-0.5 font-medium text-forest">Completed {formatShortDateTime(r.completedAt)}</p> : null}
+                      {r.completedAt ? <p className="mt-0.5 font-medium text-softemerald">Completed {formatShortDateTime(r.completedAt)}</p> : null}
                     </td>
                     <td className="table-td text-right">
                       <Button size="sm" variant="outline" onClick={() => setDetail(r)}>

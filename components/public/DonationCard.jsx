@@ -4,7 +4,6 @@ import {
   faBox,
   faCircleCheck,
   faClock,
-  faHourglassHalf,
   faLocationDot,
   faSnowflake,
   faStore,
@@ -13,13 +12,11 @@ import Icon from '@/components/ui/Icon';
 import Badge, { StatusBadge } from '@/components/ui/Badge';
 import FoodImage from '@/components/ui/FoodImage';
 import { categoryImage, categoryLabel, STORAGE_MAP, unitLabel } from '@/lib/constants';
-import { formatQuantity, formatShortDateTime, relativeTime, timeUntil } from '@/utils/format';
-import { cn } from '@/utils/cn';
+import { formatQuantity, formatShortDateTime, relativeTime } from '@/utils/format';
+import ExpiryChip from './ExpiryChip';
 
 export default function DonationCard({ donation, href, showStatus = true }) {
   const image = donation.imageUrl || categoryImage(donation.category);
-  const deadline = new Date(donation.pickupWindowEnd).getTime();
-  const closingSoon = deadline - Date.now() < 3 * 3600 * 1000 && deadline > Date.now();
   const storage = STORAGE_MAP[donation.storageConditions]?.split(' (')[0];
   const donorLabel = donation.donorName || (donation.donorType ? `${donation.donorType} donor` : 'Registered donor');
 
@@ -41,7 +38,7 @@ export default function DonationCard({ donation, href, showStatus = true }) {
             {categoryLabel(donation.category)}
           </Badge>
           {donation.descriptionAiGenerated ? (
-            <Badge tone="slate" className="border-white/40 bg-white/90 text-forest backdrop-blur">
+            <Badge tone="slate" className="border-white/40 bg-graphite/90 text-softemerald backdrop-blur">
               AI-assisted
             </Badge>
           ) : null}
@@ -52,22 +49,21 @@ export default function DonationCard({ donation, href, showStatus = true }) {
           </div>
         ) : null}
         <div className="absolute bottom-3 left-3">
-          <span
-            className={cn(
-              'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold shadow-soft backdrop-blur',
-              closingSoon ? 'bg-[#FDF4DF]/95 text-[#8A5A00]' : 'bg-white/95 text-forest'
-            )}
-          >
-            <Icon icon={closingSoon ? faHourglassHalf : faClock} className="h-3 w-3" />
-            {donation.status === 'completed' ? 'Pickup completed' : timeUntil(donation.pickupWindowEnd)}
-          </span>
+          {donation.status === 'completed' ? (
+            <span className="badge border-emeralddeep/50 bg-[#223128]/95 text-[#9DBFA9] backdrop-blur">
+              <Icon icon={faCircleCheck} className="h-3 w-3" />
+              Pickup completed
+            </span>
+          ) : (
+            <ExpiryChip endsAt={donation.expiryAt || donation.pickupWindowEnd} className="shadow-soft backdrop-blur" />
+          )}
         </div>
       </div>
 
       <div className="flex flex-1 flex-col p-5">
         <h3 className="font-display text-lg font-extrabold leading-snug text-ink">
           {href ? (
-            <Link href={href} className="transition hover:text-forest">
+            <Link href={href} className="transition hover:text-gold">
               {title}
             </Link>
           ) : (
@@ -77,7 +73,7 @@ export default function DonationCard({ donation, href, showStatus = true }) {
         <p className="mt-1.5 line-clamp-2 min-h-[40px] text-sm leading-relaxed text-muted">{donation.description}</p>
 
         <dl className="mt-4 grid grid-cols-2 gap-2 text-[13px]">
-          <div className="rounded-xl bg-soft px-3 py-2.5">
+          <div className="rounded-xl border border-line bg-charcoal/60 px-3 py-2.5">
             <dt className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted">
               <Icon icon={faBox} className="h-3 w-3 text-emerald" />
               Quantity
@@ -86,7 +82,7 @@ export default function DonationCard({ donation, href, showStatus = true }) {
               {formatQuantity(donation.quantity, unitLabel(donation.quantityUnit))}
             </dd>
           </div>
-          <div className="rounded-xl bg-soft px-3 py-2.5">
+          <div className="rounded-xl border border-line bg-charcoal/60 px-3 py-2.5">
             <dt className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted">
               <Icon icon={faLocationDot} className="h-3 w-3 text-emerald" />
               Pickup area
@@ -111,7 +107,7 @@ export default function DonationCard({ donation, href, showStatus = true }) {
 
         <div className="mt-auto pt-5">
           <div className="flex items-center gap-2.5 border-t border-line pt-4">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-mint text-forest">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-gold/25 bg-charcoal text-gold">
               <Icon icon={faStore} className="h-4 w-4" />
             </span>
             <div className="min-w-0 flex-1">
@@ -126,7 +122,7 @@ export default function DonationCard({ donation, href, showStatus = true }) {
             {href ? (
               <Link
                 href={href}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-mint px-3.5 py-2.5 text-[13px] font-bold text-forest transition hover:bg-forest hover:text-white active:scale-[0.97]"
+                className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-gold/35 bg-charcoal px-3.5 py-2.5 text-[13px] font-bold text-gold transition hover:bg-gold hover:text-obsidian active:scale-[0.97]"
                 aria-label={`View details of ${donation.title}`}
               >
                 View Details

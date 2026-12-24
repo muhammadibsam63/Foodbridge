@@ -18,7 +18,7 @@ export default async function NewDonationPage() {
 
   return (
     <div>
-      <Link href="/donor/donations" className="group mb-4 inline-flex min-h-10 items-center gap-1.5 rounded-lg text-sm font-semibold text-emerald transition hover:text-forest">
+      <Link href="/donor/donations" className="group mb-4 inline-flex min-h-10 items-center gap-1.5 rounded-lg text-sm font-semibold text-emerald transition hover:text-softemerald">
         <Icon icon={faArrowLeft} className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
         Back to my donations
       </Link>

@@ -1,5 +1,17 @@
 import mongoose from 'mongoose';
-import { CATEGORY_VALUES, DONATION_STATUSES, STORAGE_VALUES, UNIT_VALUES } from '../lib/constants.js';
+import { ALLERGENS, CATEGORY_VALUES, DONATION_STATUSES, PACKAGING_VALUES, STORAGE_VALUES, UNIT_VALUES } from '../lib/constants.js';
+
+const statusHistorySchema = new mongoose.Schema(
+  {
+    from: { type: String, trim: true, maxlength: 40, default: null },
+    to: { type: String, trim: true, maxlength: 40, required: true },
+    at: { type: Date, default: Date.now },
+    actor: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
+    actorRole: { type: String, trim: true, maxlength: 20, default: 'system' },
+    note: { type: String, trim: true, maxlength: 300, default: '' },
+  },
+  { _id: false }
+);
 
 const donationSchema = new mongoose.Schema(
   {
@@ -26,6 +38,19 @@ const donationSchema = new mongoose.Schema(
       coordinates: { type: [Number], default: undefined },
     },
     specialInstructions: { type: String, trim: true, maxlength: 500, default: '' },
+    // Food-safety declaration (2.0, all optional; legacy rows default empty).
+    allergens: { type: [{ type: String, enum: ALLERGENS }], default: [] },
+    packaging: { type: String, enum: [...PACKAGING_VALUES, ''], default: '' },
+    // Alias-friendly prepared time; preparationAt remains the required field.
+    preparedAt: { type: Date, default: null },
+    handlingInstructions: { type: String, trim: true, maxlength: 500, default: '' },
+    qualityNotes: { type: String, trim: true, maxlength: 500, default: '' },
+    distributedCount: { type: Number, default: null },
+    // Append-only lifecycle audit (backward compatible: legacy rows have []).
+    statusHistory: { type: [statusHistorySchema], default: [] },
+    disputedAt: { type: Date, default: null },
+    disputeReason: { type: String, trim: true, maxlength: 500, default: '' },
+    disputedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
     safetyAcknowledged: { type: Boolean, required: true, validate: (v) => v === true },
     status: { type: String, enum: DONATION_STATUSES, default: 'available', index: true },
     acceptedRequest: { type: mongoose.Schema.Types.ObjectId, ref: 'DonationRequest', default: null },

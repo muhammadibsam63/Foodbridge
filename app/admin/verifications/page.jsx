@@ -283,7 +283,7 @@ export default function AdminVerificationsPage() {
       >
         {review ? (
           <div className="space-y-5">
-            <div className="rounded-2xl border border-line bg-white p-4">
+            <div className="rounded-2xl border border-line bg-graphite p-4">
               <OrgDetails org={review.org} />
             </div>
             <DialogError message={dialogError} />

@@ -33,6 +33,11 @@ export async function POST(req) {
     const buffer = Buffer.from(await file.arrayBuffer());
     const signature = SIGNATURES.find((s) => s.test(buffer));
     if (!signature) return fail('Only JPEG, PNG or WebP images are allowed.', 415);
+    // Declared MIME must agree with the magic bytes when the browser sends one.
+    const declared = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp' }[signature.ext];
+    if (file.type && file.type !== declared && !(signature.ext === 'jpg' && file.type === 'image/jpg')) {
+      return fail('The image type does not match the file contents.', 415);
+    }
 
     if (isCloudinaryConfigured()) {
       const result = await uploadToCloudinary(buffer, 'foodbridge/donations');

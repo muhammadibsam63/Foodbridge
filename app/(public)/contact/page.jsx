@@ -85,7 +85,7 @@ export default async function ContactPage() {
                     <div className="min-w-0 pt-0.5">
                       <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">{item.label}</p>
                       {item.href ? (
-                        <a href={item.href} className="mt-0.5 block break-words text-sm font-bold text-ink transition hover:text-forest">
+                        <a href={item.href} className="mt-0.5 block break-words text-sm font-bold text-ink transition hover:text-softemerald">
                           {item.value}
                         </a>
                       ) : (
@@ -127,9 +127,9 @@ export default async function ContactPage() {
               </p>
             </Reveal>
 
-            <Reveal delay={0.15} className="rounded-3xl border border-[#F6E3B4] bg-[#FDF8EA] p-5 text-sm leading-relaxed text-[#7a5200] sm:p-6">
+            <Reveal delay={0.15} className="rounded-3xl border border-[#5A4A2A] bg-[#2E2A1E] p-5 text-sm leading-relaxed text-[#D9B878] sm:p-6">
               <p className="flex items-start gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#8A5A00] shadow-soft">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-graphite text-[#D9B878] shadow-soft">
                   <Icon icon={faTriangleExclamation} className="h-4 w-4" />
                 </span>
                 <span>
@@ -140,7 +140,7 @@ export default async function ContactPage() {
               </p>
             </Reveal>
 
-            <Reveal delay={0.2} className="flex items-start gap-3 rounded-3xl border border-emerald-100 bg-mint/70 p-5 text-sm leading-relaxed text-forest sm:p-6">
+            <Reveal delay={0.2} className="flex items-start gap-3 rounded-3xl border border-emerald-100 bg-mint/70 p-5 text-sm leading-relaxed text-softemerald sm:p-6">
               <Icon icon={faShieldHalved} className="mt-0.5 h-5 w-5 shrink-0 text-emerald" />
               <p>
                 <strong className="font-extrabold">Organization verification pending?</strong> Include your organization

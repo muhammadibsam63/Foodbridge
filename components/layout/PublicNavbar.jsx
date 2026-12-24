@@ -29,6 +29,7 @@ const LINKS = [
   { href: '/how-it-works', label: 'How It Works', icon: faListCheck },
   { href: '/available-food', label: 'Available Food', icon: faUtensils },
   { href: '/impact', label: 'Impact', icon: faChartLine },
+  { href: '/transparency', label: 'Transparency', icon: faShieldHalved },
   { href: '/contact', label: 'Contact', icon: faEnvelope },
 ];
 
@@ -85,8 +86,8 @@ export default function PublicNavbar() {
       className={cn(
         'sticky top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300',
         solid
-          ? 'border-b border-line/90 bg-white/90 shadow-[0_10px_36px_-18px_rgba(7,92,66,0.35)] backdrop-blur-xl'
-          : 'border-b border-transparent bg-canvas/70 backdrop-blur-md'
+          ? 'border-b border-line bg-obsidian/92 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.9)] backdrop-blur-xl'
+          : 'border-b border-transparent bg-obsidian/60 backdrop-blur-md'
       )}
     >
       <div
@@ -120,8 +121,8 @@ export default function PublicNavbar() {
             </span>
           ) : user ? (
             <>
-              <span className="hidden items-center gap-2 rounded-full border border-line bg-soft py-1 pl-1 pr-3 text-xs font-semibold text-forest xl:inline-flex">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-forest text-[11px] font-bold text-white">
+              <span className="hidden items-center gap-2 rounded-full border border-line bg-charcoal py-1 pl-1 pr-3 text-xs font-semibold text-cream xl:inline-flex">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gold text-[11px] font-bold text-obsidian">
                   {(user.name || ROLE_LABEL[user.role] || 'F').trim().charAt(0).toUpperCase()}
                 </span>
                 {ROLE_LABEL[user.role] || 'Signed in'}
@@ -150,7 +151,7 @@ export default function PublicNavbar() {
           type="button"
           className={cn(
             'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border text-ink transition active:scale-95 lg:hidden',
-            open ? 'border-forest bg-forest text-white' : 'border-line bg-white hover:border-emerald/40 hover:text-forest'
+            open ? 'border-gold bg-gold text-obsidian' : 'border-line bg-graphite text-ivory hover:border-gold/50 hover:text-gold'
           )}
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? 'Close menu' : 'Open menu'}
@@ -176,7 +177,7 @@ export default function PublicNavbar() {
         <div className="overflow-hidden">
           <div className="container-x pb-5 pt-1">
             <nav
-              className="overflow-hidden rounded-3xl border border-line bg-white p-2.5 shadow-pop"
+              className="overflow-hidden rounded-3xl border border-line bg-graphite p-2.5 shadow-pop"
               aria-label="Mobile navigation"
             >
               <ul className="grid gap-1">
@@ -195,13 +196,13 @@ export default function PublicNavbar() {
                         aria-current={active ? 'page' : undefined}
                         className={cn(
                           'group flex items-center gap-3 rounded-2xl px-3 py-3 text-[15px] font-semibold transition active:scale-[0.99]',
-                          active ? 'bg-mint text-forest' : 'text-ink hover:bg-soft'
+                          active ? 'bg-charcoal text-gold' : 'text-cream hover:bg-charcoal'
                         )}
                       >
                         <span
                           className={cn(
                             'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition',
-                            active ? 'bg-forest text-white' : 'bg-soft text-forest group-hover:bg-mint'
+                            active ? 'bg-gold text-obsidian' : 'bg-charcoal text-gold'
                           )}
                         >
                           <Icon icon={link.icon} className="h-4 w-4" />

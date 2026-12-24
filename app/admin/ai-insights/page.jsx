@@ -16,6 +16,7 @@ import { useFetch } from '@/hooks/useFetch';
 import { apiFetch } from '@/utils/api';
 import { relativeTime } from '@/utils/format';
 import PageHeader from '@/components/dashboard/PageHeader';
+import { AiUsagePanel } from '@/components/dashboard/AdminOpsPanels';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
 import { PageLoader } from '@/components/ui/Skeleton';
@@ -23,9 +24,9 @@ import { useToast } from '@/components/ui/Toast';
 import { ErrorCard } from '../_shared';
 
 function FactBox({ label, value, hint, tone = 'mint' }) {
-  const tones = { mint: 'bg-mint text-forest', amber: 'bg-[#FDF4DF] text-[#8A5A00]', white: 'bg-canvas text-forest', forest: 'bg-forest text-white' };
+  const tones = { mint: 'bg-mint text-softemerald', amber: 'bg-[#332B1C] text-[#D9B878]', white: 'bg-canvas text-softemerald', forest: 'bg-forest text-white' };
   return (
-    <div className="rounded-2xl border border-line bg-white p-4 transition hover:border-emerald/30 hover:shadow-lift">
+    <div className="rounded-2xl border border-line bg-graphite p-4 transition hover:border-emerald/30 hover:shadow-lift">
       <p className="text-xs font-medium text-muted">{label}</p>
       <p className="num mt-1.5 font-display text-2xl font-extrabold leading-none text-ink">
         <span className={`inline-flex min-w-9 items-center justify-center rounded-lg px-1.5 py-0.5 ${tones[tone] || tones.mint}`}>{value}</span>
@@ -37,7 +38,7 @@ function FactBox({ label, value, hint, tone = 'mint' }) {
 
 function InsightList({ title, items, icon, tone = 'mint' }) {
   if (!items?.length) return null;
-  const tones = { mint: 'bg-mint text-forest', amber: 'bg-[#FDF4DF] text-[#8A5A00]', forest: 'bg-forest text-white', white: 'bg-canvas text-forest' };
+  const tones = { mint: 'bg-mint text-softemerald', amber: 'bg-[#332B1C] text-[#D9B878]', forest: 'bg-forest text-white', white: 'bg-canvas text-softemerald' };
   return (
     <section className="card card-hover p-5 sm:p-6">
       <h3 className="flex items-center gap-2.5 font-display text-[16px] font-bold text-ink">
@@ -123,15 +124,15 @@ export default function AdminAiInsightsPage() {
       </PageHeader>
 
       {!aiConfigured ? (
-        <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-[#F6E3B4] bg-[#FDF8EA] p-5 sm:flex-row sm:items-start">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#8A5A00]">
+        <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] p-5 sm:flex-row sm:items-start">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-graphite text-[#D9B878]">
             <Icon icon={faTriangleExclamation} className="h-5 w-5" />
           </span>
           <div>
-            <h2 className="text-[15px] font-bold text-[#6f4a00]">AI is not configured on this server</h2>
-            <p className="mt-1 text-sm leading-relaxed text-[#7a5200]">
-              Set <code className="rounded bg-white/70 px-1.5 py-0.5 font-mono text-xs">OPENROUTER_API_KEY</code> (or{' '}
-              <code className="rounded bg-white/70 px-1.5 py-0.5 font-mono text-xs">GEMINI_API_KEY</code>) in your environment
+            <h2 className="text-[15px] font-bold text-[#D9B878]">AI is not configured on this server</h2>
+            <p className="mt-1 text-sm leading-relaxed text-[#D9B878]">
+              Set <code className="rounded bg-graphite/70 px-1.5 py-0.5 font-mono text-xs">OPENROUTER_API_KEY</code> (or{' '}
+              <code className="rounded bg-graphite/70 px-1.5 py-0.5 font-mono text-xs">GEMINI_API_KEY</code>) in your environment
               and restart the server to enable AI insight generation. The verified platform facts below are always
               available because they come straight from the database.
             </p>
@@ -140,7 +141,7 @@ export default function AdminAiInsightsPage() {
       ) : null}
 
       {genError && aiConfigured ? (
-        <p className="mb-6 flex items-start gap-2 rounded-xl border border-[#F7CCCC] bg-[#FDECEC] px-4 py-3 text-sm text-[#B42E2E]" role="alert">
+        <p className="mb-6 flex items-start gap-2 rounded-xl border border-[#5A3A34] bg-[#3A2622] px-4 py-3 text-sm text-[#D89A91]" role="alert">
           <Icon icon={faTriangleExclamation} className="mt-0.5 h-4 w-4 shrink-0" /> {genError}
         </p>
       ) : null}
@@ -219,7 +220,7 @@ export default function AdminAiInsightsPage() {
       <div className="mt-6">
         {!insights ? (
           <section className="card p-8 text-center">
-            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-mint text-forest">
+            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-mint text-softemerald">
               <Icon icon={faWandMagicSparkles} className="h-6 w-6" />
             </span>
             <h2 className="mt-4 font-display text-lg font-bold text-ink">No AI analysis generated yet</h2>
@@ -238,13 +239,13 @@ export default function AdminAiInsightsPage() {
             <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-forest-900 via-forest to-emerald p-6 text-white sm:p-7">
               <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-fresh/25 blur-3xl" aria-hidden="true" />
               <div className="relative flex flex-wrap items-center justify-between gap-2">
-                <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-mint">
+                <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-cream">
                   <Icon icon={faWandMagicSparkles} className="h-3.5 w-3.5" /> AI analysis
                 </p>
-                {generatedAt ? <p className="text-xs text-mint/80">Generated {relativeTime(generatedAt)}</p> : null}
+                {generatedAt ? <p className="text-xs text-cream/80">Generated {relativeTime(generatedAt)}</p> : null}
               </div>
               <h2 className="relative mt-4 max-w-3xl font-display text-xl font-bold leading-snug sm:text-2xl">{insights.headline || 'Platform analysis'}</h2>
-              <p className="relative mt-3 text-[13px] leading-relaxed text-mint/85">
+              <p className="relative mt-3 text-[13px] leading-relaxed text-cream/85">
                 Based only on the verified facts shown above. Treat suggestions as ideas for review, not instructions.
               </p>
             </section>
@@ -257,7 +258,7 @@ export default function AdminAiInsightsPage() {
             </div>
             <InsightList title="Improvement suggestions" items={insights.suggestions} icon={faLightbulb} tone="forest" />
 
-            <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-white px-5 py-4 text-[13px] text-muted">
+            <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-graphite px-5 py-4 text-[13px] text-muted">
               <Icon icon={faCircleCheck} className="h-4 w-4 shrink-0 text-fresh" />
               <p>AI explains the data; the numbers were calculated by the platform. Refresh the facts anytime by reloading this page.</p>
               <Button variant="outline" size="sm" className="ml-auto" onClick={generate} loading={generating} disabled={!aiConfigured}>
@@ -267,6 +268,7 @@ export default function AdminAiInsightsPage() {
           </div>
         )}
       </div>
+      <AiUsagePanel className="mt-6" />
     </div>
   );
 }

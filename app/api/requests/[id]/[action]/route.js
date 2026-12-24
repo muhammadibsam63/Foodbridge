@@ -12,12 +12,18 @@ import { generatePickupCode, randomToken } from '@/lib/auth';
 import { notify, notifyMany } from '@/lib/notifications';
 import { logActivity } from '@/lib/activity';
 import { serialize } from '@/lib/serialize';
+import { statusHistoryEntry, transitionUpdate } from '@/lib/lifecycle';
+import { pickupSecretFields } from '@/lib/pickupSecurity';
+import VolunteerAssignment from '@/models/VolunteerAssignment';
 
 // If no pending requests remain on a donation that is marked "requested", make it available again.
-async function syncDonationRequestedStatus(donationId) {
+async function syncDonationRequestedStatus(donationId, actor = null) {
   const pending = await DonationRequest.countDocuments({ donation: donationId, status: 'pending' });
   if (pending === 0) {
-    await Donation.updateOne({ _id: donationId, status: 'requested' }, { $set: { status: 'available' } });
+    await Donation.updateOne(
+      { _id: donationId, status: 'requested' },
+      transitionUpdate('requested', 'available', actor, {}, 'No pending requests remain')
+    );
   }
 }
 
@@ -39,7 +45,7 @@ async function respondToRequest(req, user, request, donation) {
     );
     if (!updated) return fail('This request is no longer pending. Refresh the page to see its latest status.', 409);
 
-    await syncDonationRequestedStatus(donation._id);
+    await syncDonationRequestedStatus(donation._id, user);
     await notify(request.organization, {
       type: NOTIFICATION_TYPES.REQUEST_REJECTED,
       title: 'Request not accepted',
@@ -78,6 +84,7 @@ async function respondToRequest(req, user, request, donation) {
         acceptedAt: now,
         quantityRemaining: Math.max(0, donation.quantity - request.requestedQuantity),
       },
+      $push: { statusHistory: statusHistoryEntry(donation.status, 'accepted', user, 'Request accepted') },
     },
     { new: true }
   );
@@ -94,7 +101,7 @@ async function respondToRequest(req, user, request, donation) {
     // Roll the donation claim back only if it is still ours.
     await Donation.updateOne(
       { _id: donation._id, acceptedRequest: request._id, status: 'accepted' },
-      { $set: { status: 'requested', acceptedRequest: null, acceptedOrganization: null, acceptedAt: null, quantityRemaining: donation.quantity } }
+      transitionUpdate('accepted', 'requested', user, { acceptedRequest: null, acceptedOrganization: null, acceptedAt: null, quantityRemaining: donation.quantity }, 'Accept rolled back')
     );
     return fail('This request is no longer pending. Refresh the page to see its latest status.', 409);
   }
@@ -162,7 +169,7 @@ async function markReadyForPickup(req, user, request, donation) {
   if (donation.status === 'accepted') {
     const updated = await Donation.findOneAndUpdate(
       { _id: donation._id, status: 'accepted' },
-      { $set: { status: 'ready_for_pickup', readyAt: now } },
+      transitionUpdate('accepted', 'ready_for_pickup', user, { readyAt: now }, 'Marked ready for pickup'),
       { new: true }
     );
     if (!updated) {
@@ -189,6 +196,21 @@ async function markReadyForPickup(req, user, request, donation) {
   const code = generatePickupCode();
   const token = randomToken(20);
   const expiresAt = new Date(Math.min(graceEnd, now.getTime() + 48 * 3600 * 1000)); // never beyond pickup window + 12h grace
+  // Bind the code/token to the currently assigned volunteer, if any.
+  const assignment = await VolunteerAssignment.findOne({
+    request: request._id,
+    status: { $nin: ['cancelled', 'delivered'] },
+  })
+    .select('volunteer')
+    .lean();
+  const secretFields = pickupSecretFields({
+    code,
+    token,
+    donationId: donation._id,
+    requestId: request._id,
+    organizationId: request.organization,
+    volunteerId: assignment?.volunteer || null,
+  });
 
   let regenerated = false;
   if (existing) {
@@ -200,8 +222,7 @@ async function markReadyForPickup(req, user, request, donation) {
           donor: user.id,
           organization: request.organization,
           donation: donation._id,
-          code,
-          token,
+          ...secretFields,
           status: 'active',
           issuedAt: now,
           expiresAt,
@@ -220,8 +241,7 @@ async function markReadyForPickup(req, user, request, donation) {
       request: request._id,
       donor: user.id,
       organization: request.organization,
-      code,
-      token,
+      ...secretFields,
       status: 'active',
       issuedAt: now,
       expiresAt,
@@ -271,7 +291,7 @@ async function cancelRequest(req, user, request) {
   );
   if (!updated) return fail('This request is no longer pending. Refresh and try again.', 409);
 
-  await syncDonationRequestedStatus(request.donation);
+  await syncDonationRequestedStatus(request.donation, user);
   const donation = await Donation.findById(request.donation).select('title').lean();
   await notify(request.donor, {
     type: NOTIFICATION_TYPES.REQUEST_CANCELLED,
@@ -330,7 +350,7 @@ async function completeDistribution(req, user, request) {
 
   const updatedDonation = await Donation.findOneAndUpdate(
     { _id: donation._id, status: 'picked_up' },
-    { $set: { status: 'completed', completedAt: now } },
+    transitionUpdate('picked_up', 'completed', user, { completedAt: now }, 'Distribution recorded'),
     { new: true }
   );
   if (!updatedDonation) {

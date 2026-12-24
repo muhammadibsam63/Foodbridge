@@ -90,7 +90,7 @@ export default function AiAssistant() {
         onClick={() => setOpen((v) => !v)}
         className={cn(
           'fixed bottom-5 right-5 z-[70] inline-flex h-14 items-center gap-2.5 rounded-full px-4 text-white shadow-pop transition active:scale-95 sm:pr-5',
-          open ? 'bg-ink hover:bg-forest-900' : 'bg-forest hover:bg-forest-800'
+          open ? 'bg-charcoal text-ivory ring-1 ring-gold/50' : 'bg-gold text-obsidian hover:bg-gold-soft'
         )}
         aria-label={open ? 'Close FoodBridge AI assistant' : 'Open FoodBridge AI assistant'}
         aria-expanded={open}
@@ -108,9 +108,9 @@ export default function AiAssistant() {
           id="foodbridge-ai-assistant"
           role="dialog"
           aria-label="FoodBridge AI assistant"
-          className="fixed bottom-24 right-4 z-[75] flex h-[min(580px,calc(100dvh-7.5rem))] w-[min(400px,calc(100vw-2rem))] animate-pop flex-col overflow-hidden rounded-[26px] border border-line bg-white shadow-pop"
+          className="fixed bottom-24 right-4 z-[75] flex h-[min(580px,calc(100dvh-7.5rem))] w-[min(400px,calc(100vw-2rem))] animate-pop flex-col overflow-hidden rounded-[26px] border border-line bg-graphite shadow-pop"
         >
-          <div className="relative overflow-hidden bg-forest px-5 py-4 text-white">
+          <div className="relative overflow-hidden border-b border-line bg-charcoal px-5 py-4 text-ivory">
             <div className="pointer-events-none absolute -right-10 -top-14 h-32 w-32 rounded-full bg-emerald/50 blur-2xl" aria-hidden="true" />
             <div className="relative flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
@@ -119,7 +119,7 @@ export default function AiAssistant() {
                 </span>
                 <div className="min-w-0">
                   <p className="font-display text-[15px] font-extrabold leading-tight">FoodBridge AI Assistant</p>
-                  <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-mint/90">
+                  <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-cream/90">
                     <span className="h-1.5 w-1.5 rounded-full bg-fresh" aria-hidden="true" />
                     Answers about donations, pickups and accounts
                   </p>
@@ -138,7 +138,7 @@ export default function AiAssistant() {
 
           <div ref={scrollRef} className="scrollbar-thin min-h-0 flex-1 space-y-3.5 overflow-y-auto overscroll-contain bg-canvas/70 px-4 py-4">
             {!configured ? (
-              <div className="rounded-2xl border border-[#F6E3B4] bg-[#FDF4DF] p-4 text-sm leading-relaxed text-[#7a5200]" role="status">
+              <div className="rounded-2xl border border-[#5A4A2A] bg-[#332B1C] p-4 text-sm leading-relaxed text-[#D9B878]" role="status">
                 <p className="font-bold">The AI assistant is not available right now.</p>
                 <p className="mt-1">
                   You can still read the{' '}
@@ -156,7 +156,7 @@ export default function AiAssistant() {
 
             {configured && messages.length === 0 ? (
               <div className="flex h-full flex-col items-center justify-center px-2 py-6 text-center">
-                <span className="flex h-14 w-14 items-center justify-center rounded-3xl bg-mint text-forest shadow-soft">
+                <span className="flex h-14 w-14 items-center justify-center rounded-3xl bg-mint text-softemerald shadow-soft">
                   <Icon icon={faWandMagicSparkles} className="h-6 w-6" />
                 </span>
                 <p className="mt-4 font-display text-base font-extrabold text-ink">How can I help?</p>
@@ -170,7 +170,7 @@ export default function AiAssistant() {
                       type="button"
                       onClick={() => send(s)}
                       disabled={sending}
-                      className="rounded-full border border-line bg-white px-3.5 py-2 text-xs font-semibold text-ink shadow-soft transition hover:border-emerald/40 hover:bg-mint/50 hover:text-forest active:scale-[0.97] disabled:opacity-60"
+                      className="rounded-full border border-line bg-graphite px-3.5 py-2 text-xs font-semibold text-ink shadow-soft transition hover:border-emerald/40 hover:bg-mint/50 hover:text-softemerald active:scale-[0.97] disabled:opacity-60"
                     >
                       {s}
                     </button>
@@ -191,7 +191,7 @@ export default function AiAssistant() {
                     'max-w-[84%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-[13.5px] leading-relaxed',
                     m.role === 'user'
                       ? 'rounded-br-md bg-emerald text-white shadow-soft'
-                      : 'rounded-bl-md border border-line bg-white text-ink shadow-soft'
+                      : 'rounded-bl-md border border-line bg-graphite text-ink shadow-soft'
                   )}
                 >
                   {m.content}
@@ -204,7 +204,7 @@ export default function AiAssistant() {
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-forest text-white" aria-hidden="true">
                   <Icon icon={faRobot} className="h-3 w-3" />
                 </span>
-                <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-line bg-white px-4 py-3.5 shadow-soft">
+                <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-line bg-graphite px-4 py-3.5 shadow-soft">
                   <span className="h-1.5 w-1.5 animate-pulseSoft rounded-full bg-emerald" />
                   <span className="h-1.5 w-1.5 animate-pulseSoft rounded-full bg-emerald [animation-delay:150ms]" />
                   <span className="h-1.5 w-1.5 animate-pulseSoft rounded-full bg-emerald [animation-delay:300ms]" />
@@ -213,7 +213,7 @@ export default function AiAssistant() {
             ) : null}
 
             {error ? (
-              <div className="rounded-2xl border border-[#F7CCCC] bg-[#FDECEC] px-3.5 py-3 text-[13px] leading-relaxed text-[#B42E2E]" role="alert">
+              <div className="rounded-2xl border border-[#5A3A34] bg-[#3A2622] px-3.5 py-3 text-[13px] leading-relaxed text-[#D89A91]" role="alert">
                 <p className="flex items-start gap-2">
                   <Icon icon={faCircleExclamation} className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{error}</span>
@@ -225,7 +225,7 @@ export default function AiAssistant() {
                       setMessages((items) => items.slice(0, -1));
                       send(lastQuestionRef.current);
                     }}
-                    className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-[#B42E2E] shadow-soft transition hover:bg-[#FDECEC] active:scale-[0.97]"
+                    className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg bg-graphite px-3 py-1.5 text-xs font-bold text-[#D89A91] shadow-soft transition hover:bg-[#3A2622] active:scale-[0.97]"
                   >
                     <Icon icon={faRotateLeft} className="h-3 w-3" />
                     Try again
@@ -241,7 +241,7 @@ export default function AiAssistant() {
                 e.preventDefault();
                 send();
               }}
-              className="border-t border-line bg-white p-3"
+              className="border-t border-line bg-graphite p-3"
             >
               <div className="flex items-end gap-2">
                 <textarea

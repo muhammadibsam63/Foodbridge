@@ -134,7 +134,7 @@ export default function DemoGuidePage() {
           </Button>
           <span
             className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold ${
-              demoOn ? 'border-[#E5A000]/40 bg-[#FFF6E0] text-[#8A5A00]' : 'border-line bg-white text-muted'
+              demoOn ? 'border-[#C69B55]/40 bg-[#2E2A1E] text-[#D9B878]' : 'border-line bg-graphite text-muted'
             }`}
           >
             <Icon icon={faFlask} className="h-3.5 w-3.5" />
@@ -154,7 +154,7 @@ export default function DemoGuidePage() {
           <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {DEMO_ROLE_ACCOUNTS.map((account) => (
               <article key={account.role} className="card card-hover flex flex-col p-6">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-forest via-emerald to-fresh text-white shadow-[0_10px_20px_-8px_rgba(18,134,90,0.8)]">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-forest via-emerald to-fresh text-white shadow-[0_10px_20px_-8px_rgba(71,122,96,0.8)]">
                   <Icon icon={ROLE_ICONS[account.role]} className="h-[22px] w-[22px]" />
                 </span>
                 <h3 className="mt-4 font-display text-lg font-extrabold tracking-tight text-ink">{account.title}</h3>
@@ -178,7 +178,7 @@ export default function DemoGuidePage() {
             ))}
           </div>
 
-          <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-emerald-100 bg-mint/70 px-5 py-4 text-sm leading-relaxed text-forest sm:flex-row sm:items-center">
+          <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-emerald-100 bg-mint/70 px-5 py-4 text-sm leading-relaxed text-softemerald sm:flex-row sm:items-center">
             <Icon icon={faUserCheck} className="h-5 w-5 shrink-0" />
             <p>
               <strong>How demo login works:</strong> open the login page and tap a role card — it fills the form and
@@ -190,7 +190,7 @@ export default function DemoGuidePage() {
       </section>
 
       {/* Journey */}
-      <section className="section-tight border-y border-line bg-white">
+      <section className="section-tight border-y border-line bg-graphite">
         <div className="container-x">
           <SectionHeading
             eyebrow="Step by step"
@@ -201,7 +201,7 @@ export default function DemoGuidePage() {
             {JOURNEY.map((item) => (
               <li key={item.step} className="card card-hover p-6">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-mint text-forest">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-mint text-softemerald">
                     <Icon icon={item.icon} className="h-5 w-5" />
                   </span>
                   <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-emerald">{item.step}</span>
@@ -211,7 +211,7 @@ export default function DemoGuidePage() {
               </li>
             ))}
             <li className="flex flex-col justify-center rounded-3xl bg-gradient-to-br from-forest-900 via-forest to-emerald p-6 text-white shadow-lift">
-              <Icon icon={faClipboardCheck} className="h-7 w-7 text-mint" />
+              <Icon icon={faClipboardCheck} className="h-7 w-7 text-cream" />
               <h3 className="mt-3 font-display text-lg font-extrabold tracking-tight">That is the full loop</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-emerald-50/85">
                 Surplus food becomes verified meals, and every step is recorded. Reset the data and run it again for
@@ -240,7 +240,7 @@ export default function DemoGuidePage() {
             {SCENARIOS.map((scenario) => (
               <article key={scenario.label} className="card card-hover p-6 sm:p-7">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-full bg-mint px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-forest">
+                  <span className="rounded-full bg-mint px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-softemerald">
                     {scenario.label}
                   </span>
                   <span className="text-xs font-semibold text-muted">{scenario.time}</span>
@@ -252,8 +252,8 @@ export default function DemoGuidePage() {
           </div>
 
           <div className="mt-10 grid gap-5 lg:grid-cols-2">
-            <div className="rounded-3xl border border-[#E5A000]/30 bg-[#FFF8E6] p-6 sm:p-7">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FFF1CC] text-[#8A5A00]">
+            <div className="rounded-3xl border border-[#C69B55]/30 bg-[#2E2A1E] p-6 sm:p-7">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#332B1C] text-[#D9B878]">
                 <Icon icon={faRotateLeft} className="h-5 w-5" />
               </span>
               <h3 className="mt-4 font-display text-lg font-extrabold tracking-tight text-ink">Reset before every presentation</h3>
@@ -263,8 +263,8 @@ export default function DemoGuidePage() {
                 data, so every audience sees the same clean starting point.
               </p>
             </div>
-            <div className="rounded-3xl border border-line bg-white p-6 shadow-card sm:p-7">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-mint text-forest">
+            <div className="rounded-3xl border border-line bg-graphite p-6 shadow-card sm:p-7">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-mint text-softemerald">
                 <Icon icon={faShieldHalved} className="h-5 w-5" />
               </span>
               <h3 className="mt-4 font-display text-lg font-extrabold tracking-tight text-ink">Production stays untouched</h3>

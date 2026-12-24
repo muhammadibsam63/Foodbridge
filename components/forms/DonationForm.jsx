@@ -74,10 +74,33 @@ const baseFields = {
   pickupArea: oneOf(AREA_NAMES, 'Choose the pickup area in Karachi.'),
   pickupAddress: z.string().trim().min(8, 'Enter the full pickup address. It stays private until you accept a request.').max(240, 'Address is too long.'),
   specialInstructions: z.string().trim().max(500, 'Instructions are too long.').optional(),
+  // Optional food-safety detail (FoodBridge 2.0). Sent only when filled, so
+  // older API schemas that do not know these fields simply ignore them.
+  allergens: z.string().trim().max(300, 'Allergen list is too long.').optional(),
+  packagingType: z.string().trim().max(80, 'Packaging description is too long.').optional(),
+  handlingInstructions: z.string().trim().max(500, 'Handling instructions are too long.').optional(),
+  qualityNotes: z.string().trim().max(500, 'Quality notes are too long.').optional(),
   safetyAcknowledged: z.literal(true, { errorMap: () => ({ message: 'Confirm that the food details are accurate and the food is safe to donate.' }) }),
 };
 
 const draftSchema = z.object(baseFields);
+
+const ALLERGEN_ALIASES = {
+  peanut: 'peanuts', peanuts: 'peanuts', tree_nut: 'tree_nuts', 'tree nuts': 'tree_nuts', nuts: 'tree_nuts',
+  milk: 'milk', dairy: 'milk', egg: 'eggs', eggs: 'eggs', wheat: 'wheat_gluten', gluten: 'wheat_gluten',
+  wheat_gluten: 'wheat_gluten', soy: 'soy', soya: 'soy', fish: 'fish', shellfish: 'shellfish',
+  sesame: 'sesame', mustard: 'mustard', none: 'none_declared', none_declared: 'none_declared', unknown: 'unknown',
+};
+function mapAllergens(text) {
+  const out = [];
+  for (const raw of String(text || '').split(',')) {
+    const key = raw.trim().toLowerCase().replace(/\s+/g, ' ');
+    if (!key) continue;
+    const mapped = ALLERGEN_ALIASES[key] || ALLERGEN_ALIASES[key.replace(/ /g, '_')] || 'unknown';
+    if (!out.includes(mapped)) out.push(mapped);
+  }
+  return out.slice(0, 12);
+}
 
 function makePublishSchema() {
   return z.object(baseFields).superRefine((data, ctx) => {
@@ -127,6 +150,10 @@ function defaultsForNew(defaultArea) {
     pickupArea: defaultArea || '',
     pickupAddress: '',
     specialInstructions: '',
+    allergens: '',
+    packagingType: '',
+    handlingInstructions: '',
+    qualityNotes: '',
     safetyAcknowledged: false,
   };
 }
@@ -152,11 +179,11 @@ const CATEGORY_ICONS = {
 function FormSection({ step, icon, title, description, action, children }) {
   return (
     <section className="card overflow-hidden">
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line bg-gradient-to-r from-soft/80 to-white px-5 py-4 sm:px-6">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line bg-gradient-to-r from-soft/80 to-graphite px-5 py-4 sm:px-6">
         <div className="flex min-w-0 items-center gap-3">
           <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-forest text-white shadow-soft">
             <Icon icon={icon} className="h-5 w-5" />
-            <span className="num absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-fresh text-[11px] font-extrabold text-white ring-2 ring-white">
+            <span className="num absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-fresh text-[11px] font-extrabold text-white ring-2 ring-obsidian">
               {step}
             </span>
           </span>
@@ -195,6 +222,10 @@ export default function DonationForm({ initial = null, defaultArea = '' }) {
         ...defaultsForNew(initial.pickupArea),
         ...initial,
         quantity: initial.quantity,
+        allergens: Array.isArray(initial.allergens) ? initial.allergens.join(', ') : initial.allergens || '',
+        packagingType: initial.packaging || initial.packagingType || '',
+        handlingInstructions: initial.handlingInstructions || '',
+        qualityNotes: initial.qualityNotes || '',
         safetyAcknowledged: false,
       }
     : { ...defaultsForNew(defaultArea), preparationAt: '', pickupWindowStart: '', pickupWindowEnd: '' };
@@ -251,6 +282,11 @@ export default function DonationForm({ initial = null, defaultArea = '' }) {
       pickupArea: formValues.pickupArea,
       pickupAddress: formValues.pickupAddress,
       specialInstructions: formValues.specialInstructions || '',
+      allergens: mapAllergens(formValues.allergens),
+      packaging: formValues.packagingType?.trim() || '',
+      preparedAt: karachiInputToISO(formValues.preparationAt),
+      handlingInstructions: formValues.handlingInstructions?.trim() || '',
+      qualityNotes: formValues.qualityNotes?.trim() || '',
       safetyAcknowledged: !!formValues.safetyAcknowledged,
     };
   }
@@ -392,7 +428,7 @@ export default function DonationForm({ initial = null, defaultArea = '' }) {
   const readyCount = checklist.filter((item) => item.done).length;
 
   const listingPreview = (v) => (
-    <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-card">
+    <div className="overflow-hidden rounded-2xl border border-line bg-graphite shadow-card">
       <div className="relative aspect-[16/9] bg-emerald-50">
         <img src={v.imageUrl || (v.category ? categoryImage(v.category) : '/images/produce.jpg')} alt="Food donation preview" className="h-full w-full object-cover" />
         <div className="absolute left-3 top-3 flex flex-wrap gap-2">
@@ -468,8 +504,8 @@ export default function DonationForm({ initial = null, defaultArea = '' }) {
                       className={cn(
                         'relative min-h-[64px] rounded-2xl border px-3 py-2.5 text-left transition active:scale-[0.98]',
                         active
-                          ? 'border-emerald bg-mint/70 text-forest shadow-soft ring-2 ring-emerald/15'
-                          : 'border-line bg-white text-ink hover:border-emerald/40 hover:bg-canvas'
+                          ? 'border-emerald bg-mint/70 text-softemerald shadow-soft ring-2 ring-emerald/15'
+                          : 'border-line bg-graphite text-ink hover:border-emerald/40 hover:bg-canvas'
                       )}
                     >
                       {active ? (
@@ -477,7 +513,7 @@ export default function DonationForm({ initial = null, defaultArea = '' }) {
                           <Icon icon={faCheck} className="h-3 w-3" />
                         </span>
                       ) : null}
-                      <Icon icon={CATEGORY_ICONS[c.value] || faUtensils} className={cn('h-5 w-5', active ? 'text-forest' : 'text-emerald')} />
+                      <Icon icon={CATEGORY_ICONS[c.value] || faUtensils} className={cn('h-5 w-5', active ? 'text-softemerald' : 'text-emerald')} />
                       <span className="mt-1.5 block text-[13px] font-semibold leading-snug">{c.label}</span>
                       <span className="mt-0.5 block text-[11px] leading-snug text-muted">{c.hint}</span>
                     </button>
@@ -518,7 +554,7 @@ export default function DonationForm({ initial = null, defaultArea = '' }) {
                   type="button"
                   onClick={generateDescription}
                   disabled={aiBusy === 'describe'}
-                  className="btn min-h-10 bg-mint px-3.5 text-xs font-semibold text-forest transition hover:bg-emerald-100 active:scale-[0.98] disabled:opacity-60"
+                  className="btn min-h-10 bg-mint px-3.5 text-xs font-semibold text-softemerald transition hover:bg-emerald-100 active:scale-[0.98] disabled:opacity-60"
                 >
                   {aiBusy === 'describe' ? <Spinner className="h-3.5 w-3.5" /> : <Icon icon={faWandMagicSparkles} className="h-3.5 w-3.5" />}
                   {aiBusy === 'describe' ? 'Drafting…' : 'Generate with AI'}
@@ -566,7 +602,7 @@ export default function DonationForm({ initial = null, defaultArea = '' }) {
                 type="button"
                 onClick={runSafetyCheck}
                 disabled={aiBusy === 'safety' || !category}
-                className="btn min-h-10 border border-line bg-white px-3.5 text-xs font-semibold text-ink transition hover:border-emerald/40 hover:text-forest active:scale-[0.98] disabled:opacity-50"
+                className="btn min-h-10 border border-line bg-graphite px-3.5 text-xs font-semibold text-ink transition hover:border-emerald/40 hover:text-softemerald active:scale-[0.98] disabled:opacity-50"
                 title={!category ? 'Choose a category first' : undefined}
               >
                 {aiBusy === 'safety' ? <Spinner className="h-3.5 w-3.5" /> : <Icon icon={faRobot} className="h-3.5 w-3.5" />}
@@ -607,8 +643,8 @@ export default function DonationForm({ initial = null, defaultArea = '' }) {
                       className={cn(
                         'flex min-h-12 items-center gap-2.5 rounded-2xl border px-3.5 py-2.5 text-left text-[13px] font-medium transition active:scale-[0.98]',
                         active
-                          ? 'border-emerald bg-mint/70 text-forest shadow-soft ring-2 ring-emerald/15'
-                          : 'border-line bg-white text-ink hover:border-emerald/40 hover:bg-canvas'
+                          ? 'border-emerald bg-mint/70 text-softemerald shadow-soft ring-2 ring-emerald/15'
+                          : 'border-line bg-graphite text-ink hover:border-emerald/40 hover:bg-canvas'
                       )}
                     >
                       <span
@@ -631,6 +667,42 @@ export default function DonationForm({ initial = null, defaultArea = '' }) {
               </p>
             </div>
 
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Input
+                id="don-allergens"
+                label="Allergens (optional)"
+                placeholder="e.g. peanuts, milk, wheat gluten, eggs"
+                hint="Comma-separated. Shown to organizations before they request."
+                error={errors.allergens?.message}
+                {...register('allergens')}
+              />
+              <Select id="don-packaging" label="Packaging (optional)" error={errors.packagingType?.message} {...register('packagingType')}>
+                <option value="">Not specified</option>
+                <option value="sealed_containers">Sealed containers</option>
+                <option value="foil_trays">Foil trays</option>
+                <option value="plastic_bags">Plastic bags</option>
+                <option value="cardboard_boxes">Cardboard boxes</option>
+                <option value="original_packaging">Original packaging</option>
+                <option value="bulk_unpackaged">Bulk / unpackaged</option>
+                <option value="other">Other</option>
+              </Select>
+              <Input
+                id="don-handling"
+                label="Handling instructions (optional)"
+                placeholder="e.g. Keep refrigerated, reheat before serving"
+                hint="Shown to organizations before they request."
+                error={errors.handlingInstructions?.message}
+                {...register('handlingInstructions')}
+              />
+              <Input
+                id="don-quality"
+                label="Quality notes (optional)"
+                placeholder="e.g. Cooked today, sealed and untouched"
+                error={errors.qualityNotes?.message}
+                {...register('qualityNotes')}
+              />
+            </div>
+
             {safety ? (
               <div className="rounded-2xl border border-line bg-canvas p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -646,7 +718,7 @@ export default function DonationForm({ initial = null, defaultArea = '' }) {
                 {safety.flags?.length ? (
                   <ul className="mt-3 space-y-1.5">
                     {safety.flags.map((flag) => (
-                      <li key={flag} className="flex items-start gap-2 text-[13px] leading-relaxed text-[#8A5A00]">
+                      <li key={flag} className="flex items-start gap-2 text-[13px] leading-relaxed text-[#D9B878]">
                         <Icon icon={faTriangleExclamation} className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                         {flag}
                       </li>
@@ -713,7 +785,7 @@ export default function DonationForm({ initial = null, defaultArea = '' }) {
             <div className="relative aspect-[16/10] bg-emerald-50">
               <img src={previewSrc} alt="Food donation preview" className="h-full w-full object-cover" />
               {uploading ? (
-                <div className="absolute inset-0 flex items-center justify-center bg-white/70">
+                <div className="absolute inset-0 flex items-center justify-center bg-graphite/70">
                   <Spinner className="h-7 w-7" />
                 </div>
               ) : null}
@@ -751,7 +823,7 @@ export default function DonationForm({ initial = null, defaultArea = '' }) {
                   dragging ? 'border-emerald bg-mint/70' : 'border-line bg-soft/50 hover:border-emerald/50 hover:bg-mint/40'
                 )}
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-emerald shadow-soft">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-graphite text-emerald shadow-soft">
                   <Icon icon={uploading ? faImage : faCloudArrowUp} className="h-5 w-5" />
                 </span>
                 <span className="text-sm font-semibold text-ink">{uploading ? 'Uploading photo…' : 'Click to upload or drag a photo here'}</span>
@@ -766,7 +838,7 @@ export default function DonationForm({ initial = null, defaultArea = '' }) {
                     setValue('imageUrl', '', { shouldDirty: true });
                     setUploadNote('');
                   }}
-                  className="min-h-10 text-danger hover:bg-[#FDECEC]"
+                  className="min-h-10 text-danger hover:bg-[#3A2622]"
                 >
                   <Icon icon={faTrashCan} className="h-4 w-4" />
                   Remove photo
@@ -810,11 +882,11 @@ export default function DonationForm({ initial = null, defaultArea = '' }) {
 
             <ul className="mt-4 space-y-1.5">
               {checklist.map((item) => (
-                <li key={item.label} className={cn('flex items-center gap-2 text-[13px]', item.done ? 'font-medium text-forest' : 'text-muted')}>
+                <li key={item.label} className={cn('flex items-center gap-2 text-[13px]', item.done ? 'font-medium text-softemerald' : 'text-muted')}>
                   <span
                     className={cn(
                       'flex h-5 w-5 shrink-0 items-center justify-center rounded-full',
-                      item.done ? 'bg-mint text-forest' : 'bg-soft text-muted'
+                      item.done ? 'bg-mint text-softemerald' : 'bg-soft text-muted'
                     )}
                   >
                     <Icon icon={faCheck} className="h-3 w-3" />
@@ -827,7 +899,7 @@ export default function DonationForm({ initial = null, defaultArea = '' }) {
             <label
               className={cn(
                 'mt-5 flex cursor-pointer items-start gap-3 rounded-2xl border p-3.5 text-[13px] leading-relaxed transition',
-                errors.safetyAcknowledged ? 'border-danger/50 bg-[#FDECEC]' : 'border-line bg-canvas hover:border-emerald/40'
+                errors.safetyAcknowledged ? 'border-danger/50 bg-[#3A2622]' : 'border-line bg-canvas hover:border-emerald/40'
               )}
             >
               <input type="checkbox" {...register('safetyAcknowledged')} className="mt-0.5 h-5 w-5 shrink-0 accent-emerald" />
@@ -902,7 +974,7 @@ export default function DonationForm({ initial = null, defaultArea = '' }) {
                 </div>
               ) : null}
             </dl>
-            <p className="flex items-start gap-2 rounded-xl border border-emerald-100 bg-mint/60 px-3.5 py-3 text-[13px] leading-relaxed text-forest">
+            <p className="flex items-start gap-2 rounded-xl border border-emerald-100 bg-mint/60 px-3.5 py-3 text-[13px] leading-relaxed text-softemerald">
               <Icon icon={faShieldHalved} className="mt-0.5 h-4 w-4 shrink-0" />
               Safety rules are checked again on the server before your listing goes live.
             </p>

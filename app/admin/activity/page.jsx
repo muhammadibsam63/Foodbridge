@@ -107,7 +107,7 @@ export default function AdminActivityPage() {
                       <Badge tone={ROLE_TONES[log.actorRole] || 'slate'} className="mt-1 uppercase">{log.actorRole || 'system'}</Badge>
                     </td>
                     <td className="table-td">
-                      <code className="whitespace-nowrap rounded-md bg-mint px-2 py-1 font-mono text-[11px] font-semibold text-forest">{log.action}</code>
+                      <code className="whitespace-nowrap rounded-md bg-mint px-2 py-1 font-mono text-[11px] font-semibold text-softemerald">{log.action}</code>
                     </td>
                     <td className="table-td max-w-[380px] text-[13px] leading-relaxed text-ink/85">{log.description}</td>
                     <td className="table-td text-xs text-muted">

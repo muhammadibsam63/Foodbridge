@@ -5,10 +5,11 @@ import { requireUser, ok, fail, readJson, handleError, checkRate, zodFail, parse
 import { donationSchema } from '@/lib/validation';
 import { AREA_MAP, NOTIFICATION_TYPES } from '@/lib/constants';
 import { buildLiveDonationQuery, donationSortSpec } from '@/lib/search';
-import { expireStaleDonations } from '@/lib/lifecycle';
+import { expireStaleDonations, statusHistoryEntry } from '@/lib/lifecycle';
 import { logActivity } from '@/lib/activity';
 import { notifyAdmins } from '@/lib/notifications';
 import { publicDonation } from '@/lib/shapes';
+import { getPlatformConfig } from '@/lib/settings';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,6 +22,9 @@ export async function GET(req) {
     const { searchParams } = new URL(req.url);
     const { page, limit, skip } = parsePagination(searchParams, { defaultLimit: 9, maxLimit: 24 });
     const sort = searchParams.get('sort') || 'soonest';
+    if (!['soonest', 'newest', 'quantity'].includes(sort)) {
+      return fail('Unrecognised sort value. Use soonest, newest or quantity.', 400);
+    }
 
     // Shared browse logic (lib/search.js): tokenised search so extra spaces,
     // "&"/"and" and word order don't hide donations; accepted donations are
@@ -53,7 +57,7 @@ export async function GET(req) {
     return ok({
       donations,
       pagination: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) },
-      filters: applied,
+      filters: { ...applied, sort },
     });
   } catch (error) {
     return handleError(error);
@@ -75,6 +79,12 @@ export async function POST(req) {
     const data = parsed.data;
 
     await connectDB();
+    const config = await getPlatformConfig();
+    if (data.quantity > config.maxDonationQuantity) {
+      return fail(`Quantity exceeds the platform maximum of ${config.maxDonationQuantity}.`, 422, {
+        fields: { quantity: `Maximum quantity is ${config.maxDonationQuantity}.` },
+      });
+    }
     const area = AREA_MAP[data.pickupArea];
     const lat = data.lat ?? area?.lat ?? null;
     const lng = data.lng ?? area?.lng ?? null;
@@ -100,8 +110,14 @@ export async function POST(req) {
       lng,
       location: lat != null && lng != null ? { type: 'Point', coordinates: [lng, lat] } : undefined,
       specialInstructions: data.specialInstructions || '',
+      allergens: data.allergens || [],
+      packaging: data.packaging || '',
+      preparedAt: data.preparedAt || data.preparationAt,
+      handlingInstructions: data.handlingInstructions || '',
+      qualityNotes: data.qualityNotes || '',
       safetyAcknowledged: true,
       status: publish ? 'available' : 'draft',
+      statusHistory: [statusHistoryEntry(null, publish ? 'available' : 'draft', auth.user, publish ? 'Published' : 'Draft saved')],
       publishedAt: publish ? new Date() : null,
     });
 

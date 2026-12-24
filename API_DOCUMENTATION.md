@@ -106,3 +106,31 @@ Provider: OpenRouter when `OPENROUTER_API_KEY` is set (live today, free
 models), else Gemini when `GEMINI_API_KEY` is set (currently blocked — no key;
 Google age verification). Without any key these return
 `503 AI_NOT_CONFIGURED` (safety falls back to deterministic rules).
+
+## 2.0 endpoints
+
+| Method & path | Role | Purpose |
+|---|---|---|
+| GET/PATCH `/api/notifications/preferences` | any signed-in | Category preferences; `account` always true |
+| POST/GET `/api/reports` | any signed-in | Submit abuse/safety report; list own reports |
+| GET `/api/admin/abuse-reports?status=&category=` | admin | Abuse queue with counts |
+| PATCH `/api/admin/abuse-reports/:id` | admin | reviewing/resolved/dismissed + note |
+| POST `/api/donations/:id/dispute` | donor/welfare participant | Raise dispute with reason |
+| PATCH `/api/donations/:id/dispute` | admin | Resolve to a lifecycle status |
+| GET `/api/admin/health` | admin | DB ping, counts, integration booleans (no secrets) |
+| GET `/api/admin/ai-usage?days=` | admin | AI call counts by feature/role/day |
+| GET/PATCH `/api/admin/platform-config` | admin | Whitelisted operational config |
+| GET `/api/gamification/me` | donor/welfare/volunteer | Points, level, badges from verified activity |
+| GET `/api/gamification/leaderboard?limit=` | any signed-in | Names + counts only, no emails |
+| GET `/api/gamification/certificate` | donor/welfare/volunteer (admin: any userId) | Certificate data + verification code |
+| POST `/api/ai/report` | admin | Period (`weekly`/`monthly`) report from real numbers |
+| GET `/api/ai/fraud-signals` | admin | Rule-based flags for human review only |
+| GET `/api/ai/demand` | admin | Demand prediction from historical data |
+| GET `/api/ai/matching?donationId=` | signed-in | Organization recommendations for a donation |
+| GET `/api/ai/usage` | admin | AI usage summary |
+
+AI responses carry a mode label (`ai` or `basic`); basic mode is
+deterministic, fact-only and never presented as model output. Donation
+create/update accepts `allergens` (enum array), `packaging` (enum),
+`preparedAt`, `handlingInstructions`, `qualityNotes` and requires
+`safetyAcknowledged: true`.

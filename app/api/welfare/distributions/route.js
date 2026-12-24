@@ -7,6 +7,7 @@ import { requireUser, ok, fail, readJson, handleError, checkRate, zodFail } from
 import { NOTIFICATION_TYPES } from '@/lib/constants';
 import { notify } from '@/lib/notifications';
 import { distributionCreateSchema, distributionSummary, logAudit, shapeDistribution } from '@/lib/volunteer';
+import { transitionUpdate } from '@/lib/lifecycle';
 
 export const dynamic = 'force-dynamic';
 
@@ -144,7 +145,11 @@ export async function POST(req) {
     let completedNow = false;
     if (readyToComplete) {
       const now = new Date();
-      const upd = await Donation.findOneAndUpdate({ _id: donation._id, status: 'picked_up' }, { $set: { status: 'completed', completedAt: now, distributedCount: summary.totalBeneficiaries } }, { new: true }).lean();
+      const upd = await Donation.findOneAndUpdate(
+        { _id: donation._id, status: 'picked_up' },
+        transitionUpdate('picked_up', 'completed', auth.user, { completedAt: now, distributedCount: summary.totalBeneficiaries }, 'Distribution completed'),
+        { new: true }
+      ).lean();
       if (upd) {
         completedNow = true;
         await DonationRequest.findOneAndUpdate({ _id: request._id, status: 'approved' }, { $set: { status: 'completed', completedAt: now, distributedCount: summary.totalBeneficiaries } });

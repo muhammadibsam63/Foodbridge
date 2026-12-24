@@ -6,7 +6,7 @@ import WelfareOrganization from '@/models/WelfareOrganization';
 import { requireUser, ok, fail, readJson, handleError, checkRate, zodFail } from '@/lib/api';
 import { requestCreateSchema } from '@/lib/validation';
 import { NOTIFICATION_TYPES, unitLabel } from '@/lib/constants';
-import { expireStaleDonations } from '@/lib/lifecycle';
+import { expireStaleDonations, statusHistoryEntry } from '@/lib/lifecycle';
 import { notify } from '@/lib/notifications';
 import { logActivity } from '@/lib/activity';
 import { serialize } from '@/lib/serialize';
@@ -60,6 +60,7 @@ export async function POST(req, { params }) {
     let reactivatedFrom = null;
     const previous = await DonationRequest.findOne({ donation: donation._id, organization: auth.user.id });
     if (previous && ['cancelled', 'rejected', 'expired'].includes(previous.status)) {
+      reactivatedFrom = previous.status;
       request = await DonationRequest.findOneAndUpdate(
         { _id: previous._id, status: previous.status },
         {
@@ -107,7 +108,9 @@ export async function POST(req, { params }) {
     // Atomically mark the donation as requested. If it was accepted or cancelled in the meantime, undo.
     const marked = await Donation.findOneAndUpdate(
       { _id: donation._id, status: { $in: ['available', 'requested'] }, pickupWindowEnd: { $gt: new Date() } },
-      { $set: { status: 'requested' } },
+      donation.status === 'available'
+        ? { $set: { status: 'requested' }, $push: { statusHistory: statusHistoryEntry('available', 'requested', auth.user, 'First request received') } }
+        : { $set: { status: 'requested' } },
       { new: true }
     );
     if (!marked) {

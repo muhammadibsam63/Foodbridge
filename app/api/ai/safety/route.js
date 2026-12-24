@@ -14,7 +14,7 @@ export async function POST(req) {
     const parsed = aiSafetySchema.safeParse(body);
     if (!parsed.success) return zodFail(parsed.error);
 
-    const result = await safetyGuidance(parsed.data);
+    const result = await safetyGuidance(parsed.data, { actor: auth.user, req });
     return ok(result);
   } catch (error) {
     const aiResponse = aiFail(error);

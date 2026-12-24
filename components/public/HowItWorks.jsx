@@ -3,12 +3,13 @@ import {
   faArrowRight,
   faBuilding,
   faCamera,
-  faCircleCheck,
+  faChartLine,
   faHandHoldingHeart,
   faPaperPlane,
   faQrcode,
   faShieldHalved,
   faThumbsUp,
+  faTruckFast,
   faUtensils,
   faWandMagicSparkles,
 } from '@fortawesome/free-solid-svg-icons';
@@ -20,18 +21,28 @@ import SectionHeading from './SectionHeading';
 const STEPS = [
   {
     icon: faUtensils,
-    title: 'List your surplus food',
-    text: 'Add the food type, quantity, preparation time, pickup window and storage. AI can draft the description for you to review.',
+    title: 'Donate',
+    text: 'List surplus food with quantity, preparation time, storage and a pickup window. AI can draft the description for you to review.',
   },
   {
-    icon: faHandHoldingHeart,
-    title: 'A verified organization requests it',
-    text: 'Only admin-verified welfare organizations can request. Smart matching ranks them by area, capacity and pickup history. You choose who collects.',
+    icon: faPaperPlane,
+    title: 'Connect',
+    text: 'Only admin-verified welfare organizations can request. Matching ranks them by area, capacity and pickup history — you choose who collects.',
   },
   {
-    icon: faQrcode,
-    title: 'Hand over with a pickup code',
-    text: 'Mark the donation ready and share the one-time code or QR. The pickup is confirmed once, then distribution is recorded.',
+    icon: faThumbsUp,
+    title: 'Rescue',
+    text: 'Accept one request and the rest close automatically. Your exact address is shared only with the organization you accepted.',
+  },
+  {
+    icon: faTruckFast,
+    title: 'Deliver',
+    text: 'Hand over with a one-time code or QR, collected by the organization or a volunteer rider. The pickup is confirmed exactly once.',
+  },
+  {
+    icon: faChartLine,
+    title: 'Impact',
+    text: 'Distribution is recorded and every completed donation feeds the public impact and transparency numbers — counted, never invented.',
   },
 ];
 
@@ -54,32 +65,25 @@ function AudienceCard({ dark = false, title, subtitle, steps, cta }) {
     <Reveal
       className={
         dark
-          ? 'relative overflow-hidden rounded-3xl bg-forest p-6 text-white shadow-lift sm:p-8'
+          ? 'relative overflow-hidden rounded-3xl border border-emeralddeep/40 bg-[#1B241E] p-6 text-ivory shadow-lift sm:p-8'
           : 'card card-hover p-6 sm:p-8'
       }
     >
-      {dark ? (
-        <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-emerald/40 blur-3xl" aria-hidden="true" />
-      ) : null}
       <div className="relative">
-        <h3 className={`font-display text-xl font-extrabold ${dark ? 'text-white' : 'text-ink'}`}>{title}</h3>
-        <p className={`mt-1 text-sm ${dark ? 'text-mint/85' : 'text-muted'}`}>{subtitle}</p>
+        <h3 className="font-display text-xl font-extrabold text-ivory">{title}</h3>
+        <p className="mt-1 text-sm text-muted">{subtitle}</p>
         <ol className="mt-6 space-y-4">
           {steps.map((step, index) => (
             <li key={step.title} className="flex gap-3.5">
-              <span
-                className={`num flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-display text-sm font-extrabold ${
-                  dark ? 'bg-white/10 text-mint' : 'border border-emerald-100 bg-mint/70 text-forest'
-                }`}
-              >
+              <span className="num flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-gold/30 bg-charcoal font-display text-sm font-extrabold text-gold">
                 {index + 1}
               </span>
               <div className="min-w-0">
-                <h4 className={`flex items-center gap-2 text-[15px] font-bold ${dark ? 'text-white' : 'text-ink'}`}>
-                  <Icon icon={step.icon} className={`h-4 w-4 shrink-0 ${dark ? 'text-mint' : 'text-emerald'}`} />
+                <h4 className="flex items-center gap-2 text-[15px] font-bold text-ivory">
+                  <Icon icon={step.icon} className="h-4 w-4 shrink-0 text-gold" />
                   {step.title}
                 </h4>
-                <p className={`mt-0.5 text-sm leading-relaxed ${dark ? 'text-emerald-50/75' : 'text-muted'}`}>{step.text}</p>
+                <p className="mt-0.5 text-sm leading-relaxed text-muted">{step.text}</p>
               </div>
             </li>
           ))}
@@ -92,56 +96,33 @@ function AudienceCard({ dark = false, title, subtitle, steps, cta }) {
 
 export default function HowItWorks({ showAudience = true, heading = true }) {
   return (
-    <section id="how-it-works" className="section relative scroll-mt-24 overflow-hidden bg-white">
-      <div className="pointer-events-none absolute -left-32 top-24 h-72 w-72 rounded-full bg-mint/70 blur-3xl" aria-hidden="true" />
+    <section id="how-it-works" className="section relative scroll-mt-24 overflow-hidden bg-graphite">
       <div className="container-x relative">
         {heading ? (
           <SectionHeading
             align="center"
             eyebrow="How FoodBridge Works"
-            title="From surplus tray to shared table, in three clear steps."
-            description="One transparent workflow connects donors, verified welfare organizations and the people they serve."
+            title="From surplus tray to shared table, in five clear steps."
+            description="One transparent workflow connects donors, verified welfare organizations, volunteers and the people they serve."
           />
         ) : null}
 
-        <Reveal stagger className="relative mt-14 grid gap-5 md:grid-cols-3 md:gap-6">
-          {/* Connecting line (desktop) / rail (mobile) */}
-          <div
-            className="pointer-events-none absolute left-[27px] top-10 hidden h-[calc(100%-5rem)] w-px bg-gradient-to-b from-emerald/50 via-emerald/25 to-transparent max-md:block"
-            aria-hidden="true"
-          />
-          <div
-            className="pointer-events-none absolute left-[16%] right-[16%] top-[52px] hidden border-t-2 border-dashed border-emerald/30 md:block"
-            aria-hidden="true"
-          />
+        <Reveal stagger className="relative mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {STEPS.map((step, index) => (
-            <article
-              key={step.title}
-              className="group card card-hover relative overflow-hidden p-6 pl-[76px] sm:p-7 md:pl-7 md:pt-8 md:text-center"
-            >
-              <span
-                className="pointer-events-none absolute -right-1 -top-4 select-none font-display text-[88px] font-extrabold leading-none text-mint transition-colors duration-300 group-hover:text-emerald-100"
-                aria-hidden="true"
-              >
-                {index + 1}
+            <article key={step.title} className="group card card-hover relative overflow-hidden p-6">
+              <p className="num font-display text-[13px] font-extrabold tracking-[0.3em] text-gold" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </p>
+              <span className="mt-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-gold/25 bg-charcoal text-gold transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105">
+                <Icon icon={step.icon} className="h-5 w-5" />
               </span>
-              <span className="absolute left-5 top-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-forest text-white shadow-lift transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105 md:relative md:left-auto md:top-auto md:mx-auto md:h-14 md:w-14">
-                <Icon icon={step.icon} className="h-5 w-5 md:h-6 md:w-6" />
-                <span className="num absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-emerald text-[11px] font-extrabold text-white">
-                  {index + 1}
-                </span>
-              </span>
-              <h3 className="relative mt-1 font-display text-lg font-extrabold text-ink md:mt-5">{step.title}</h3>
-              <p className="relative mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
+              <h3 className="mt-4 font-display text-lg font-extrabold text-ivory">{step.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
               {index < STEPS.length - 1 ? (
-                <span className="absolute bottom-5 right-5 hidden text-emerald/50 md:block" aria-hidden="true">
+                <span className="absolute bottom-5 right-5 text-gold/50" aria-hidden="true">
                   <Icon icon={faArrowRight} className="h-4 w-4" />
                 </span>
-              ) : (
-                <span className="absolute bottom-5 right-5 hidden text-emerald md:block" aria-hidden="true">
-                  <Icon icon={faCircleCheck} className="h-4 w-4" />
-                </span>
-              )}
+              ) : null}
             </article>
           ))}
         </Reveal>

@@ -2,29 +2,53 @@
 @tailwind components;
 @tailwind utilities;
 
+/* FOODBRIDGE 2.0 design tokens (mirror of tailwind.config.js). */
+:root {
+  --fb-obsidian: #111210;
+  --fb-graphite: #191a17;
+  --fb-charcoal: #22231f;
+  --fb-ivory: #f4f0e7;
+  --fb-cream: #e9e3d7;
+  --fb-gold: #c8a96b;
+  --fb-gold-muted: #9e8351;
+  --fb-emerald: #477a60;
+  --fb-emerald-soft: #71947b;
+  --fb-red: #c36f65;
+  --fb-amber: #c69b55;
+  --fb-line: #2c2d27;
+  --fb-muted: #a79f8f;
+  color-scheme: dark;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-canvas font-sans text-ink antialiased;
+    @apply bg-obsidian font-sans text-ivory antialiased;
     font-feature-settings: 'cv11', 'ss01';
+    overflow-x: clip;
   }
   h1, h2, h3, h4, h5 {
-    @apply font-display tracking-tight text-ink;
+    @apply font-display tracking-tight text-ivory;
   }
   ::selection {
-    @apply bg-mint text-forest;
+    background: rgba(200, 169, 107, 0.35);
+    color: #f4f0e7;
   }
   :focus-visible {
-    outline: 2px solid #138a52;
+    outline: 2px solid var(--fb-gold);
     outline-offset: 2px;
   }
   input[type='number']::-webkit-outer-spin-button,
   input[type='number']::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
+  }
+  /* Native controls (date/time pickers, selects) render dark. */
+  input, select, textarea {
+    color-scheme: dark;
   }
 }
 
@@ -33,28 +57,30 @@
     @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
   }
   .field-label {
-    @apply mb-1.5 block text-sm font-medium text-ink;
+    @apply mb-1.5 block text-sm font-medium text-ivory;
   }
   .field-input {
-    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-[15px] text-ink shadow-soft transition placeholder:text-muted/60 hover:border-emerald-200 focus:border-emerald focus:outline-none focus:ring-4 focus:ring-emerald/10 disabled:cursor-not-allowed disabled:bg-canvas disabled:text-muted;
+    @apply w-full rounded-xl border border-line bg-charcoal px-3.5 py-2.5 text-[15px] text-ivory shadow-soft transition placeholder:text-muted/70 hover:border-gold/40 focus:border-gold focus:outline-none focus:ring-4 focus:ring-gold/15 disabled:cursor-not-allowed disabled:bg-graphite disabled:text-muted;
+    min-height: 44px;
   }
   .field-input-error {
-    @apply border-danger/70 hover:border-danger focus:border-danger focus:ring-danger/10;
+    @apply border-danger/70 hover:border-danger focus:border-danger focus:ring-danger/15;
   }
   .field-error {
-    @apply mt-1.5 text-[13px] font-medium text-danger;
+    @apply mt-1.5 text-[13px] font-medium text-[#D89A91];
   }
   .field-hint {
     @apply mt-1.5 text-[13px] leading-relaxed text-muted;
   }
   .card {
-    @apply rounded-2xl border border-line bg-white shadow-card;
+    @apply rounded-2xl border border-line bg-graphite shadow-card;
   }
   .badge {
     @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold;
   }
   .btn {
     @apply inline-flex select-none items-center justify-center gap-2 rounded-xl font-semibold transition duration-150 disabled:cursor-not-allowed disabled:opacity-60;
+    min-height: 40px;
   }
   .table-th {
     @apply whitespace-nowrap px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-muted;
@@ -63,27 +89,45 @@
     @apply px-4 py-3.5 align-middle text-sm;
   }
   .skeleton {
-    @apply relative overflow-hidden rounded-lg bg-emerald-50;
+    @apply relative overflow-hidden rounded-lg bg-charcoal;
   }
   .skeleton::after {
     content: '';
     @apply absolute inset-0 -translate-x-full;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+    background: linear-gradient(90deg, transparent, rgba(244, 240, 231, 0.08), transparent);
     animation: shimmer 1.4s infinite;
   }
   .link {
-    @apply font-semibold text-emerald underline-offset-4 hover:text-forest hover:underline;
+    @apply font-semibold text-gold underline-offset-4 hover:text-gold-soft hover:underline;
   }
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-emerald;
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-gold;
   }
   .num {
     font-variant-numeric: tabular-nums;
   }
   .scrollbar-thin {
     scrollbar-width: thin;
-    scrollbar-color: #cfe3d8 transparent;
+    scrollbar-color: #3a3b33 transparent;
   }
+  .section { @apply py-14 sm:py-20 lg:py-24; }
+  .section-tight { @apply py-10 sm:py-14; }
+  .h-display { @apply font-display text-4xl font-extrabold leading-[1.04] tracking-tight text-ivory sm:text-5xl lg:text-[56px]; }
+  .h-section { @apply font-display text-3xl font-extrabold leading-tight tracking-tight text-ivory sm:text-4xl; }
+  .lead { @apply text-base leading-relaxed text-muted sm:text-lg; }
+  .nav-link { @apply relative rounded-lg px-3 py-2 text-sm font-medium text-cream/75 transition hover:text-ivory; }
+  .nav-link::after { content: ''; @apply absolute inset-x-3 -bottom-0.5 h-px origin-left scale-x-0 bg-gold transition-transform duration-300; }
+  .nav-link:hover::after, .nav-link[data-active='true']::after { @apply scale-x-100; }
+  .nav-link[data-active='true'] { @apply font-semibold text-gold; }
+  .card-hover { @apply transition duration-300 hover:-translate-y-1 hover:border-gold/35 hover:shadow-lift; }
+  .chip { @apply inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-line bg-charcoal px-3 py-1 text-xs font-semibold text-cream shadow-soft; }
+  .icon-tile { @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-gold/25 bg-charcoal text-gold; }
+  .table-wrap { @apply card scrollbar-thin overflow-x-auto; }
+  .dash-nav-link { @apply flex min-h-[44px] items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-cream/65 transition hover:bg-white/[0.06] hover:text-ivory; }
+  .dash-nav-link[data-active='true'] { @apply border border-gold/30 bg-charcoal font-semibold text-gold shadow-soft; }
+  /* Editorial hairline + gold rule used across public sections. */
+  .gold-rule { @apply h-px w-10 bg-gold; }
+  .panel { @apply rounded-3xl border border-line bg-graphite shadow-card; }
 }
 
 @keyframes shimmer {
@@ -120,16 +164,23 @@
   animation: quizFade 0.2s ease-out both;
 }
 
-/* Leaflet map container: keep map layers below sticky UI. */
+/* Leaflet map container: keep map layers below sticky UI, dark-tinted tiles. */
 .fb-map {
   position: relative;
   z-index: 0;
   isolation: isolate;
-  background: #e9f3ee;
+  background: #191a17;
+}
+.fb-map .leaflet-tile-pane {
+  filter: invert(0.92) hue-rotate(180deg) saturate(0.35) brightness(0.92) contrast(0.95);
 }
 .fb-map .leaflet-control-attribution {
   font-size: 10px;
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(17, 18, 16, 0.85);
+  color: #a79f8f;
+}
+.fb-map .leaflet-control-attribution a {
+  color: #c8a96b;
 }
 .fb-map-marker {
   display: flex;
@@ -138,11 +189,42 @@
   width: 34px;
   height: 34px;
   border-radius: 999px;
-  background: #075b39;
-  color: #ffffff;
-  border: 3px solid #ffffff;
-  box-shadow: 0 6px 16px rgba(7, 91, 57, 0.35);
+  background: #477a60;
+  color: #f4f0e7;
+  border: 2px solid #c8a96b;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
   font-size: 15px;
+}
+
+/* Custom cursor ring (desktop fine-pointer only; native cursor stays visible
+   so text selection and inputs are never affected). */
+.fb-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1px solid rgba(200, 169, 107, 0.75);
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease, width 0.2s ease, height 0.2s ease, margin 0.2s ease, border-color 0.2s ease;
+}
+.fb-cursor-ring[data-visible='true'] {
+  opacity: 1;
+}
+.fb-cursor-ring[data-hover='true'] {
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  border-color: rgba(200, 169, 107, 0.45);
+}
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .fb-cursor-ring {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -156,24 +238,6 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-@layer components {
-  .section { @apply py-14 sm:py-20 lg:py-24; }
-  .section-tight { @apply py-10 sm:py-14; }
-  .h-display { @apply font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-[56px]; }
-  .h-section { @apply font-display text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-4xl; }
-  .lead { @apply text-base leading-relaxed text-muted sm:text-lg; }
-  .nav-link { @apply relative rounded-lg px-3 py-2 text-sm font-medium text-ink/80 transition hover:text-forest; }
-  .nav-link::after { content:''; @apply absolute inset-x-3 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-emerald transition-transform duration-300; }
-  .nav-link:hover::after, .nav-link[data-active='true']::after { @apply scale-x-100; }
-  .nav-link[data-active='true'] { @apply font-semibold text-forest; }
-  .card-hover { @apply transition duration-300 hover:-translate-y-1 hover:border-emerald/30 hover:shadow-lift; }
-  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-xs font-semibold text-ink shadow-soft; }
-  .icon-tile { @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-mint text-forest; }
-  .table-wrap { @apply card scrollbar-thin overflow-x-auto; }
-  .dash-nav-link { @apply flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-white/70 transition hover:bg-white/10 hover:text-white; }
-  .dash-nav-link[data-active='true'] { @apply bg-white font-semibold text-forest shadow-soft; }
 }
 
 /* Installed-app (PWA / TWA) experience: respect device safe areas. */

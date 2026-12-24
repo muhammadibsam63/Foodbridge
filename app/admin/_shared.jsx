@@ -22,7 +22,7 @@ export const ORG_STATUS_TONES = { approved: 'green', pending: 'amber', rejected:
 export function ErrorCard({ message, onRetry }) {
   return (
     <div className="card flex flex-col items-center px-6 py-12 text-center" role="alert">
-      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FDECEC] text-[#B42E2E]">
+      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3A2622] text-[#D89A91]">
         <Icon icon={faCircleExclamation} className="h-6 w-6" />
       </span>
       <p className="mt-4 max-w-md text-sm font-medium leading-relaxed text-ink">{message || 'Something went wrong while loading this page.'}</p>
@@ -38,7 +38,7 @@ export function ErrorCard({ message, onRetry }) {
 export function DialogError({ message }) {
   if (!message) return null;
   return (
-    <p className="mb-3 flex items-start gap-2 rounded-xl border border-[#F7CCCC] bg-[#FDECEC] px-3.5 py-2.5 text-sm text-[#B42E2E]" role="alert">
+    <p className="mb-3 flex items-start gap-2 rounded-xl border border-[#5A3A34] bg-[#3A2622] px-3.5 py-2.5 text-sm text-[#D89A91]" role="alert">
       <Icon icon={faCircleExclamation} className="mt-0.5 h-4 w-4 shrink-0" />
       <span>{message}</span>
     </p>
@@ -48,7 +48,7 @@ export function DialogError({ message }) {
 export function DetailItem({ icon, label, children, className }) {
   return (
     <div className={cn('flex items-start gap-2.5 rounded-xl border border-line bg-soft/60 p-3 text-[13px] text-ink/90', className)}>
-      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white text-emerald shadow-soft">
+      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-graphite text-emerald shadow-soft">
         <Icon icon={icon} className="h-3.5 w-3.5" />
       </span>
       <span className="min-w-0 break-words">

@@ -76,7 +76,7 @@ export default async function AvailableFoodPage({ searchParams }) {
         description="Browse surplus food listed by donors. Verified welfare organizations can sign in to request a donation. Listings show the approximate pickup area only."
       >
         <div className="mt-7 flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-mint/80 px-3.5 py-1.5 text-xs font-bold text-forest">
+          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-mint/80 px-3.5 py-1.5 text-xs font-bold text-softemerald">
             <span className="h-2 w-2 animate-pulseSoft rounded-full bg-emerald" aria-hidden="true" />
             <span className="num">{total}</span> {total === 1 ? 'donation' : 'donations'} live now
           </span>
@@ -146,9 +146,9 @@ export default async function AvailableFoodPage({ searchParams }) {
                 </span>
               ) : null}
             </p>
-            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-semibold text-muted shadow-soft">
+            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-graphite px-3.5 py-1.5 text-xs font-semibold text-muted shadow-soft">
               <Icon icon={faArrowUpWideShort} className="h-3.5 w-3.5 text-emerald" />
-              Sorted by: <span className="text-forest">{sortLabel}</span>
+              Sorted by: <span className="text-softemerald">{sortLabel}</span>
             </p>
           </div>
 
@@ -163,11 +163,11 @@ export default async function AvailableFoodPage({ searchParams }) {
               <div className="relative px-6 py-12 text-center sm:px-12">
                 <div
                   className="pointer-events-none absolute inset-0 opacity-50"
-                  style={{ backgroundImage: 'radial-gradient(rgba(18,134,90,0.12) 1px, transparent 1px)', backgroundSize: '22px 22px' }}
+                  style={{ backgroundImage: 'radial-gradient(rgba(71,122,96,0.12) 1px, transparent 1px)', backgroundSize: '22px 22px' }}
                   aria-hidden="true"
                 />
                 <div className="relative mx-auto max-w-lg">
-                  <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-mint text-forest shadow-soft">
+                  <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-mint text-softemerald shadow-soft">
                     <Icon icon={faUtensils} className="h-7 w-7" />
                   </span>
                   <h2 className="mt-5 font-display text-2xl font-extrabold text-ink">
@@ -215,7 +215,7 @@ export default async function AvailableFoodPage({ searchParams }) {
             params={{ q, category, area, sort: sort !== 'soonest' ? sort : '' }}
           />
 
-          <Reveal className="mt-10 flex items-start gap-3.5 rounded-3xl border border-line bg-white px-5 py-4 text-[13px] leading-relaxed text-muted shadow-card sm:px-6">
+          <Reveal className="mt-10 flex items-start gap-3.5 rounded-3xl border border-line bg-graphite px-5 py-4 text-[13px] leading-relaxed text-muted shadow-card sm:px-6">
             <span className="icon-tile h-10 w-10 shrink-0 rounded-xl">
               <Icon icon={faShieldHalved} className="h-4 w-4" />
             </span>

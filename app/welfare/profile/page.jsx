@@ -72,8 +72,8 @@ function VerificationCard({ org }) {
     <section
       className={cn(
         'card p-5 sm:p-6',
-        org.verificationStatus === 'rejected' && 'border-[#F7CCCC]',
-        org.verificationStatus === 'pending' && 'border-[#F6E3B4]',
+        org.verificationStatus === 'rejected' && 'border-[#5A3A34]',
+        org.verificationStatus === 'pending' && 'border-[#5A4A2A]',
         org.verificationStatus === 'approved' && 'border-emerald-100'
       )}
     >
@@ -82,9 +82,9 @@ function VerificationCard({ org }) {
           <span
             className={cn(
               'flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl',
-              org.verificationStatus === 'approved' && 'bg-mint text-forest',
-              org.verificationStatus === 'rejected' && 'bg-[#FDECEC] text-[#B42E2E]',
-              org.verificationStatus !== 'approved' && org.verificationStatus !== 'rejected' && 'bg-[#FDF4DF] text-[#8A5A00]'
+              org.verificationStatus === 'approved' && 'bg-mint text-softemerald',
+              org.verificationStatus === 'rejected' && 'bg-[#3A2622] text-[#D89A91]',
+              org.verificationStatus !== 'approved' && org.verificationStatus !== 'rejected' && 'bg-[#332B1C] text-[#D9B878]'
             )}
           >
             <Icon icon={meta.icon} className="h-5 w-5" />
@@ -297,7 +297,7 @@ export default function WelfareProfilePage() {
               <FormAlert message={formError} className="mt-4" />
 
               {resubmitting ? (
-                <p className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#F6E3B4] bg-[#FDF8EA] px-4 py-3 text-[13px] leading-relaxed text-[#7a5200]">
+                <p className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] px-4 py-3 text-[13px] leading-relaxed text-[#D9B878]">
                   <Icon icon={faTriangleExclamation} className="mt-0.5 h-4 w-4 shrink-0" />
                   Saving this form will resubmit your organization for admin verification. Make sure your details and
                   documents are complete.
@@ -371,7 +371,7 @@ export default function WelfareProfilePage() {
                           className={cn(
                             'flex min-h-12 cursor-pointer items-center gap-2 rounded-2xl border px-3 py-2.5 text-[13px] font-medium transition active:scale-[0.98]',
                             active
-                              ? 'border-emerald bg-mint/70 text-forest shadow-soft ring-2 ring-emerald/15'
+                              ? 'border-emerald bg-mint/70 text-softemerald shadow-soft ring-2 ring-emerald/15'
                               : 'border-line bg-canvas text-ink hover:border-emerald/40'
                           )}
                         >
@@ -379,7 +379,7 @@ export default function WelfareProfilePage() {
                           <span
                             className={cn(
                               'flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 transition',
-                              active ? 'border-emerald bg-emerald text-white' : 'border-line bg-white text-transparent'
+                              active ? 'border-emerald bg-emerald text-white' : 'border-line bg-graphite text-transparent'
                             )}
                             aria-hidden="true"
                           >
@@ -439,7 +439,7 @@ export default function WelfareProfilePage() {
                           <button
                             type="button"
                             onClick={() => setDocs((items) => items.filter((_, i) => i !== index))}
-                            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-white text-muted transition hover:border-[#F7CCCC] hover:text-danger active:scale-95"
+                            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-graphite text-muted transition hover:border-[#5A3A34] hover:text-danger active:scale-95"
                             aria-label={`Remove document ${index + 1}`}
                           >
                             <Icon icon={faTrashCan} className="h-4 w-4" />
@@ -456,7 +456,7 @@ export default function WelfareProfilePage() {
                   {!isSubmitting ? <Icon icon={faFloppyDisk} className="h-4 w-4" /> : null}
                   {isSubmitting ? 'Saving…' : resubmitting ? 'Save and resubmit for verification' : 'Save organization profile'}
                 </Button>
-                <span className={isDirty ? 'text-xs font-semibold text-[#8A5A00]' : 'text-xs text-muted'}>
+                <span className={isDirty ? 'text-xs font-semibold text-[#D9B878]' : 'text-xs text-muted'}>
                   {isDirty ? 'You have unsaved changes.' : 'No unsaved changes.'}
                 </span>
               </div>
@@ -495,8 +495,8 @@ export default function WelfareProfilePage() {
               </div>
             </dl>
             {!data.account?.emailVerified ? (
-              <div className="mt-4 rounded-2xl border border-[#F6E3B4] bg-[#FDF8EA] p-4">
-                <p className="text-[13px] leading-relaxed text-[#7a5200]">
+              <div className="mt-4 rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] p-4">
+                <p className="text-[13px] leading-relaxed text-[#D9B878]">
                   Verify your email to keep your account secure. If email delivery is not configured, a development link
                   is shown here.
                 </p>

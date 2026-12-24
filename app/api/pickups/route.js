@@ -9,6 +9,7 @@ import { VERIFICATION_STATUSES } from '@/lib/constants';
 import { expireStaleDonations, expirePickupCodes } from '@/lib/lifecycle';
 import { appUrl } from '@/lib/email';
 import { serialize } from '@/lib/serialize';
+import { displayPickupSecrets, isLegacyPickupRecord, legacyMigrationUpdate } from '@/lib/pickupSecurity';
 
 export const dynamic = 'force-dynamic';
 
@@ -44,8 +45,20 @@ export async function GET(req) {
     if (status === 'awaiting_ready') query._id = null; // only synthetic items below
 
     let finder = PickupVerification.find(query).sort({ createdAt: -1 }).limit(100);
-    if (user.role === 'donor') finder = finder.select('+code +token');
+    if (user.role === 'donor') finder = finder.select('+code +token +codeCipher +tokenCipher +codeHash +tokenHash');
     const verifications = await finder.lean();
+    // Opportunistically migrate the donor's legacy plaintext codes to
+    // hash+cipher (same code/QR keeps working for the organization).
+    if (user.role === 'donor') {
+      await Promise.all(
+        verifications
+          .filter((v) => v.status === 'active' && isLegacyPickupRecord(v))
+          .map((v) => {
+            const migration = legacyMigrationUpdate(v);
+            return migration ? PickupVerification.updateOne({ _id: v._id }, migration) : null;
+          })
+      );
+    }
 
     // Accepted requests that do not have a pickup verification record yet.
     let pendingReady = [];
@@ -128,9 +141,12 @@ export async function GET(req) {
         usedAt: v.usedAt,
         method: v.method,
         requestId: String(v.request),
-        code: isDonor && v.status === 'active' ? v.code : undefined,
-        token: isDonor && v.status === 'active' ? v.token : undefined,
-        qrPayload: isDonor && v.status === 'active' ? appUrl(`/welfare/verify?token=${v.token}`) : undefined,
+        code: isDonor && v.status === 'active' ? displayPickupSecrets(v).code : undefined,
+        attempts: v.attempts || 0,
+        lockedUntil: v.lockedUntil || null,
+        boundVolunteer: v.volunteer ? String(v.volunteer) : null,
+        token: isDonor && v.status === 'active' ? displayPickupSecrets(v).token : undefined,
+        qrPayload: isDonor && v.status === 'active' ? appUrl(`/welfare/verify?token=${displayPickupSecrets(v).token}`) : undefined,
         donation: shapeDonation(donation, revealAddress, isWelfare, isAdmin),
         organization: shapeOrg(orgMap.get(String(v.organization))),
         request: request

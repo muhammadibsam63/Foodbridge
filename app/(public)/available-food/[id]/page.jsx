@@ -39,6 +39,9 @@ import Badge, { StatusBadge } from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
 import FoodImage from '@/components/ui/FoodImage';
 import LocationMap from '@/components/map/LocationMap';
+import SafetyPanel from '@/components/public/SafetyPanel';
+import ReportDisputeActions from '@/components/dashboard/ReportDisputeActions';
+import ExpiryChip from '@/components/public/ExpiryChip';
 import RequestForm from '@/components/forms/RequestForm';
 
 export const dynamic = 'force-dynamic';
@@ -117,11 +120,11 @@ export default async function FoodDetailPage({ params }) {
       <div className="pointer-events-none absolute -right-32 top-0 h-80 w-80 rounded-full bg-mint blur-3xl" aria-hidden="true" />
       <div className="container-x relative">
         <nav className="flex flex-wrap items-center gap-1.5 text-[13px] text-muted" aria-label="Breadcrumb">
-          <Link href="/" className="rounded-md font-medium transition hover:text-forest">
+          <Link href="/" className="rounded-md font-medium transition hover:text-softemerald">
             Home
           </Link>
           <Icon icon={faChevronRight} className="h-3 w-3 text-muted/60" />
-          <Link href="/available-food" className="rounded-md font-medium transition hover:text-forest">
+          <Link href="/available-food" className="rounded-md font-medium transition hover:text-softemerald">
             Available Food
           </Link>
           <Icon icon={faChevronRight} className="h-3 w-3 text-muted/60" />
@@ -147,21 +150,21 @@ export default async function FoodDetailPage({ params }) {
                   </Badge>
                   <StatusBadge status={shaped.status} className="shadow-soft" />
                   {shaped.descriptionAiGenerated ? (
-                    <Badge tone="slate" className="border-white/40 bg-white/90 text-forest backdrop-blur">
+                    <Badge tone="slate" className="border-white/40 bg-graphite/90 text-softemerald backdrop-blur">
                       <Icon icon={faWandMagicSparkles} className="h-3 w-3" />
                       AI-assisted description
                     </Badge>
                   ) : null}
                 </div>
                 <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-bold text-forest shadow-soft backdrop-blur">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-graphite/95 px-3.5 py-1.5 text-xs font-bold text-softemerald shadow-soft backdrop-blur">
                     <Icon icon={faLocationDot} className="h-3.5 w-3.5 text-emerald" />
                     {shaped.pickupArea}, Karachi · approximate area
                   </span>
                   <span
                     className={cn(
                       'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold shadow-soft backdrop-blur',
-                      closingSoon ? 'bg-[#FDF4DF]/95 text-[#8A5A00]' : 'bg-mint/95 text-forest'
+                      closingSoon ? 'bg-[#332B1C]/95 text-[#D9B878]' : 'bg-mint/95 text-softemerald'
                     )}
                   >
                     <Icon icon={closingSoon ? faHourglassHalf : faClock} className="h-3.5 w-3.5" />
@@ -216,7 +219,7 @@ export default async function FoodDetailPage({ params }) {
                   </div>
                 ) : null}
 
-                <div className="mt-6 flex items-start gap-3 rounded-3xl border border-[#F6E3B4] bg-[#FDF8EA] p-5 text-sm leading-relaxed text-[#7a5200]">
+                <div className="mt-6 flex items-start gap-3 rounded-3xl border border-[#5A4A2A] bg-[#2E2A1E] p-5 text-sm leading-relaxed text-[#D9B878]">
                   <Icon icon={faTriangleExclamation} className="mt-0.5 h-5 w-5 shrink-0" />
                   <p>
                     <strong className="font-extrabold">Not safety-certified.</strong> {SAFETY_DISCLAIMER} Details on this
@@ -244,14 +247,14 @@ export default async function FoodDetailPage({ params }) {
                     <li key={row.label} className="relative flex gap-4 pl-1">
                       <span
                         className={cn(
-                          'relative z-10 mt-1 h-[15px] w-[15px] shrink-0 rounded-full border-[3px] border-white shadow-soft',
+                          'relative z-10 mt-1 h-[15px] w-[15px] shrink-0 rounded-full border-[3px] border-charcoal shadow-soft',
                           row.strong ? 'bg-emerald' : 'bg-emerald-200'
                         )}
                         aria-hidden="true"
                       />
                       <div className="min-w-0">
                         <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">{row.label}</p>
-                        <p className={cn('mt-0.5 text-sm', row.strong ? 'font-extrabold text-forest' : 'font-semibold text-ink')}>
+                        <p className={cn('mt-0.5 text-sm', row.strong ? 'font-extrabold text-softemerald' : 'font-semibold text-ink')}>
                           {row.value}
                         </p>
                       </div>
@@ -261,7 +264,7 @@ export default async function FoodDetailPage({ params }) {
                 <p
                   className={cn(
                     'mt-6 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold',
-                    closingSoon ? 'bg-[#FDF4DF] text-[#8A5A00]' : 'bg-mint text-forest'
+                    closingSoon ? 'bg-[#332B1C] text-[#D9B878]' : 'bg-mint text-softemerald'
                   )}
                 >
                   <Icon icon={closingSoon ? faHourglassHalf : faClock} className="h-3.5 w-3.5" />
@@ -277,7 +280,7 @@ export default async function FoodDetailPage({ params }) {
                   Listed by
                 </h2>
                 <div className="mt-6 flex items-center gap-3.5">
-                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-3xl bg-mint text-forest">
+                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-3xl bg-mint text-softemerald">
                     <Icon icon={faUser} className="h-6 w-6" />
                   </span>
                   <div className="min-w-0">
@@ -296,7 +299,7 @@ export default async function FoodDetailPage({ params }) {
                 </p>
                 <Link
                   href="/how-it-works"
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-emerald transition hover:text-forest"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-emerald transition hover:text-softemerald"
                 >
                   How pickup verification works
                   <Icon icon={faArrowRight} className="h-3.5 w-3.5" />
@@ -332,12 +335,15 @@ export default async function FoodDetailPage({ params }) {
                 <p className="px-6 py-10 text-center text-sm text-muted">Map preview is not available for this area.</p>
               )}
             </Reveal>
+
+            <SafetyPanel donation={shaped} />
+            <ReportDisputeActions donationId={shaped._id} status={shaped.status} />
           </div>
 
           {/* Action column */}
           <aside className="min-w-0 lg:sticky lg:top-24">
             <Reveal delay={0.05} className="card relative overflow-hidden p-6 shadow-lift sm:p-7">
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-forest via-emerald to-fresh" aria-hidden="true" />
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-goldmuted via-gold to-emeralddeep" aria-hidden="true" />
               <div className="flex items-center gap-3">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-forest text-white shadow-lift">
                   <Icon icon={faShieldHalved} className="h-5 w-5" />
@@ -364,7 +370,7 @@ export default async function FoodDetailPage({ params }) {
                 </div>
                 <div className="rounded-2xl bg-soft px-2 py-3">
                   <dt className="text-[10px] font-semibold uppercase tracking-wide text-muted">Closes</dt>
-                  <dd className={cn('mt-1 truncate text-[13px] font-extrabold', closingSoon ? 'text-[#8A5A00]' : 'text-forest')}>
+                  <dd className={cn('mt-1 truncate text-[13px] font-extrabold', closingSoon ? 'text-[#D9B878]' : 'text-softemerald')}>
                     {timeUntil(shaped.pickupWindowEnd).replace(' left', '')}
                   </dd>
                 </div>
@@ -402,14 +408,14 @@ export default async function FoodDetailPage({ params }) {
                     Go to my dashboard
                   </Button>
                   {viewerState.role === 'donor' ? (
-                    <Link href="/login" className="mt-4 block text-center text-[13px] font-medium text-muted transition hover:text-forest">
+                    <Link href="/login" className="mt-4 block text-center text-[13px] font-medium text-muted transition hover:text-softemerald">
                       Want to collect food instead? Sign in with a welfare organization account.
                     </Link>
                   ) : null}
                 </div>
               ) : viewerState.orgVerification !== 'approved' ? (
                 <div className="mt-5">
-                  <div className="flex items-start gap-2.5 rounded-2xl border border-[#F6E3B4] bg-[#FDF8EA] p-4 text-sm leading-relaxed text-[#7a5200]">
+                  <div className="flex items-start gap-2.5 rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] p-4 text-sm leading-relaxed text-[#D9B878]">
                     <Icon icon={faTriangleExclamation} className="mt-0.5 h-4 w-4 shrink-0" />
                     <p>
                       {viewerState.orgVerification === 'pending'
@@ -425,7 +431,7 @@ export default async function FoodDetailPage({ params }) {
                 </div>
               ) : viewerState.alreadyRequested ? (
                 <div className="mt-5">
-                  <div className="flex items-start gap-2.5 rounded-2xl border border-emerald-100 bg-mint/70 p-4 text-sm leading-relaxed text-forest">
+                  <div className="flex items-start gap-2.5 rounded-2xl border border-emerald-100 bg-mint/70 p-4 text-sm leading-relaxed text-softemerald">
                     <Icon icon={faCircleCheck} className="mt-0.5 h-4 w-4 shrink-0 text-emerald" />
                     <p>
                       Your organization already sent a request for this donation. You will get a notification when the
@@ -472,7 +478,7 @@ export default async function FoodDetailPage({ params }) {
 
             <Link
               href="/available-food"
-              className="mt-5 inline-flex items-center gap-2 rounded-xl text-sm font-bold text-emerald transition hover:text-forest"
+              className="mt-5 inline-flex items-center gap-2 rounded-xl text-sm font-bold text-emerald transition hover:text-softemerald"
             >
               <Icon icon={faArrowLeft} className="h-4 w-4" />
               Back to all available food

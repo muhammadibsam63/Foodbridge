@@ -141,7 +141,7 @@ export default function AdminDonorsPage() {
                   <tr key={u._id} className="align-top transition hover:bg-soft/50">
                     <td className="table-td">
                       <div className="flex items-start gap-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-mint text-[13px] font-bold text-forest">{initials(u.name)}</span>
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-mint text-[13px] font-bold text-softemerald">{initials(u.name)}</span>
                         <div className="min-w-0">
                           <p className="font-semibold text-ink">{u.name}</p>
                           <p className="mt-0.5 break-all text-xs text-muted">{u.email}</p>
@@ -239,7 +239,7 @@ export default function AdminDonorsPage() {
               <span className="num text-xs text-muted">{detail.stats?.donations ?? 0} listed · {detail.stats?.completed ?? 0} completed</span>
             </div>
             {detail.suspendedReason ? (
-              <p className="rounded-xl border border-[#F7CCCC] bg-[#FDECEC] px-3.5 py-3 text-[13px] leading-relaxed text-[#8f2626]">
+              <p className="rounded-xl border border-[#5A3A34] bg-[#3A2622] px-3.5 py-3 text-[13px] leading-relaxed text-[#D89A91]">
                 <span className="font-semibold">Suspension reason: </span>{detail.suspendedReason}
               </p>
             ) : null}
@@ -269,7 +269,7 @@ export default function AdminDonorsPage() {
           </>
         }
       >
-        <div className="mb-4 flex items-start gap-3 rounded-xl border border-[#F7CCCC] bg-[#FDECEC] p-3.5 text-sm text-[#8f2626]">
+        <div className="mb-4 flex items-start gap-3 rounded-xl border border-[#5A3A34] bg-[#3A2622] p-3.5 text-sm text-[#D89A91]">
           <Icon icon={faTriangleExclamation} className="mt-0.5 h-5 w-5 shrink-0" />
           <p>Suspending is recorded in the activity log and the donor is notified with your reason.</p>
         </div>

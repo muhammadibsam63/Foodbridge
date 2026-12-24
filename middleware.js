@@ -9,16 +9,21 @@ export function middleware(req) {
 
   // CSRF protection: block cross-site state-changing API calls.
   if (pathname.startsWith('/api/') && MUTATING_METHODS.has(req.method)) {
+    // Fetch Metadata: browsers label cross-site requests explicitly.
+    if (req.headers.get('sec-fetch-site') === 'cross-site') {
+      return NextResponse.json({ error: 'Cross-site request blocked.' }, { status: 403 });
+    }
     const origin = req.headers.get('origin');
     if (origin) {
       let originHost = '';
       try {
         originHost = new URL(origin).host;
       } catch {
-        originHost = '';
+        // An unparsable Origin on a mutating request is never legitimate.
+        return NextResponse.json({ error: 'Cross-site request blocked.' }, { status: 403 });
       }
       const host = req.headers.get('host');
-      if (originHost && host && originHost !== host) {
+      if (!host || originHost !== host) {
         return NextResponse.json({ error: 'Cross-site request blocked.' }, { status: 403 });
       }
     }

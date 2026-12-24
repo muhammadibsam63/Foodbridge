@@ -1,6 +1,7 @@
 import { connectDB } from '@/lib/mongodb';
 import Notification from '@/models/Notification';
-import { requireUser, ok, handleError, parsePagination } from '@/lib/api';
+import { requireUser, ok, fail, handleError, parsePagination } from '@/lib/api';
+import { NOTIFICATION_CATEGORIES } from '@/lib/constants';
 import { serialize } from '@/lib/serialize';
 
 export const dynamic = 'force-dynamic';
@@ -17,6 +18,9 @@ export async function GET(req) {
 
     const query = { user: auth.user.id };
     if (unreadOnly) query.read = false;
+    const category = searchParams.get('category') || '';
+    if (category && !NOTIFICATION_CATEGORIES.includes(category)) return fail('Unknown notification category.', 422);
+    if (category) query.category = category;
 
     const [docs, total, unreadCount] = await Promise.all([
       Notification.find(query).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),

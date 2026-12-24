@@ -55,11 +55,12 @@ function encodePng(width, height, rgba) {
 }
 
 const lerp = (a, b, t) => a + (b - a) * t;
-const TOP = [10, 110, 76];
-const BOTTOM = [5, 70, 50];
-const MINT = [221, 245, 232];
-const WHITE = [255, 255, 255];
-const LEAF = [79, 201, 138];
+// Obsidian / Ivory / Champagne Gold (FoodBridge 2.0)
+const TOP = [25, 26, 23]; // graphite #191A17
+const BOTTOM = [17, 18, 16]; // obsidian #111210
+const MINT = [233, 227, 215]; // cream #E9E3D7 (bridge arc)
+const WHITE = [244, 240, 231]; // ivory #F4F0E7 (deck)
+const LEAF = [200, 169, 107]; // champagne gold #C8A96B
 
 /* Colour at normalized point (x,y in 0..1 square) for the brand mark.
    maskable: extra padding so the mark sits in the safe zone.
@@ -124,7 +125,7 @@ function markPixel(x, y, { maskable = false, rounded = true } = {}) {
     const t = ux / L + 0.5;
     if (Math.abs(uy) <= W * Math.sin(Math.PI * t)) {
       paint(LEAF);
-      if (Math.abs(uy) < 0.01) paint([7, 92, 66]);
+      if (Math.abs(uy) < 0.01) paint([126, 104, 63]); // gold deep vein
     }
   }
 

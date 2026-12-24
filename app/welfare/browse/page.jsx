@@ -107,7 +107,7 @@ export default async function WelfareBrowsePage({ searchParams }) {
               <div key={donation._id} className="flex flex-col">
                 <DonationCard donation={donation} href={`/welfare/browse/${donation._id}`} />
                 {existing ? (
-                  <p className="mt-2 flex min-h-10 items-center justify-center gap-2 rounded-xl border border-line bg-white px-3.5 py-2 text-center text-xs font-semibold text-muted">
+                  <p className="mt-2 flex min-h-10 items-center justify-center gap-2 rounded-xl border border-line bg-graphite px-3.5 py-2 text-center text-xs font-semibold text-muted">
                     Your request status: <StatusBadge status={existing} />
                   </p>
                 ) : null}
@@ -141,7 +141,7 @@ export default async function WelfareBrowsePage({ searchParams }) {
 
       <PaginationLinks className="mt-8" page={page} totalPages={totalPages} basePath="/welfare/browse" params={params} />
 
-      <p className="mt-8 flex items-start gap-2.5 rounded-2xl border border-line bg-white px-5 py-4 text-[13px] leading-relaxed text-muted">
+      <p className="mt-8 flex items-start gap-2.5 rounded-2xl border border-line bg-graphite px-5 py-4 text-[13px] leading-relaxed text-muted">
         <Icon icon={faShieldHalved} className="mt-0.5 h-4 w-4 shrink-0 text-emerald" />
         <span>
           <strong className="font-semibold text-ink">Food safety note:</strong> {SAFETY_DISCLAIMER}

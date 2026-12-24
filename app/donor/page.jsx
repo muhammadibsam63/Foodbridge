@@ -19,6 +19,7 @@ import { categoryImage } from '@/lib/constants';
 import { formatQuantity, relativeTime } from '@/utils/format';
 import Icon from '@/components/ui/Icon';
 import PageHeader from '@/components/dashboard/PageHeader';
+import GamificationPanel from '@/components/dashboard/GamificationPanel';
 import StatCard from '@/components/dashboard/StatCard';
 import Stagger from '@/components/dashboard/Stagger';
 import { AlertBanner, ErrorCard, QuickAction, SectionCard, ViewAllLink } from '@/components/dashboard/blocks';
@@ -107,6 +108,8 @@ export default function DonorOverviewPage() {
         />
       </Stagger>
 
+      <GamificationPanel data={data} title="Your recognition" className="mt-5" />
+
       <Stagger className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4" stagger={0.05}>
         <QuickAction href="/donor/donations/new" icon={faHandHoldingHeart} title="Add a donation" description="List surplus food in minutes" tone="forest" />
         <QuickAction href="/donor/requests" icon={faInbox} title="Incoming requests" description={stats.pendingRequests > 0 ? `${stats.pendingRequests} waiting for you` : 'Review organization requests'} tone={stats.pendingRequests > 0 ? 'amber' : 'mint'} />
@@ -163,14 +166,14 @@ export default function DonorOverviewPage() {
                           <FoodImage src={d.imageUrl || categoryImage(d.category)} alt={d.title} sizes="48px" />
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm font-semibold text-ink group-hover:text-forest">{d.title}</span>
+                          <span className="block truncate text-sm font-semibold text-ink group-hover:text-softemerald">{d.title}</span>
                           <span className="mt-0.5 block truncate text-xs text-muted">
                             {formatQuantity(d.quantity, d.quantityUnit)} · {d.pickupArea}
                             {d.pendingRequestsCount > 0 ? ` · ${d.pendingRequestsCount} pending request${d.pendingRequestsCount === 1 ? '' : 's'}` : ''}
                           </span>
                         </span>
                         {d.pendingRequestsCount > 0 ? (
-                          <span className="num hidden shrink-0 rounded-full bg-[#FDF4DF] px-2.5 py-1 text-[11px] font-bold text-[#8A5A00] sm:inline">
+                          <span className="num hidden shrink-0 rounded-full bg-[#332B1C] px-2.5 py-1 text-[11px] font-bold text-[#D9B878] sm:inline">
                             {d.pendingRequestsCount} waiting
                           </span>
                         ) : null}
@@ -189,7 +192,7 @@ export default function DonorOverviewPage() {
                 <ol className="relative divide-y divide-line">
                   {data.recentActivity.map((item) => (
                     <li key={item._id} className="flex items-start gap-3.5 px-5 py-3.5 sm:px-6">
-                      <span className="relative mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mint text-forest">
+                      <span className="relative mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mint text-softemerald">
                         <span className="h-2 w-2 rounded-full bg-emerald" aria-hidden="true" />
                       </span>
                       <div className="min-w-0 flex-1">

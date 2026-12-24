@@ -187,7 +187,7 @@ export default function AdminVolunteersPage() {
                 <tr key={volunteer.id} className="align-top transition hover:bg-soft/50">
                   <td className="table-td">
                     <div className="flex items-start gap-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-mint text-[13px] font-bold text-forest">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-mint text-[13px] font-bold text-softemerald">
                         {initials(volunteer.name)}
                       </span>
                       <div className="min-w-0">
@@ -298,7 +298,7 @@ export default function AdminVolunteersPage() {
               placeholder="Short reason recorded with this decision."
             />
           ) : (
-            <p className="flex items-start gap-2.5 rounded-2xl border border-emerald-100 bg-mint/50 px-4 py-3.5 text-sm leading-relaxed text-forest">
+            <p className="flex items-start gap-2.5 rounded-2xl border border-emerald-100 bg-mint/50 px-4 py-3.5 text-sm leading-relaxed text-softemerald">
               <Icon icon={faCircleCheck} className="mt-0.5 h-4 w-4 shrink-0" />
               The volunteer is notified about this decision.
             </p>

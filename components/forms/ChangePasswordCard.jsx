@@ -54,7 +54,7 @@ function PasswordField({ id, label, error, autoComplete, registration }) {
           onClick={() => setVisible((v) => !v)}
           aria-label={visible ? 'Hide password' : 'Show password'}
           aria-pressed={visible}
-          className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-muted transition hover:bg-soft hover:text-forest"
+          className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-muted transition hover:bg-soft hover:text-softemerald"
         >
           <Icon icon={visible ? faEyeSlash : faEye} className="h-4 w-4" />
         </button>

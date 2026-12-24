@@ -8,7 +8,7 @@ import { getCurrentUser } from '@/lib/auth';
 import { requireUser, ok, fail, readJson, handleError, checkRate, zodFail } from '@/lib/api';
 import { donationSchema } from '@/lib/validation';
 import { AREA_MAP } from '@/lib/constants';
-import { expireStaleDonations } from '@/lib/lifecycle';
+import { canTransition, expireStaleDonations, statusHistoryEntry } from '@/lib/lifecycle';
 import { logActivity } from '@/lib/activity';
 import { fullDonation, publicDonation } from '@/lib/shapes';
 
@@ -152,14 +152,25 @@ export async function PATCH(req, { params }) {
       lng,
       location: lat != null && lng != null ? { type: 'Point', coordinates: [lng, lat] } : undefined,
       specialInstructions: data.specialInstructions || '',
+      allergens: data.allergens || [],
+      packaging: data.packaging || '',
+      preparedAt: data.preparedAt || data.preparationAt,
+      handlingInstructions: data.handlingInstructions || '',
+      qualityNotes: data.qualityNotes || '',
       safetyAcknowledged: true,
       status: publishNow ? 'available' : 'draft',
     };
+    const nextStatus = $set.status;
+    if (nextStatus !== existing.status && !canTransition(existing.status, nextStatus)) {
+      return fail(`This donation cannot move from ${existing.status} to ${nextStatus}.`, 409);
+    }
     if (publishNow && existing.status === 'draft') $set.publishedAt = new Date();
 
     const updated = await Donation.findOneAndUpdate(
-      { _id: id, donor: auth.user.id, status: { $in: ['draft', 'available'] } },
-      { $set },
+      { _id: id, donor: auth.user.id, status: existing.status },
+      nextStatus === existing.status
+        ? { $set }
+        : { $set, $push: { statusHistory: statusHistoryEntry(existing.status, nextStatus, auth.user, 'Edited by donor') } },
       { new: true, runValidators: true }
     );
     if (!updated) return fail('The donation changed before your edit was saved. Refresh and try again.', 409);

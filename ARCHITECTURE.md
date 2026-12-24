@@ -309,3 +309,30 @@ Not yet tested: physical phone/iOS Safari, real email delivery, Cloudinary live 
 - Rate limiting is per-instance (in-memory), suitable for the demo scale.
 - Pickup code/token stored plaintext server-side (`select:false`), not hashed.
 - Distribution events (partial allowed) track received/distributed/remaining by computation; completion remains the separate request-complete step. Reconciliation is a read-only detector (`lib/lifecycle.js`), never an auto-repair.
+
+## 2.0 additions
+
+- Lifecycle engine (`lib/lifecycle.js`): transition map including
+  `disputed`, `statusHistory` appended on every transition, opportunistic
+  expiry/reminder sweeps (throttled, per-process; no cron).
+- Pickup security (`lib/pickupSecurity.js`): HMAC-SHA256 hash at rest,
+  AES-encrypted display copy for the owning donor, attempt lockout,
+  legacy plaintext dual-verify with on-touch migration.
+- Notifications (`lib/notifications.js`): category mapping, per-user
+  preferences (`account` always delivered), dedupe keys.
+- Reports/disputes: `Report` model, `/api/reports`, admin abuse queue,
+  `/api/donations/:id/dispute` (participant raise, admin resolve).
+- Admin ops: `/api/admin/health`, `/api/admin/ai-usage` (activity-log
+  aggregates, no prompts stored), `/api/admin/platform-config`
+  (whitelisted keys; maintenanceMode stored, not yet enforced).
+- AI: `services/aiService.js` mode-labelled (`ai` vs `basic`) results,
+  `lib/aiInsights.js`, `lib/demandPrediction.js`, matching scorers;
+  endpoints under `/api/ai/*`. Basic mode is deterministic and fact-only.
+- Gamification: `lib/gamification.js` + `lib/gamificationData.js`
+  aggregates from verified activity; certificate fingerprint code.
+- Frontend: Obsidian/Ivory/Champagne-Gold tokens, Manrope/Inter,
+  `AdminOpsPanels`, `ReportDisputeActions`, `GamificationPanel`
+  (self-loading), `SafetyPanel`/`ExpiryChip`; PWA icons generated at
+  prebuild by `scripts/generate-pwa-icons.mjs` (pure Node PNG encoder).
+- Caches (public stats, platform config) and rate limits are per-process;
+  cold starts pay Mongo connect plus sweep on first request.

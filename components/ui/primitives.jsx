@@ -13,7 +13,7 @@ import { cn } from '@/utils/cn';
 export function Spinner({ className = 'h-5 w-5' }) {
   return (
     <span
-      className={cn('inline-block animate-spin rounded-full border-[2.5px] border-emerald-100 border-t-emerald', className)}
+      className={cn('inline-block animate-spin rounded-full border-[2.5px] border-charcoal border-t-gold', className)}
       role="status"
       aria-label="Loading"
     />
@@ -137,7 +137,7 @@ export function Tooltip({ label, children }) {
       {children}
       <span
         role="tooltip"
-        className="pointer-events-none absolute -top-9 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-lg bg-ink px-2.5 py-1 text-xs font-medium text-white opacity-0 shadow-pop transition duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
+        className="pointer-events-none absolute -top-9 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-lg border border-line bg-charcoal px-2.5 py-1 text-xs font-medium text-white opacity-0 shadow-pop transition duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
       >
         {label}
       </span>
@@ -171,7 +171,7 @@ export function Dropdown({ trigger, children, align = 'right', className }) {
           role="menu"
           onClick={() => setOpen(false)}
           className={cn(
-            'animate-pop absolute top-full z-40 mt-2 min-w-56 overflow-hidden rounded-2xl border border-line bg-white p-1.5 shadow-pop',
+            'animate-pop absolute top-full z-40 mt-2 min-w-56 overflow-hidden rounded-2xl border border-line bg-graphite p-1.5 shadow-pop',
             align === 'right' ? 'right-0' : 'left-0'
           )}
         >
@@ -239,7 +239,7 @@ export function FileUpload({ label, hint, accept, onFile, previewUrl, progress, 
         {previewUrl ? (
           <img src={previewUrl} alt="Upload preview" className="max-h-44 w-auto rounded-xl object-cover shadow-card" />
         ) : (
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-emerald shadow-soft">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-graphite text-emerald shadow-soft">
             <Icon icon={faCloudArrowUp} className="h-5 w-5" />
           </span>
         )}
@@ -277,7 +277,7 @@ export function ImagePreview({ src, alt = 'Preview', onRemove, className }) {
           type="button"
           onClick={onRemove}
           aria-label="Remove image"
-          className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-ink/60 text-white backdrop-blur transition hover:bg-danger"
+          className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur transition hover:bg-danger"
         >
           <Icon icon={faXmark} className="h-4 w-4" />
         </button>

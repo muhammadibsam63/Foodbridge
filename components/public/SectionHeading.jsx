@@ -8,10 +8,10 @@ export default function SectionHeading({ eyebrow, title, description, align = 'l
   return (
     <Reveal className={cn(centered && 'mx-auto max-w-2xl text-center', className)}>
       {eyebrow ? (
-        <span className={cn('eyebrow', centered && 'justify-center', dark && 'text-mint')}>
-          <span className={cn('h-px w-7', dark ? 'bg-mint/60' : 'bg-emerald/50')} aria-hidden="true" />
+        <span className={cn('eyebrow', centered && 'justify-center', dark && 'text-gold')}>
+          <span className={cn('h-px w-7', 'bg-gold')} aria-hidden="true" />
           {eyebrow}
-          {centered ? <span className={cn('h-px w-7', dark ? 'bg-mint/60' : 'bg-emerald/50')} aria-hidden="true" /> : null}
+          {centered ? <span className={cn('h-px w-7', 'bg-gold')} aria-hidden="true" /> : null}
         </span>
       ) : null}
       <h2 className={cn('h-section mt-4 text-balance', dark && 'text-white')}>{title}</h2>

@@ -52,7 +52,7 @@ export default function Faq({ items = FAQ_ITEMS }) {
           <div
             key={item.q}
             className={cn(
-              'overflow-hidden rounded-3xl border bg-white transition duration-300',
+              'overflow-hidden rounded-3xl border bg-graphite transition duration-300',
               isOpen ? 'border-emerald/30 shadow-lift' : 'border-line shadow-card hover:border-emerald/25'
             )}
           >
@@ -68,7 +68,7 @@ export default function Faq({ items = FAQ_ITEMS }) {
                 <span
                   className={cn(
                     'num hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl font-display text-sm font-extrabold sm:flex',
-                    isOpen ? 'bg-forest text-white' : 'bg-mint text-forest'
+                    isOpen ? 'bg-forest text-white' : 'bg-mint text-softemerald'
                   )}
                   aria-hidden="true"
                 >
@@ -78,7 +78,7 @@ export default function Faq({ items = FAQ_ITEMS }) {
                 <span
                   className={cn(
                     'flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition duration-300',
-                    isOpen ? 'rotate-45 border-forest bg-forest text-white' : 'border-line bg-white text-muted'
+                    isOpen ? 'rotate-45 border-forest bg-forest text-white' : 'border-line bg-graphite text-muted'
                   )}
                   aria-hidden="true"
                 >

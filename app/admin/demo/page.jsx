@@ -54,7 +54,7 @@ function DemoOffState() {
         description="This environment is running on production data, so demo seeding and reset are disabled here. Nothing on this page can change real records."
       />
       <div className="card max-w-3xl p-6 sm:p-8">
-        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-mint text-forest">
+        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-mint text-softemerald">
           <Icon icon={faFlask} className="h-6 w-6" />
         </span>
         <h2 className="mt-4 font-display text-lg font-extrabold tracking-tight text-ink">
@@ -64,7 +64,7 @@ function DemoOffState() {
           Use a separate deployment (or a local run) with its own isolated demo database, and set these
           environment variables there — never on the production deployment:
         </p>
-        <pre className="mt-4 overflow-x-auto rounded-2xl bg-forest-900 px-5 py-4 text-[13px] leading-relaxed text-mint">
+        <pre className="mt-4 overflow-x-auto rounded-2xl bg-forest-900 px-5 py-4 text-[13px] leading-relaxed text-cream">
 {`DEMO_MODE=true
 NEXT_PUBLIC_DEMO_MODE=true
 DEMO_MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>/foodbridge_demo`}
@@ -133,19 +133,19 @@ export default function AdminDemoPage() {
         title="Demo Controls"
         description="Seed or reset the presentation data. This only affects the isolated demo database — real production data is never touched."
       >
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5A000]/40 bg-[#FFF6E0] px-3 py-1.5 text-xs font-bold text-[#8A5A00]">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C69B55]/40 bg-[#2E2A1E] px-3 py-1.5 text-xs font-bold text-[#D9B878]">
           <Icon icon={faFlask} className="h-3.5 w-3.5" />
           Demo mode is ON
         </span>
       </PageHeader>
 
       {actionError ? (
-        <p className="mb-5 flex items-start gap-2 rounded-2xl border border-[#F7CCCC] bg-[#FDECEC] px-4 py-3 text-sm font-medium text-[#B42E2E]" role="alert">
+        <p className="mb-5 flex items-start gap-2 rounded-2xl border border-[#5A3A34] bg-[#3A2622] px-4 py-3 text-sm font-medium text-[#D89A91]" role="alert">
           {actionError}
         </p>
       ) : null}
       {lastResult ? (
-        <p className="mb-5 flex items-start gap-2 rounded-2xl border border-emerald-100 bg-mint/80 px-4 py-3 text-sm font-medium text-forest" role="status">
+        <p className="mb-5 flex items-start gap-2 rounded-2xl border border-emerald-100 bg-mint/80 px-4 py-3 text-sm font-medium text-softemerald" role="status">
           <Icon icon={faCircleCheck} className="mt-0.5 h-4 w-4 shrink-0" />
           {lastResult}
         </p>
@@ -165,7 +165,7 @@ export default function AdminDemoPage() {
             <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {COUNT_META.map((item) => (
                 <div key={item.key} className="rounded-2xl border border-line bg-soft/60 px-4 py-4">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-emerald shadow-soft">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-graphite text-emerald shadow-soft">
                     <Icon icon={item.icon} className="h-4 w-4" />
                   </span>
                   <p className="num mt-3 font-display text-2xl font-extrabold leading-none text-ink">

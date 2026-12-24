@@ -8,10 +8,10 @@ import Reveal from '@/components/anim/Reveal';
 export default function PageHero({ eyebrow, title, description, image, imageAlt, children, align = 'left', className }) {
   const centered = align === 'center' && !image;
   return (
-    <section className={cn('relative overflow-hidden border-b border-line bg-white', className)}>
+    <section className={cn('relative overflow-hidden border-b border-line bg-graphite', className)}>
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.55]"
-        style={{ backgroundImage: 'radial-gradient(rgba(18,134,90,0.13) 1px, transparent 1px)', backgroundSize: '22px 22px' }}
+        style={{ backgroundImage: 'radial-gradient(rgba(71,122,96,0.13) 1px, transparent 1px)', backgroundSize: '22px 22px' }}
         aria-hidden="true"
       />
       <div className="pointer-events-none absolute -right-32 -top-40 h-96 w-96 rounded-full bg-mint blur-3xl" aria-hidden="true" />
@@ -39,7 +39,7 @@ export default function PageHero({ eyebrow, title, description, image, imageAlt,
         {image ? (
           <Reveal delay={0.1} className="relative mx-auto w-full max-w-[520px]">
             <div className="absolute -right-4 -top-4 h-full w-full rounded-[32px] border border-emerald-100 bg-mint/60" aria-hidden="true" />
-            <div className="relative overflow-hidden rounded-[32px] border border-line bg-white p-2 shadow-lift">
+            <div className="relative overflow-hidden rounded-[32px] border border-line bg-graphite p-2 shadow-lift">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-emerald-50">
                 <Image src={image} alt={imageAlt || ''} fill sizes="(max-width: 1024px) 92vw, 500px" className="object-cover" priority />
                 <div className="absolute inset-0 bg-gradient-to-t from-forest-900/35 via-transparent to-transparent" aria-hidden="true" />

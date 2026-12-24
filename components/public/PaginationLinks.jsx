@@ -37,7 +37,7 @@ export default function PaginationLinks({ page = 1, totalPages = 1, basePath, pa
 
   const baseBtn =
     'btn h-10 min-w-10 rounded-xl px-3 text-sm transition active:scale-95';
-  const idleBtn = 'border border-line bg-white text-ink shadow-soft hover:border-emerald/40 hover:text-forest';
+  const idleBtn = 'border border-line bg-graphite text-ink shadow-soft hover:border-emerald/40 hover:text-softemerald';
 
   return (
     <nav className={cn('flex flex-wrap items-center justify-center gap-1.5', className)} aria-label="Pagination">

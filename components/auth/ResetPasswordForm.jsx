@@ -192,7 +192,7 @@ export default function ResetPasswordForm({ token = '' }) {
             loading={isSubmitting}
             disabled={isSubmitting}
             aria-busy={isSubmitting}
-            className="h-[52px] w-full rounded-2xl bg-gradient-to-r from-forest to-emerald text-[15px] font-bold shadow-[0_14px_30px_-12px_rgba(7,92,66,0.55)]"
+            className="h-[52px] w-full rounded-2xl bg-gradient-to-r from-forest to-emerald text-[15px] font-bold shadow-[0_14px_30px_-12px_rgba(0,0,0,0.55)]"
             size="lg"
           >
             {!isSubmitting ? <Icon icon={faLock} className="h-4 w-4" /> : null}

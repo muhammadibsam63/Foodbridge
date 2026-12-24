@@ -149,7 +149,7 @@ export default function WelfareRequestsPage() {
                   </div>
 
                   <div className="mt-3 flex flex-wrap items-center gap-2 text-[13px]">
-                    <span className="inline-flex items-center gap-1.5 rounded-xl bg-mint px-3 py-1.5 font-semibold text-forest">
+                    <span className="inline-flex items-center gap-1.5 rounded-xl bg-mint px-3 py-1.5 font-semibold text-softemerald">
                       <Icon icon={faBoxOpen} className="h-3.5 w-3.5" />
                       You requested {formatQuantity(r.requestedQuantity, unitLabel(r.donation?.quantityUnit || ''))}
                     </span>
@@ -167,7 +167,7 @@ export default function WelfareRequestsPage() {
                   ) : null}
 
                   {r.status === 'approved' && r.donation ? (
-                    <p className="mt-4 rounded-2xl border border-emerald-100 bg-mint/50 px-4 py-3 text-[13px] leading-relaxed text-forest">
+                    <p className="mt-4 rounded-2xl border border-emerald-100 bg-mint/50 px-4 py-3 text-[13px] leading-relaxed text-softemerald">
                       {r.donation.pickupAddress ? (
                         <>
                           Pickup address: <strong className="font-semibold">{r.donation.pickupAddress}</strong>.{' '}
@@ -209,7 +209,7 @@ export default function WelfareRequestsPage() {
                     {r.donation && ['available', 'requested'].includes(r.donation.status) ? (
                       <Link
                         href={`/welfare/browse/${r.donation._id}`}
-                        className="group inline-flex min-h-10 items-center gap-1.5 rounded-lg px-1 text-[13px] font-semibold text-emerald transition hover:text-forest"
+                        className="group inline-flex min-h-10 items-center gap-1.5 rounded-lg px-1 text-[13px] font-semibold text-emerald transition hover:text-softemerald"
                       >
                         View listing
                         <Icon icon={faArrowRight} className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />

@@ -132,12 +132,12 @@ const SAFETY_RULES = [
 function Journey({ id, eyebrow, title, description, steps, cta, image, imageAlt, flip = false, tone = 'light' }) {
   const dark = tone === 'dark';
   return (
-    <section id={id} className={`section scroll-mt-24 ${dark ? 'relative overflow-hidden bg-forest text-white' : 'bg-white'}`}>
+    <section id={id} className={`section scroll-mt-24 ${dark ? 'relative overflow-hidden bg-forest text-white' : 'bg-graphite'}`}>
       {dark ? (
         <>
           <div
             className="pointer-events-none absolute inset-0 opacity-25"
-            style={{ backgroundImage: 'radial-gradient(rgba(232,247,239,0.15) 1px, transparent 1px)', backgroundSize: '26px 26px' }}
+            style={{ backgroundImage: 'radial-gradient(rgba(244,240,231,0.15) 1px, transparent 1px)', backgroundSize: '26px 26px' }}
             aria-hidden="true"
           />
           <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-emerald/40 blur-3xl" aria-hidden="true" />
@@ -161,7 +161,7 @@ function Journey({ id, eyebrow, title, description, steps, cta, image, imageAlt,
 
         <Reveal stagger className={`relative grid gap-4 ${flip ? 'lg:order-1' : ''}`}>
           <div
-            className={`pointer-events-none absolute bottom-8 left-[27px] top-8 w-px ${dark ? 'bg-gradient-to-b from-mint/50 via-mint/20 to-transparent' : 'bg-gradient-to-b from-emerald/50 via-emerald/20 to-transparent'}`}
+            className={`pointer-events-none absolute bottom-8 left-[27px] top-8 w-px ${dark ? 'bg-gradient-to-b from-charcoal/50 via-charcoal/20 to-transparent' : 'bg-gradient-to-b from-emerald/50 via-emerald/20 to-transparent'}`}
             aria-hidden="true"
           />
           {steps.map((step, index) => (
@@ -175,11 +175,11 @@ function Journey({ id, eyebrow, title, description, steps, cta, image, imageAlt,
             >
               <span
                 className={`relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl shadow-lift transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105 ${
-                  dark ? 'bg-white text-forest' : 'bg-forest text-white'
+                  dark ? 'bg-graphite text-softemerald' : 'bg-forest text-white'
                 }`}
               >
                 <Icon icon={step.icon} className="h-6 w-6" />
-                <span className="num absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-emerald text-[11px] font-extrabold text-white">
+                <span className="num absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full border-2 border-charcoal bg-emerald text-[11px] font-extrabold text-white">
                   {index + 1}
                 </span>
               </span>
@@ -214,7 +214,7 @@ export default function HowItWorksPage() {
             <Icon icon={faHandHoldingHeart} className="h-4 w-4" />
             Donate Food
           </Button>
-          <Button href="/available-food" size="lg" variant="outline" className="w-full bg-white sm:w-auto">
+          <Button href="/available-food" size="lg" variant="outline" className="w-full bg-graphite sm:w-auto">
             <Icon icon={faUtensils} className="h-4 w-4 text-emerald" />
             Explore Donations
           </Button>
@@ -282,7 +282,7 @@ export default function HowItWorksPage() {
           />
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
             <Reveal className="card card-hover relative overflow-hidden p-7 sm:p-9">
-              <span className="pointer-events-none absolute -right-3 -top-5 select-none font-display text-[110px] font-extrabold leading-none text-mint" aria-hidden="true">
+              <span className="pointer-events-none absolute -right-3 -top-5 select-none font-display text-[110px] font-extrabold leading-none text-cream" aria-hidden="true">
                 QR
               </span>
               <span className="relative flex h-14 w-14 items-center justify-center rounded-3xl bg-forest text-white shadow-lift">
@@ -305,10 +305,10 @@ export default function HowItWorksPage() {
             </Reveal>
 
             <Reveal delay={0.08} className="card card-hover relative overflow-hidden p-7 sm:p-9">
-              <span className="pointer-events-none absolute -right-3 -top-5 select-none font-display text-[110px] font-extrabold leading-none text-mint" aria-hidden="true">
+              <span className="pointer-events-none absolute -right-3 -top-5 select-none font-display text-[110px] font-extrabold leading-none text-cream" aria-hidden="true">
                 <Icon icon={faLock} className="h-24 w-24" />
               </span>
-              <span className="relative flex h-14 w-14 items-center justify-center rounded-3xl bg-mint text-forest">
+              <span className="relative flex h-14 w-14 items-center justify-center rounded-3xl bg-mint text-softemerald">
                 <Icon icon={faLock} className="h-6 w-6" />
               </span>
               <h3 className="relative mt-6 font-display text-2xl font-extrabold text-ink">Your address stays private</h3>
@@ -330,7 +330,7 @@ export default function HowItWorksPage() {
       </section>
 
       {/* Safety rules */}
-      <section className="section border-y border-line bg-white">
+      <section className="section border-y border-line bg-graphite">
         <div className="container-x">
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <div>
@@ -340,7 +340,7 @@ export default function HowItWorksPage() {
                   title="Guardrails before anything is listed."
                   description="FoodBridge does not certify food as safe. Instead, timing and storage rules, honest declarations and inspection at handover make the safe path the easy path."
                 />
-                <Reveal delay={0.08} className="mt-7 rounded-3xl border border-emerald-100 bg-mint/70 p-5 text-sm leading-relaxed text-forest">
+                <Reveal delay={0.08} className="mt-7 rounded-3xl border border-emerald-100 bg-mint/70 p-5 text-sm leading-relaxed text-softemerald">
                   <p className="flex items-start gap-2.5">
                     <Icon icon={faWandMagicSparkles} className="mt-0.5 h-5 w-5 shrink-0 text-emerald" />
                     <span>
@@ -350,7 +350,7 @@ export default function HowItWorksPage() {
                   </p>
                 </Reveal>
                 <Reveal delay={0.12} className="mt-6">
-                  <Button href="/about" variant="outline" className="w-full bg-white sm:w-auto">
+                  <Button href="/about" variant="outline" className="w-full bg-graphite sm:w-auto">
                     Read our safety commitment
                     <Icon icon={faArrowRight} className="h-4 w-4" />
                   </Button>

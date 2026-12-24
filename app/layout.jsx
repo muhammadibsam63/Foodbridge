@@ -1,15 +1,16 @@
-import { Inter, Sora } from 'next/font/google';
+import { Inter, Manrope } from 'next/font/google';
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import './globals.css';
 import Script from 'next/script';
 import { ToastProvider } from '@/components/ui/Toast';
 import ServiceWorkerRegister from '@/components/pwa/ServiceWorkerRegister';
 import DemoBanner from '@/components/demo/DemoBanner';
+import CustomCursor from '@/components/anim/CustomCursor';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
-const sora = Sora({
+const manrope = Manrope({
   subsets: ['latin'],
-  variable: '--font-sora',
+  variable: '--font-manrope',
   display: 'swap',
   weight: ['600', '700', '800'],
 });
@@ -47,7 +48,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#075C42',
+  themeColor: '#111210',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
@@ -67,7 +68,7 @@ const IOS_SPLASH = [
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${sora.variable}`}>
+    <html lang="en" className={`${inter.variable} ${manrope.variable}`}>
       <body>
         {IOS_SPLASH.map(([href, media]) => (
           <link key={href} rel="apple-touch-startup-image" href={href} media={media} />
@@ -79,6 +80,7 @@ export default function RootLayout({ children }) {
         {/* Demo bar: renders only when NEXT_PUBLIC_DEMO_MODE=true, in normal
             flow above every layout (public, auth and dashboards). */}
         <DemoBanner />
+        <CustomCursor />
         <ToastProvider>{children}</ToastProvider>
       </body>
     </html>

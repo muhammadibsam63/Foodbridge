@@ -66,3 +66,22 @@
   lifecycle code runs during requests.
 - Reconciliation (`GET /api/admin/reconciliation`) is read-only reporting;
   it does not auto-repair inconsistent records.
+
+## 2.0 hardening
+
+- Pickup codes/tokens: HMAC-hashed at rest, encrypted display copy only
+  for the owning donor, lockout after `pickupCodeMaxAttempts`, one-time
+  use with replay blocking, legacy plaintext dual-verify + migration.
+- CSRF: Origin checked on mutations, including unparsable Origin values
+  (rejected, not crashed). Zod whitelists on every write (mass-assignment
+  safe); roles re-read from MongoDB per request.
+- Rate limits: login, pickup verify, reports, disputes, notification
+  preferences, platform config (per-process counters).
+- Public shapes never include exact pickup address or coordinates;
+  maps show area-level positions; leaderboard exposes names/counts only.
+- Admin health/AI-usage expose counts and configuration booleans only —
+  never secret values, prompts or replies. CSV exports neutralise
+  spreadsheet formula injection.
+- Known gaps: stateless 7-day sessions are not revoked on logout;
+  maintenance mode is not enforced; email/Cloudinary unconfigured;
+  caches and rate limits are per serverless instance.

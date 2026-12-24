@@ -210,7 +210,7 @@ export default function DonorProfilePage() {
                   {!isSubmitting ? <Icon icon={faFloppyDisk} className="h-4 w-4" /> : null}
                   {isSubmitting ? 'Saving…' : 'Save profile'}
                 </Button>
-                <span className={isDirty ? 'text-xs font-semibold text-[#8A5A00]' : 'text-xs text-muted'}>
+                <span className={isDirty ? 'text-xs font-semibold text-[#D9B878]' : 'text-xs text-muted'}>
                   {isDirty ? 'You have unsaved changes.' : 'No unsaved changes.'}
                 </span>
               </div>
@@ -243,8 +243,8 @@ export default function DonorProfilePage() {
               </div>
             </dl>
             {!data.account?.emailVerified ? (
-              <div className="mt-4 rounded-2xl border border-[#F6E3B4] bg-[#FDF8EA] p-4">
-                <p className="text-[13px] leading-relaxed text-[#7a5200]">
+              <div className="mt-4 rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] p-4">
+                <p className="text-[13px] leading-relaxed text-[#D9B878]">
                   Verify your email to keep your account secure. If email delivery is not configured, a development link
                   is shown here.
                 </p>
@@ -269,7 +269,7 @@ export default function DonorProfilePage() {
                 'Your phone number is shared with the organization when you accept its request.',
               ].map((line) => (
                 <li key={line} className="flex items-start gap-2.5">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-mint text-forest">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-mint text-softemerald">
                     <Icon icon={faLock} className="h-3 w-3" />
                   </span>
                   {line}

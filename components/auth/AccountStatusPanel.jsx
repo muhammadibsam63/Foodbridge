@@ -175,7 +175,7 @@ export default function AccountStatusPanel({ status = '' }) {
           <ol className="mt-6 space-y-3">
             {meta.steps.map((stepText, index) => (
               <li key={stepText} className="flex items-start gap-3">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mint text-[13px] font-bold text-forest">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mint text-[13px] font-bold text-softemerald">
                   {index + 1}
                 </span>
                 <span className="pt-0.5 text-sm font-medium text-ink/90">{stepText}</span>

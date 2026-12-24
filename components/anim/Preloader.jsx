@@ -83,7 +83,7 @@ export default function Preloader() {
         </div>
         <div className="text-center">
           <p className="font-display text-2xl font-extrabold tracking-tight text-ink">
-            Food<span className="text-emerald">Bridge</span>
+            Food<span className="text-gold">Bridge</span>
           </p>
           <p className="mt-1 text-[13px] font-medium tracking-wide text-muted">Rescue Food. Reduce Waste. Feed Hope.</p>
         </div>

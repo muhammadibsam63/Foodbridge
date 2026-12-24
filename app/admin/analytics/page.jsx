@@ -171,7 +171,7 @@ export default function AdminAnalyticsPage() {
                           <tr key={org.name} className="transition hover:bg-soft/50">
                             <td className="table-td !px-2 !py-2.5 font-medium text-ink">{org.name}</td>
                             <td className="table-td num !px-2 !py-2.5 text-muted">{org.approved}</td>
-                            <td className="table-td num !px-2 !py-2.5 font-semibold text-forest">{org.completed}</td>
+                            <td className="table-td num !px-2 !py-2.5 font-semibold text-softemerald">{org.completed}</td>
                             <td className="table-td num !px-2 !py-2.5 text-right text-muted">{formatQuantity(org.quantity, '')}</td>
                           </tr>
                         ))}
@@ -209,7 +209,7 @@ export default function AdminAnalyticsPage() {
                         <tr key={area.area} className="transition hover:bg-soft/50">
                           <td className="table-td font-medium text-ink">{area.area}</td>
                           <td className="table-td num text-ink/85">{formatNumber(area.donations)}</td>
-                          <td className="table-td num font-semibold text-forest">{formatNumber(area.completed)}</td>
+                          <td className="table-td num font-semibold text-softemerald">{formatNumber(area.completed)}</td>
                           <td className="table-td">
                             <div className="flex items-center gap-2">
                               <div className="h-1.5 w-24 overflow-hidden rounded-full bg-soft">

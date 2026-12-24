@@ -26,6 +26,16 @@ const userSchema = new mongoose.Schema(
     emailVerificationExpires: { type: Date, select: false },
     passwordChangedAt: { type: Date, default: null },
     lastLoginAt: { type: Date, default: null },
+    // Per-category notification opt-outs (true = receive). 'account' is
+    // security-critical and is always delivered regardless of this flag.
+    notificationPreferences: {
+      requests: { type: Boolean, default: true },
+      pickups: { type: Boolean, default: true },
+      donations: { type: Boolean, default: true },
+      reminders: { type: Boolean, default: true },
+      account: { type: Boolean, default: true },
+      system: { type: Boolean, default: true },
+    },
     // True only for records created by the isolated demo seed (lib/demoSeed.js).
     demo: { type: Boolean, default: false, index: true },
   },

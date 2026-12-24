@@ -23,6 +23,7 @@ import Button from '@/components/ui/Button';
 import { PageLoader } from '@/components/ui/Skeleton';
 import { useToast } from '@/components/ui/Toast';
 import ChangePasswordCard from '@/components/forms/ChangePasswordCard';
+import { HealthPanel, PlatformConfigPanel } from '@/components/dashboard/AdminOpsPanels';
 import { ErrorCard } from '../_shared';
 
 export default function AdminSettingsPage() {
@@ -92,7 +93,7 @@ export default function AdminSettingsPage() {
             </div>
 
             {formError ? (
-              <div className="mt-4 flex items-start gap-2 rounded-xl border border-[#F7CCCC] bg-[#FDECEC] px-3.5 py-3 text-sm text-[#B42E2E]" role="alert">
+              <div className="mt-4 flex items-start gap-2 rounded-xl border border-[#5A3A34] bg-[#3A2622] px-3.5 py-3 text-sm text-[#D89A91]" role="alert">
                 <Icon icon={faTriangleExclamation} className="mt-0.5 h-4 w-4 shrink-0" />
                 <p>{formError}</p>
               </div>
@@ -176,7 +177,7 @@ export default function AdminSettingsPage() {
                 {isSubmitting ? 'Saving…' : 'Save settings'}
               </Button>
               {isDirty ? (
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#8A5A00]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#D9B878]">
                   <span className="h-1.5 w-1.5 rounded-full bg-warn" aria-hidden="true" />
                   You have unsaved changes.
                 </span>
@@ -198,12 +199,12 @@ export default function AdminSettingsPage() {
             <p className="mt-1 text-xs text-muted">This is how the banner appears on dashboards.</p>
             <div className="mt-4 rounded-2xl border border-line bg-canvas p-4">
               {announcementText.trim() ? (
-                <div className="flex items-start gap-2.5 rounded-xl border border-emerald-100 bg-mint/70 px-4 py-3 text-sm leading-relaxed text-forest">
+                <div className="flex items-start gap-2.5 rounded-xl border border-emerald-100 bg-mint/70 px-4 py-3 text-sm leading-relaxed text-softemerald">
                   <Icon icon={faBullhorn} className="mt-0.5 h-4 w-4 shrink-0" />
                   <p className="min-w-0 flex-1">{announcementText}</p>
                 </div>
               ) : (
-                <p className="rounded-xl border border-dashed border-line bg-white px-4 py-5 text-center text-[13px] text-muted">No announcement. The dashboard banner is hidden.</p>
+                <p className="rounded-xl border border-dashed border-line bg-graphite px-4 py-5 text-center text-[13px] text-muted">No announcement. The dashboard banner is hidden.</p>
               )}
             </div>
             <p className="mt-3 text-xs leading-relaxed text-muted">
@@ -221,6 +222,10 @@ export default function AdminSettingsPage() {
             </ul>
           </section>
         </div>
+      </div>
+      <div className="mt-6 grid gap-6 xl:grid-cols-2 xl:items-start">
+        <PlatformConfigPanel />
+        <HealthPanel />
       </div>
     </div>
   );

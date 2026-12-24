@@ -100,7 +100,7 @@ export default function WelfareAcceptedPage() {
                       <div className="flex shrink-0 flex-col items-end gap-1.5">
                         <StatusBadge status={d?.status} />
                         {ready && d?.pickupWindowEnd ? (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-forest">
+                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-softemerald">
                             <Icon icon={faClock} className="h-3 w-3" />
                             {timeUntil(d.pickupWindowEnd)}
                           </span>

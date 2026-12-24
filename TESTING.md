@@ -55,3 +55,19 @@ settings, activity log, notifications, dashboard pages per role, and honest
   limits (429); AI quality depends on the configured model/quota.
 - Smoke tests mutate the database they run against — use a disposable
   database and re-seed.
+
+## 2.0 test evidence (2026-12-24)
+
+- `npm run test:unit` — 30/30 pass.
+- `npm run lint` — clean. `npm run build` — pass (includes icon prebuild).
+- Local E2E on isolated in-memory MongoDB with demo-mode seed against the
+  production build — 35/35: four role logins; donation create with safety
+  fields; public shape privacy; request→accept→ready→wrong code→correct
+  code→reuse blocked→distribution; report→admin resolve; dispute→admin
+  resolve; admin health/ai-usage/platform-config/abuse-reports;
+  notification preferences round-trip; gamification/certificate/
+  leaderboard; AI chat basic mode + demand/matching/fraud/report/usage.
+- Screenshots desktop 1440px + mobile 390px (home, login, transparency,
+  four dashboards) in `~/workspace/foodbridge-screenshots/2.0-*.png`;
+  horizontal overflow 0px in emulation. Physical-device, camera-QR, GPS
+  and iOS checks remain untested.

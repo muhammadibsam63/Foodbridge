@@ -66,7 +66,7 @@ export default function FoodFilters({ basePath, initial = {}, showQuantity = fal
       role="search"
       aria-label="Filter donations"
     >
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-forest via-emerald to-fresh" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-goldmuted via-gold to-emeralddeep" aria-hidden="true" />
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end">
         <div className="min-w-0 flex-1">
           <label htmlFor="filter-q" className="field-label">
@@ -184,7 +184,7 @@ export default function FoodFilters({ basePath, initial = {}, showQuantity = fal
             <button
               type="button"
               onClick={reset}
-              className="btn h-12 border border-line bg-white px-4 text-sm text-ink transition hover:border-emerald/40 hover:text-forest active:scale-[0.98]"
+              className="btn h-12 border border-line bg-graphite px-4 text-sm text-ink transition hover:border-emerald/40 hover:text-softemerald active:scale-[0.98]"
               aria-label="Clear all filters"
             >
               <Icon icon={faRotateLeft} className="h-4 w-4" />

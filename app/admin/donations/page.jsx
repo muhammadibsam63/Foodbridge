@@ -321,7 +321,7 @@ export default function AdminDonationsPage() {
             ) : null}
           </div>
         ) : null}
-        <div className="mb-4 flex items-start gap-3 rounded-xl border border-[#F7CCCC] bg-[#FDECEC] p-3.5 text-sm text-[#8f2626]">
+        <div className="mb-4 flex items-start gap-3 rounded-xl border border-[#5A3A34] bg-[#3A2622] p-3.5 text-sm text-[#D89A91]">
           <Icon icon={faTriangleExclamation} className="mt-0.5 h-5 w-5 shrink-0" />
           <p>This action is recorded in the activity log. The donor and every organization with an open request are notified with your note.</p>
         </div>

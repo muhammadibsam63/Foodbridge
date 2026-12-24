@@ -37,6 +37,9 @@ import Badge, { StatusBadge } from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
 import FoodImage from '@/components/ui/FoodImage';
 import LocationMap from '@/components/map/LocationMap';
+import SafetyPanel from '@/components/public/SafetyPanel';
+import ReportDisputeActions from '@/components/dashboard/ReportDisputeActions';
+import ExpiryChip from '@/components/public/ExpiryChip';
 import RequestForm from '@/components/forms/RequestForm';
 
 export const dynamic = 'force-dynamic';
@@ -74,7 +77,7 @@ export default async function WelfareFoodDetailPage({ params }) {
   if (closedForPublic) {
     return (
       <div>
-        <Link href="/welfare/browse" className="group mb-4 inline-flex min-h-10 items-center gap-1.5 rounded-lg text-sm font-semibold text-emerald transition hover:text-forest">
+        <Link href="/welfare/browse" className="group mb-4 inline-flex min-h-10 items-center gap-1.5 rounded-lg text-sm font-semibold text-emerald transition hover:text-softemerald">
           <Icon icon={faArrowLeft} className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" /> Back to browse
         </Link>
         <div className="card px-6 py-14 text-center">
@@ -111,7 +114,7 @@ export default async function WelfareFoodDetailPage({ params }) {
 
   return (
     <div>
-      <Link href="/welfare/browse" className="group mb-4 inline-flex min-h-10 items-center gap-1.5 rounded-lg text-sm font-semibold text-emerald transition hover:text-forest">
+      <Link href="/welfare/browse" className="group mb-4 inline-flex min-h-10 items-center gap-1.5 rounded-lg text-sm font-semibold text-emerald transition hover:text-softemerald">
         <Icon icon={faArrowLeft} className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" /> Back to browse
       </Link>
 
@@ -140,7 +143,7 @@ export default async function WelfareFoodDetailPage({ params }) {
                   <span
                     className={cn(
                       'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold backdrop-blur',
-                      closingSoon ? 'bg-[#FDF4DF] text-[#8A5A00]' : 'bg-mint text-forest'
+                      closingSoon ? 'bg-[#332B1C] text-[#D9B878]' : 'bg-mint text-softemerald'
                     )}
                   >
                     <Icon icon={faClock} className="h-3.5 w-3.5" /> {timeUntil(shaped.pickupWindowEnd)}
@@ -175,7 +178,7 @@ export default async function WelfareFoodDetailPage({ params }) {
                 </div>
               ) : null}
 
-              <div className="mt-5 flex items-start gap-3 rounded-2xl border border-[#F6E3B4] bg-[#FDF8EA] p-4 text-sm leading-relaxed text-[#7a5200]">
+              <div className="mt-5 flex items-start gap-3 rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] p-4 text-sm leading-relaxed text-[#D9B878]">
                 <Icon icon={faTriangleExclamation} className="mt-0.5 h-5 w-5 shrink-0" />
                 <p>
                   <strong className="font-bold">Not safety-certified.</strong> {SAFETY_DISCLAIMER} Inspect the food before you accept it at handover.
@@ -199,7 +202,7 @@ export default async function WelfareFoodDetailPage({ params }) {
                   <dt className="text-muted">Pickup closes</dt>
                   <dd className="text-right font-semibold text-ink">
                     {formatDateTime(shaped.pickupWindowEnd)}
-                    {isLive ? <span className={cn('block text-xs font-bold', closingSoon ? 'text-[#8A5A00]' : 'text-forest')}>{timeUntil(shaped.pickupWindowEnd)}</span> : null}
+                    {isLive ? <span className={cn('block text-xs font-bold', closingSoon ? 'text-[#D9B878]' : 'text-softemerald')}>{timeUntil(shaped.pickupWindowEnd)}</span> : null}
                   </dd>
                 </div>
               </dl>
@@ -224,7 +227,7 @@ export default async function WelfareFoodDetailPage({ params }) {
           </div>
 
           <section className="card overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-gradient-to-r from-soft/80 to-white px-5 py-4 sm:px-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-gradient-to-r from-soft/80 to-graphite px-5 py-4 sm:px-6">
               <div>
                 <h2 className="font-display text-[17px] font-bold text-ink">Approximate pickup area</h2>
                 <p className="mt-0.5 text-xs text-muted">Map circle shows the area, not the exact address</p>
@@ -241,12 +244,15 @@ export default async function WelfareFoodDetailPage({ params }) {
               <p className="px-6 py-8 text-sm text-muted">Map preview is not available for this area.</p>
             )}
           </section>
+
+          <SafetyPanel donation={shaped} />
+          <ReportDisputeActions donationId={shaped._id} status={shaped.status} canDispute />
         </Stagger>
 
         <aside className="space-y-5 xl:sticky xl:top-24">
           <section className="card overflow-hidden">
             <div className="bg-gradient-to-br from-forest to-emerald px-6 py-5 text-white">
-              <p className="eyebrow !text-mint">
+              <p className="eyebrow !text-cream">
                 <Icon icon={faShieldHalved} className="h-3.5 w-3.5" /> Verified handover
               </p>
               <h2 className="mt-1.5 font-display text-xl font-extrabold text-white">Request this donation</h2>
@@ -258,7 +264,7 @@ export default async function WelfareFoodDetailPage({ params }) {
             <div className="p-5 sm:p-6">
               {!approved ? (
                 <div>
-                  <div className="rounded-2xl border border-[#F6E3B4] bg-[#FDF8EA] p-4 text-sm leading-relaxed text-[#7a5200]">
+                  <div className="rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] p-4 text-sm leading-relaxed text-[#D9B878]">
                     <p className="flex items-start gap-2.5">
                       <Icon icon={faShieldHalved} className="mt-0.5 h-4 w-4 shrink-0" />
                       {org?.verificationStatus === 'rejected'
@@ -320,7 +326,7 @@ export default async function WelfareFoodDetailPage({ params }) {
                   {index < REQUEST_STEPS.length - 1 ? (
                     <span className="absolute left-[17px] top-10 h-[calc(100%-28px)] w-px bg-line" aria-hidden="true" />
                   ) : null}
-                  <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-mint text-forest">
+                  <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-mint text-softemerald">
                     <Icon icon={step.icon} className="h-4 w-4" />
                   </span>
                   <div className="min-w-0 pb-1">

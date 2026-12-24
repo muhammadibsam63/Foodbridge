@@ -14,6 +14,7 @@ const PLATFORM_LINKS = [
   { href: '/how-it-works', label: 'How It Works' },
   { href: '/available-food', label: 'Available Food' },
   { href: '/impact', label: 'Impact' },
+  { href: '/transparency', label: 'Transparency' },
   { href: '/#faq', label: 'FAQ' },
   // Demo Guide link appears only in the demo environment.
   ...(isPublicDemoMode() ? [{ href: '/demo-guide', label: 'Demo Guide' }] : []),
@@ -23,6 +24,7 @@ const GET_INVOLVED_LINKS = [
   { href: '/register/donor', label: 'Donate Food' },
   { href: '/register/donor', label: 'Register as Donor' },
   { href: '/register/welfare', label: 'Register Organization' },
+  { href: '/register/volunteer', label: 'Volunteer' },
   { href: '/available-food', label: 'Find Food' },
   { href: '/login', label: 'Login' },
 ];
@@ -69,7 +71,7 @@ const NOISE =
 function FooterHeading({ children }) {
   return (
     <h3 className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.28em] text-white/90">
-      <span className="h-1.5 w-1.5 rounded-full bg-fresh shadow-[0_0_10px_2px_rgba(32,166,106,0.55)]" aria-hidden="true" />
+      <span className="h-px w-6 bg-gold" aria-hidden="true" />
       {children}
     </h3>
   );
@@ -79,7 +81,7 @@ function FooterLink({ href, children }) {
   return (
     <Link
       href={href}
-      className="group inline-flex items-center gap-1.5 rounded-md py-1 text-sm text-emerald-50/70 transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:translate-x-[3px] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint/70 motion-reduce:transition-none motion-reduce:hover:translate-x-0"
+      className="group inline-flex items-center gap-1.5 rounded-md py-1 text-sm text-emerald-50/70 transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:translate-x-[3px] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 motion-reduce:transition-none motion-reduce:hover:translate-x-0"
     >
       {children}
       <Icon
@@ -109,10 +111,10 @@ export default function PublicFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden bg-[#03291E] text-emerald-50/80">
+    <footer className="relative overflow-hidden border-t border-line bg-obsidian text-cream/80">
       {/* Restrained forest wash, soft noise, one quiet glow */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#064C36_0%,#04382A_48%,#03291E_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#191A17_0%,#111210_55%,#0D0E0C_100%)]"
         aria-hidden="true"
       />
       <div
@@ -121,7 +123,7 @@ export default function PublicFooter() {
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-mint/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-charcoal/40 to-transparent"
         aria-hidden="true"
       />
 
@@ -142,12 +144,12 @@ export default function PublicFooter() {
               aria-hidden="true"
             />
             <div className="relative mx-auto max-w-2xl">
-              <p className="flex items-center justify-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.3em] text-mint/80">
-                <span className="h-1.5 w-1.5 rounded-full bg-fresh shadow-[0_0_10px_2px_rgba(32,166,106,0.6)]" aria-hidden="true" />
+              <p className="flex items-center justify-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.3em] text-cream/80">
+                <span className="h-1.5 w-1.5 rounded-full bg-fresh shadow-[0_0_10px_2px_rgba(200,169,107,0.6)]" aria-hidden="true" />
                 Join the rescue network
               </p>
               <h2 className="mt-4 font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-[44px]">
-                Turn Surplus Into <span className="text-mint">Impact.</span>
+                Turn Surplus Into <span className="text-gold">Impact.</span>
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-emerald-50/70">
                 One simple donation can turn wasted food into hope for someone who needs it.
@@ -155,17 +157,17 @@ export default function PublicFooter() {
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <Link
                   href="/register/donor"
-                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-fresh px-7 py-3.5 text-sm font-bold text-white shadow-[0_14px_30px_-12px_rgba(32,166,106,0.85)] transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-emerald-500 hover:shadow-[0_18px_36px_-12px_rgba(32,166,106,0.95)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2 focus-visible:ring-offset-[#04382A] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-bold text-obsidian shadow-gold transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-gold-soft hover:shadow-[0_18px_36px_-12px_rgba(200,169,107,0.95)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#191A17] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto"
                 >
                   Donate Food
                   <Icon icon={faArrowRight} className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" />
                 </Link>
                 <Link
                   href="/available-food"
-                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-mint/40 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint/70 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-gold/40 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto"
                 >
                   Find Food
-                  <Icon icon={faArrowRight} className="h-3.5 w-3.5 text-mint transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" />
+                  <Icon icon={faArrowRight} className="h-3.5 w-3.5 text-cream transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" />
                 </Link>
               </div>
               <div className="mt-4 flex flex-col justify-center gap-3 sm:flex-row">
@@ -182,18 +184,18 @@ export default function PublicFooter() {
           <div className="min-w-0 sm:col-span-2 lg:col-span-1">
             <Link
               href="/"
-              className="group inline-flex items-center gap-3 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint/70"
+              className="group inline-flex items-center gap-3 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70"
               aria-label="FoodBridge home"
             >
-              <span className="rounded-2xl ring-1 ring-white/15 transition duration-300 group-hover:ring-mint/40 motion-reduce:transition-none">
+              <span className="rounded-2xl ring-1 ring-white/15 transition duration-300 group-hover:ring-gold/40 motion-reduce:transition-none">
                 <LogoMark className="h-12 w-12 transition-transform duration-300 group-hover:-rotate-3 motion-reduce:transition-none motion-reduce:group-hover:rotate-0" />
               </span>
               <span className="font-display text-2xl font-extrabold tracking-tight text-white">
-                Food<span className="text-mint">Bridge</span>
+                Food<span className="text-gold">Bridge</span>
               </span>
             </Link>
 
-            <p className="mt-6 font-display text-[13px] font-bold uppercase leading-[1.7] tracking-[0.22em] text-mint">
+            <p className="mt-6 font-display text-[13px] font-bold uppercase leading-[1.7] tracking-[0.22em] text-cream">
               Rescue Food.
               <br />
               Reduce Waste.
@@ -212,7 +214,7 @@ export default function PublicFooter() {
                     href={social.href}
                     {...(social.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     aria-label={social.label}
-                    className="group flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-mint backdrop-blur-sm transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-fresh/50 hover:bg-white/[0.08] hover:shadow-[0_0_18px_-2px_rgba(32,166,106,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint/70 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                    className="group flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-cream backdrop-blur-sm transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-fresh/50 hover:bg-white/[0.08] hover:shadow-[0_0_18px_-2px_rgba(200,169,107,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                   >
                     <Icon icon={social.icon} className="h-[18px] w-[18px] transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
                   </a>
@@ -234,9 +236,9 @@ export default function PublicFooter() {
                   <a
                     href={contact.href}
                     {...(contact.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    className="group flex items-center gap-3.5 rounded-2xl border border-white/[0.08] bg-white/[0.035] px-4 py-3.5 backdrop-blur-sm transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-fresh/45 hover:bg-white/[0.065] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint/70 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                    className="group flex items-center gap-3.5 rounded-2xl border border-white/[0.08] bg-white/[0.035] px-4 py-3.5 backdrop-blur-sm transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-fresh/45 hover:bg-white/[0.065] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-mint/[0.08] text-mint ring-1 ring-white/10 transition-all duration-300 group-hover:scale-105 group-hover:text-white group-hover:shadow-[0_0_16px_-2px_rgba(32,166,106,0.7)] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-mint/[0.08] text-cream ring-1 ring-white/10 transition-all duration-300 group-hover:scale-105 group-hover:text-white group-hover:shadow-[0_0_16px_-2px_rgba(200,169,107,0.7)] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
                       <Icon icon={contact.icon} className="h-[18px] w-[18px]" />
                     </span>
                     <span className="min-w-0 flex-1">
@@ -249,7 +251,7 @@ export default function PublicFooter() {
                     </span>
                     <Icon
                       icon={faArrowUpRightFromSquare}
-                      className="h-3 w-3 shrink-0 text-emerald-50/30 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-mint motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
+                      className="h-3 w-3 shrink-0 text-emerald-50/30 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-cream motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
                     />
                   </a>
                 </li>
@@ -263,11 +265,11 @@ export default function PublicFooter() {
           <div className="flex flex-col gap-6 border-t border-white/[0.08] py-9 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[0.34em] text-emerald-50/50">
-                <span className="h-1.5 w-1.5 rounded-full bg-fresh shadow-[0_0_10px_2px_rgba(32,166,106,0.55)]" aria-hidden="true" />
+                <span className="h-px w-6 bg-gold" aria-hidden="true" />
                 Crafted with passion by
               </p>
               <p className="mt-2.5 font-display text-[34px] font-extrabold leading-none tracking-[0.04em] text-white sm:text-4xl">
-                MD. <span className="text-mint">IBSAM</span>
+                MD. <span className="text-gold">IBSAM</span>
               </p>
               <p className="mt-2.5 text-[13px] font-medium tracking-wide text-emerald-50/70">
                 Full-Stack Developer <span className="mx-1 text-fresh" aria-hidden="true">|</span> IBSAM® TECH
@@ -280,7 +282,7 @@ export default function PublicFooter() {
               href="https://wa.me/923228742404"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex shrink-0 items-center justify-center gap-2.5 self-start rounded-full border border-fresh/35 bg-fresh/[0.1] px-6 py-3 text-sm font-bold text-mint backdrop-blur-sm transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-fresh/60 hover:bg-fresh/[0.18] hover:text-white hover:shadow-[0_12px_28px_-12px_rgba(32,166,106,0.8)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint/70 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:self-auto"
+              className="group inline-flex shrink-0 items-center justify-center gap-2.5 self-start rounded-full border border-fresh/35 bg-fresh/[0.1] px-6 py-3 text-sm font-bold text-cream backdrop-blur-sm transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-fresh/60 hover:bg-fresh/[0.18] hover:text-white hover:shadow-[0_12px_28px_-12px_rgba(200,169,107,0.8)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:self-auto"
             >
               <Icon icon={faWhatsapp} className="h-[18px] w-[18px] transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
               Chat on WhatsApp
@@ -300,7 +302,7 @@ export default function PublicFooter() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="rounded-md py-0.5 font-medium transition duration-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint/70 motion-reduce:transition-none"
+                className="rounded-md py-0.5 font-medium transition duration-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 motion-reduce:transition-none"
               >
                 {link.label}
               </Link>

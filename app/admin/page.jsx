@@ -21,6 +21,7 @@ import { categoryLabel, unitLabel } from '@/lib/constants';
 import { formatQuantity, relativeTime } from '@/utils/format';
 import PageHeader from '@/components/dashboard/PageHeader';
 import StatCard from '@/components/dashboard/StatCard';
+import GamificationPanel from '@/components/dashboard/GamificationPanel';
 import Badge, { StatusBadge } from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
 import EmptyState from '@/components/ui/EmptyState';
@@ -54,7 +55,7 @@ function RecentList({ fetchState, items, emptyText, renderItem }) {
   if (fetchState.loading) {
     return <div className="mt-4 space-y-3">{[0, 1, 2].map((i) => <div key={i} className="skeleton h-12 w-full" />)}</div>;
   }
-  if (fetchState.error) return <p className="mt-4 rounded-xl bg-[#FDECEC] px-3.5 py-3 text-sm text-[#B42E2E]">{fetchState.error}</p>;
+  if (fetchState.error) return <p className="mt-4 rounded-xl bg-[#3A2622] px-3.5 py-3 text-sm text-[#D89A91]">{fetchState.error}</p>;
   if (!items.length) {
     return <p className="mt-4 rounded-2xl border border-dashed border-line bg-soft/50 px-4 py-8 text-center text-sm text-muted">{emptyText}</p>;
   }
@@ -119,8 +120,10 @@ export default function AdminOverviewPage() {
         <StatCard label="Pending requests" value={s.pendingRequests} icon={faClipboardList} tone={s.pendingRequests > 0 ? 'amber' : 'mint'} hint="Waiting for donor approval" href="/admin/requests" />
       </div>
 
+      <GamificationPanel data={data} title="Platform recognition" className="mt-6" showCertificate={false} />
+
       <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-[1.2fr_0.8fr]">
-        <SectionCard title="Monthly donation analytics" icon={faArrowTrendUp} action={<Link href="/admin/analytics" className="text-[13px] font-semibold text-emerald transition hover:text-forest">Open analytics</Link>}>
+        <SectionCard title="Monthly donation analytics" icon={faArrowTrendUp} action={<Link href="/admin/analytics" className="text-[13px] font-semibold text-emerald transition hover:text-softemerald">Open analytics</Link>}>
           <p className="mt-1 text-xs text-muted">Donations listed and completed, last 6 months</p>
           {hasTrend ? (
             <div className="mt-4"><DonationTrendChart data={monthly} height={290} /></div>
@@ -157,7 +160,7 @@ export default function AdminOverviewPage() {
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <SectionCard title="Recent donations" icon={faBoxOpen} action={<Link href="/admin/donations" className="inline-flex items-center gap-1 text-[13px] font-semibold text-emerald transition hover:text-forest">All donations <Icon icon={faArrowRight} className="h-3.5 w-3.5" /></Link>}>
+        <SectionCard title="Recent donations" icon={faBoxOpen} action={<Link href="/admin/donations" className="inline-flex items-center gap-1 text-[13px] font-semibold text-emerald transition hover:text-softemerald">All donations <Icon icon={faArrowRight} className="h-3.5 w-3.5" /></Link>}>
           <RecentList
             fetchState={donationsFetch}
             items={donationsFetch.data?.donations || []}
@@ -174,7 +177,7 @@ export default function AdminOverviewPage() {
           />
         </SectionCard>
 
-        <SectionCard title="Recent requests" icon={faClipboardList} action={<Link href="/admin/requests" className="inline-flex items-center gap-1 text-[13px] font-semibold text-emerald transition hover:text-forest">All requests <Icon icon={faArrowRight} className="h-3.5 w-3.5" /></Link>}>
+        <SectionCard title="Recent requests" icon={faClipboardList} action={<Link href="/admin/requests" className="inline-flex items-center gap-1 text-[13px] font-semibold text-emerald transition hover:text-softemerald">All requests <Icon icon={faArrowRight} className="h-3.5 w-3.5" /></Link>}>
           <RecentList
             fetchState={requestsFetch}
             items={requestsFetch.data?.requests || []}
@@ -200,10 +203,10 @@ export default function AdminOverviewPage() {
                 <Link href={item.href} className="group flex items-center gap-3 rounded-2xl border border-line p-3.5 transition hover:-translate-y-0.5 hover:border-emerald/40 hover:bg-soft/50 hover:shadow-lift">
                   <span className="icon-tile !h-10 !w-10"><Icon icon={item.icon} className="h-4 w-4" /></span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-semibold text-ink group-hover:text-forest">{item.label}</span>
+                    <span className="block text-sm font-semibold text-ink group-hover:text-softemerald">{item.label}</span>
                     <span className="mt-0.5 block text-xs leading-relaxed text-muted">{item.hint}</span>
                   </span>
-                  <Icon icon={faArrowRight} className="h-4 w-4 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-forest" />
+                  <Icon icon={faArrowRight} className="h-4 w-4 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-softemerald" />
                 </Link>
               </li>
             ))}
@@ -216,7 +219,7 @@ export default function AdminOverviewPage() {
               <span className="icon-tile !h-9 !w-9 !rounded-xl"><Icon icon={faClockRotateLeft} className="h-4 w-4" /></span>
               Recent activity
             </h2>
-            <Link href="/admin/activity" className="inline-flex items-center gap-1 text-[13px] font-semibold text-emerald transition hover:text-forest">
+            <Link href="/admin/activity" className="inline-flex items-center gap-1 text-[13px] font-semibold text-emerald transition hover:text-softemerald">
               Full log <Icon icon={faArrowRight} className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -225,7 +228,7 @@ export default function AdminOverviewPage() {
               {recentActivity.map((log, index) => (
                 <li key={log._id} className="relative flex items-start gap-3.5 py-3">
                   {index < recentActivity.length - 1 ? <span className="absolute left-[5px] top-8 h-[calc(100%-16px)] w-px bg-line" aria-hidden="true" /> : null}
-                  <span className="relative mt-1.5 h-[11px] w-[11px] shrink-0 rounded-full border-2 border-white bg-fresh shadow-soft ring-1 ring-emerald-100" aria-hidden="true" />
+                  <span className="relative mt-1.5 h-[11px] w-[11px] shrink-0 rounded-full border-2 border-charcoal bg-fresh shadow-soft ring-1 ring-emerald-100" aria-hidden="true" />
                   <div className="min-w-0 flex-1">
                     <p className="text-[13px] leading-relaxed text-ink">{log.description || log.action}</p>
                     <p className="mt-0.5 text-xs text-muted">{log.actorName} · {log.action} · {relativeTime(log.createdAt)}</p>

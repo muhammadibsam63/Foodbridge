@@ -275,7 +275,7 @@ export default function AdminReconciliationPage() {
                           <Badge tone={meta.tone}>{meta.label}</Badge>
                         </td>
                         <td className="table-td">
-                          <code className="break-all text-[12px] font-semibold text-forest">{issue.type}</code>
+                          <code className="break-all text-[12px] font-semibold text-softemerald">{issue.type}</code>
                         </td>
                         <td className="table-td text-[13px]">
                           <p className="font-semibold text-ink">{issue.entityType}</p>

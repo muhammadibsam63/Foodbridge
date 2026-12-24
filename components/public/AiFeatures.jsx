@@ -67,7 +67,7 @@ export default function AiFeatures() {
             </p>
             <div className="mt-7 overflow-hidden rounded-3xl bg-forest p-6 text-white shadow-lift">
               <p className="flex items-center gap-2 font-display text-[15px] font-extrabold text-white">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-mint">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-cream">
                   <Icon icon={faBan} className="h-4 w-4" />
                 </span>
                 What AI never does
@@ -95,7 +95,7 @@ export default function AiFeatures() {
               >
                 <span
                   className={`flex shrink-0 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105 ${
-                    feature.featured ? 'h-14 w-14 bg-forest text-white shadow-lift' : 'h-11 w-11 bg-mint text-forest'
+                    feature.featured ? 'h-14 w-14 bg-forest text-white shadow-lift' : 'h-11 w-11 bg-mint text-softemerald'
                   }`}
                 >
                   <Icon icon={feature.icon} className={feature.featured ? 'h-6 w-6' : 'h-5 w-5'} />
@@ -103,7 +103,7 @@ export default function AiFeatures() {
                 <div className={feature.featured ? 'mt-4 sm:mt-0' : 'mt-4'}>
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="font-display text-[17px] font-extrabold text-ink">{feature.title}</h3>
-                    <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-forest shadow-soft">
+                    <span className="rounded-full bg-graphite px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-softemerald shadow-soft">
                       {feature.tag}
                     </span>
                   </div>

@@ -11,6 +11,7 @@ import {
 import { useFetch } from '@/hooks/useFetch';
 import Icon from '@/components/ui/Icon';
 import PageHeader from '@/components/dashboard/PageHeader';
+import GamificationPanel from '@/components/dashboard/GamificationPanel';
 import StatCard from '@/components/dashboard/StatCard';
 import Stagger from '@/components/dashboard/Stagger';
 import { ErrorCard, QuickAction, SectionCard, ViewAllLink } from '@/components/dashboard/blocks';
@@ -85,6 +86,8 @@ export default function VolunteerOverviewPage() {
               href="/volunteer/history"
             />
           </Stagger>
+
+          <GamificationPanel data={{ ...data, points: stats.points ?? data?.points }} title="Your recognition" className="mb-6" />
 
           <div className="grid gap-6 xl:grid-cols-[1.35fr_0.65fr]">
             <SectionCard

@@ -58,7 +58,7 @@ export default function AssignVolunteer({ request, volunteers = [], loading, err
   return (
     <div className="border-t border-line bg-mint/40 px-5 py-4 sm:px-6">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-forest shadow-soft">
+        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-graphite text-softemerald shadow-soft">
           <Icon icon={faPeopleCarryBox} className="h-4 w-4" />
         </span>
         <h4 className="text-sm font-bold text-ink">Volunteer pickup</h4>

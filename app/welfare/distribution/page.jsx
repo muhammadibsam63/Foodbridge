@@ -328,7 +328,7 @@ export default function WelfareDistributionPage() {
                     </dl>
 
                     {r.status === 'completed' ? (
-                      <div className="mt-4 rounded-2xl border border-emerald-100 bg-mint/50 px-4 py-3.5 text-[13px] leading-relaxed text-forest">
+                      <div className="mt-4 rounded-2xl border border-emerald-100 bg-mint/50 px-4 py-3.5 text-[13px] leading-relaxed text-softemerald">
                         <p className="flex flex-wrap items-center gap-1.5 font-bold">
                           <Icon icon={faCircleCheck} className="h-4 w-4" /> Distribution recorded
                           {r.distributedCount != null ? (
@@ -337,7 +337,7 @@ export default function WelfareDistributionPage() {
                             </span>
                           ) : null}
                         </p>
-                        {r.distributionNotes ? <p className="mt-1.5 whitespace-pre-line text-forest/85">{r.distributionNotes}</p> : null}
+                        {r.distributionNotes ? <p className="mt-1.5 whitespace-pre-line text-softemerald/85">{r.distributionNotes}</p> : null}
                       </div>
                     ) : (
                       <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -382,7 +382,7 @@ export default function WelfareDistributionPage() {
         <FormAlert message={dialogError} className="mb-4" />
         <div className="space-y-4">
           {targetRemainingBefore != null ? (
-            <div className="rounded-2xl border border-emerald-100 bg-mint/50 px-4 py-3.5 text-[13px] leading-relaxed text-forest">
+            <div className="rounded-2xl border border-emerald-100 bg-mint/50 px-4 py-3.5 text-[13px] leading-relaxed text-softemerald">
               <p className="num font-bold">
                 Remaining: {formatQuantity(targetRemainingBefore, unitLabel(targetUnit))}
                 {targetAlready > 0
@@ -438,7 +438,7 @@ export default function WelfareDistributionPage() {
                 className={
                   count === String(n)
                     ? 'num min-h-10 rounded-full border border-forest bg-forest px-3.5 text-xs font-bold text-white transition active:scale-95'
-                    : 'num min-h-10 rounded-full border border-line bg-white px-3.5 text-xs font-semibold text-ink transition hover:border-emerald/50 hover:text-forest active:scale-95'
+                    : 'num min-h-10 rounded-full border border-line bg-graphite px-3.5 text-xs font-semibold text-ink transition hover:border-emerald/50 hover:text-softemerald active:scale-95'
                 }
               >
                 {n} people

@@ -47,7 +47,7 @@ export function ErrorBanner({ message, children, className }) {
       ref={ref}
       role="alert"
       className={cn(
-        'flex items-start gap-2.5 rounded-2xl border border-[#F7CCCC] bg-[#FDECEC] px-4 py-3 text-sm font-medium text-[#B42E2E]',
+        'flex items-start gap-2.5 rounded-2xl border border-[#5A3A34] bg-[#3A2622] px-4 py-3 text-sm font-medium text-[#D89A91]',
         className
       )}
     >
@@ -80,13 +80,13 @@ export function AuthCard({ children, className, ...props }) {
     <div
       data-auth-animate
       className={cn(
-        'relative overflow-hidden rounded-3xl border border-line bg-white p-5 shadow-lift sm:p-7',
+        'relative overflow-hidden rounded-3xl border border-line bg-graphite p-5 shadow-lift sm:p-7',
         className
       )}
       {...props}
     >
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-forest via-emerald to-fresh"
+        className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-goldmuted via-gold to-emeralddeep"
         aria-hidden="true"
       />
       {children}
@@ -237,9 +237,9 @@ export function StatusMedallion({ icon, tone = 'green', spin = false }) {
   }, [icon, tone]);
 
   const tones = {
-    green: 'bg-mint text-forest',
-    amber: 'bg-[#FDF4DF] text-[#8A5A00]',
-    red: 'bg-[#FDECEC] text-[#B42E2E]',
+    green: 'bg-mint text-softemerald',
+    amber: 'bg-[#332B1C] text-[#D9B878]',
+    red: 'bg-[#3A2622] text-[#D89A91]',
     slate: 'bg-soft text-muted',
   };
   return (
@@ -291,9 +291,9 @@ export function PasswordStrength({ value = '' }) {
   const levels = [
     { label: 'Enter a password', bar: 'bg-line', text: 'text-muted' },
     { label: 'Weak password', bar: 'bg-danger', text: 'text-danger' },
-    { label: 'Fair password', bar: 'bg-warn', text: 'text-[#8A5A00]' },
+    { label: 'Fair password', bar: 'bg-warn', text: 'text-[#D9B878]' },
     { label: 'Good password', bar: 'bg-fresh', text: 'text-emerald' },
-    { label: 'Strong password', bar: 'bg-forest', text: 'text-forest' },
+    { label: 'Strong password', bar: 'bg-forest', text: 'text-softemerald' },
   ];
   const level = levels[score];
   return (
@@ -334,8 +334,8 @@ export function StepProgress({ steps, current, furthest, onSelect }) {
             className={cn(
               'flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 text-sm font-bold transition',
               state === 'done' && 'border-emerald bg-emerald text-white',
-              state === 'current' && 'border-emerald bg-mint text-forest ring-4 ring-emerald/10',
-              state === 'upcoming' && 'border-line bg-white text-muted'
+              state === 'current' && 'border-emerald bg-mint text-softemerald ring-4 ring-emerald/10',
+              state === 'upcoming' && 'border-line bg-graphite text-muted'
             )}
           >
             {state === 'done' ? <Icon icon={faCircleCheck} className="h-4 w-4" /> : step}
@@ -359,7 +359,7 @@ export function StepProgress({ steps, current, furthest, onSelect }) {
               <span
                 className={cn(
                   'max-w-[76px] text-[11px] font-semibold leading-tight sm:max-w-none sm:text-xs',
-                  state === 'current' ? 'text-forest' : 'text-muted'
+                  state === 'current' ? 'text-softemerald' : 'text-muted'
                 )}
               >
                 {label}

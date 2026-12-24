@@ -395,10 +395,10 @@ export function DistributionCard({ record, showOrg = false }) {
                   {formatQuantity(record.quantity, unitLabel(record.unit))} of{' '}
                   {formatQuantity(record.total, unitLabel(record.unit))} distributed
                 </span>
-                <span className="num text-forest">{pct}%</span>
+                <span className="num text-softemerald">{pct}%</span>
               </div>
               <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-soft" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Share distributed">
-                <div className="h-full rounded-full bg-gradient-to-r from-forest via-emerald to-fresh transition-[width] duration-700" style={{ width: `${pct}%` }} />
+                <div className="h-full rounded-full bg-gradient-to-r from-goldmuted via-gold to-emeralddeep transition-[width] duration-700" style={{ width: `${pct}%` }} />
               </div>
             </div>
           ) : null}

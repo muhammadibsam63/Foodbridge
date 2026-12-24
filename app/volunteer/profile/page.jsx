@@ -119,7 +119,7 @@ export default function VolunteerProfilePage() {
       <Stagger className="grid items-start gap-6 xl:grid-cols-[1.1fr_0.9fr]">
         <SectionCard icon={faUser} title="Volunteer details" description="Your name, contact number, area and transport.">
           <div className="mb-5 flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-soft/60 px-4 py-3.5">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-mint text-sm font-bold text-forest">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-mint text-sm font-bold text-softemerald">
               {initials(user.name)}
             </span>
             <div className="min-w-0 flex-1">
@@ -212,7 +212,7 @@ export default function VolunteerProfilePage() {
               </li>
             </ul>
             {volunteer.status === 'pending' ? (
-              <p className="mt-4 rounded-2xl border border-[#F6E3B4] bg-[#FDF8EA] px-4 py-3 text-[13px] leading-relaxed text-[#7a5200]">
+              <p className="mt-4 rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] px-4 py-3 text-[13px] leading-relaxed text-[#D9B878]">
                 Your volunteer account is waiting for admin approval. Organizations can assign you tasks after approval.
               </p>
             ) : null}

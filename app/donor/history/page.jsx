@@ -97,7 +97,7 @@ export default function DonationHistoryPage() {
                         <FoodImage src={d.imageUrl || categoryImage(d.category)} alt={d.title} sizes="44px" />
                       </span>
                       <span className="min-w-0">
-                        <span className="block max-w-[320px] truncate font-semibold text-ink group-hover:text-forest">{d.title}</span>
+                        <span className="block max-w-[320px] truncate font-semibold text-ink group-hover:text-softemerald">{d.title}</span>
                         <span className="mt-0.5 block text-xs text-muted">{categoryLabel(d.category)}</span>
                       </span>
                     </Link>
@@ -119,7 +119,7 @@ export default function DonationHistoryPage() {
                     <Link
                       href={`/donor/donations/${d._id}`}
                       aria-label={`View ${d.title}`}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-white text-muted transition hover:border-emerald/40 hover:text-forest"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-graphite text-muted transition hover:border-emerald/40 hover:text-softemerald"
                     >
                       <Icon icon={faArrowRight} className="h-4 w-4" />
                     </Link>

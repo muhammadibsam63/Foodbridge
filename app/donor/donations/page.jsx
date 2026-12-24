@@ -138,7 +138,7 @@ function MyDonationsInner() {
                 {donation.pendingRequestsCount > 0 ? (
                   <Link
                     href="/donor/requests"
-                    className="mt-2 flex min-h-10 items-center justify-center gap-2 rounded-xl border border-[#F6E3B4] bg-[#FDF4DF] px-3.5 py-2 text-center text-xs font-semibold text-[#8A5A00] transition hover:bg-[#fbeecb]"
+                    className="mt-2 flex min-h-10 items-center justify-center gap-2 rounded-xl border border-[#5A4A2A] bg-[#332B1C] px-3.5 py-2 text-center text-xs font-semibold text-[#D9B878] transition hover:bg-[#3A3220]"
                   >
                     <Icon icon={faInbox} className="h-3.5 w-3.5" />
                     {donation.pendingRequestsCount} pending request{donation.pendingRequestsCount === 1 ? '' : 's'} waiting for your decision
