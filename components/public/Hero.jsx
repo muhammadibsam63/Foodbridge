@@ -184,7 +184,7 @@ export default function Hero({ stats }) {
         </div>
 
         {/* Visual */}
-        <div className="fb-hero-visual relative mx-auto w-full max-w-[520px] lg:justify-self-end">
+        <div className="fb-hero-visual relative mx-auto w-full max-w-[520px] lg:mt-14 lg:self-start lg:justify-self-end">
           {/* Decorative dashed ring + soft halo */}
           <div
             className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full border-2 border-dashed border-gold/30 sm:h-56 sm:w-56"
