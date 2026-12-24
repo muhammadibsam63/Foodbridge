@@ -54,10 +54,10 @@ const ROLE_LABEL = { volunteer: 'Volunteer', ...BASE_ROLE_LABEL };
    donor = contribution (gold), welfare = discovery (emerald),
    volunteer = delivery (amber), admin = operations (ivory). */
 const ROLE_IDENTITY = {
-  donor: { tagline: 'Contribution', accent: 'text-gold', dot: 'bg-gold', chip: 'border-gold/40 bg-[#E8F7EF] text-gold' },
-  welfare: { tagline: 'Discovery', accent: 'text-softemerald', dot: 'bg-softemerald', chip: 'border-emeralddeep/50 bg-[#E8F7EF] text-[#0B6B47]' },
-  volunteer: { tagline: 'Delivery', accent: 'text-amberbrand', dot: 'bg-amberbrand', chip: 'border-amberbrand/40 bg-[#FBF3E2] text-[#96690F]' },
-  admin: { tagline: 'Operations', accent: 'text-ivory', dot: 'bg-ivory', chip: 'border-line bg-charcoal text-cream' },
+  donor: { tagline: 'Contribution', dot: 'bg-[#7BD8A8]' },
+  welfare: { tagline: 'Discovery', dot: 'bg-[#7BD8A8]' },
+  volunteer: { tagline: 'Delivery', dot: 'bg-[#F5C45E]' },
+  admin: { tagline: 'Operations', dot: 'bg-[#7BD8A8]' },
 };
 import { gsap, useGSAP } from '@/components/anim/gsap';
 
@@ -378,20 +378,20 @@ export default function DashboardShell({ role, user, children }) {
       {/* Sidebar — deep forest */}
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-50 flex w-[280px] max-w-[86vw] flex-col overflow-hidden border-r border-line bg-graphite text-ivory shadow-pop transition-transform duration-300 lg:translate-x-0 lg:shadow-none',
+          'fixed inset-y-0 left-0 z-50 flex w-[284px] max-w-[86vw] flex-col overflow-hidden bg-[linear-gradient(180deg,#064A35_0%,#04382A_55%,#03291E_100%)] text-white shadow-pop transition-transform duration-300 lg:translate-x-0 lg:shadow-none',
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         )}
         aria-label="Dashboard navigation"
       >
-        <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-gold/[0.07] blur-3xl" aria-hidden="true" />
-        <div className="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-emeralddeep/[0.12] blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-[#20A66A]/20 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-[#12865A]/25 blur-3xl" aria-hidden="true" />
 
-        <div className="relative flex h-16 shrink-0 items-center justify-between border-b border-line px-5">
-          <Logo href={homeHref} />
+        <div className="relative flex h-16 shrink-0 items-center justify-between border-b border-white/10 px-5">
+          <Logo href={homeHref} variant="light" markClassName="h-9 w-9 shrink-0" />
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
-            className="rounded-lg p-2 text-muted transition hover:bg-mint hover:text-ink lg:hidden"
+            className="rounded-lg p-2 text-emerald-100/80 transition hover:bg-white/10 hover:text-white lg:hidden"
             aria-label="Close navigation"
           >
             <Icon icon={faXmark} className="h-5 w-5" />
@@ -399,16 +399,16 @@ export default function DashboardShell({ role, user, children }) {
         </div>
 
         <div className="relative px-5 pb-1 pt-4">
-          <span className={cn('inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider', identity.chip)}>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-50">
             <span className={cn('h-1.5 w-1.5 rounded-full', identity.dot)} aria-hidden="true" />
             {ROLE_LABEL[role]} · {identity.tagline}
           </span>
         </div>
 
-        <nav className="scrollbar-thin relative flex-1 overflow-y-auto px-3 py-3">
+        <nav className="fb-sidebar-scroll relative flex-1 overflow-y-auto px-3 py-3">
           {navGroups.map((group) => (
             <div key={group.group} className="mb-4 last:mb-1">
-              <p className="px-3.5 pb-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-muted">{group.group}</p>
+              <p className="px-3.5 pb-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-100/50">{group.group}</p>
               <div className="space-y-0.5">
                 {group.items.map((item) => {
                   const active = item === currentItem;
@@ -421,16 +421,15 @@ export default function DashboardShell({ role, user, children }) {
                       className="dash-nav-link fb-sidebar-item group"
                       aria-current={active ? 'page' : undefined}
                     >
-                      <Icon
-                        icon={item.icon}
-                        className={cn('h-4 w-4 shrink-0 transition', active ? identity.accent : 'text-cream/45 group-hover:text-cream')}
-                      />
+                      <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition', active ? 'bg-[#12865A] text-white shadow-[0_6px_16px_-6px_rgba(18,134,90,0.9)]' : 'bg-white/[0.07] text-emerald-100/70 group-hover:bg-white/[0.14] group-hover:text-white')}>
+                        <Icon icon={item.icon} className="h-4 w-4" />
+                      </span>
                       <span className="min-w-0 flex-1 truncate">{item.label}</span>
                       {count > 0 ? (
                         <span
                           className={cn(
                             'num inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full px-1.5 text-[11px] font-bold',
-                            active ? 'bg-gold text-obsidian' : 'bg-charcoal text-gold ring-1 ring-gold/40'
+                            active ? 'bg-[#12865A] text-white' : 'bg-[#F5C45E] text-[#04382A]'
                           )}
                         >
                           {count > 99 ? '99+' : count}
@@ -444,18 +443,18 @@ export default function DashboardShell({ role, user, children }) {
           ))}
         </nav>
 
-        <div className="relative border-t border-line p-3">
-          <div className="flex items-center gap-3 rounded-2xl border border-line bg-mint/70 px-3 py-2.5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/35 bg-charcoal text-sm font-bold text-gold">
+        <div className="relative border-t border-white/10 p-3">
+          <div className="flex items-center gap-2.5 rounded-2xl border border-white/12 bg-white/[0.07] px-3 py-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#20A66A,#075C42)] text-sm font-extrabold text-white ring-2 ring-white/20">
               {initialsText}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold text-ink">{user?.name}</p>
-              <p className="truncate text-xs text-muted">{user?.email}</p>
+              <p className="text-[13px] font-bold leading-snug text-white">{user?.name}</p>
+              <p className="break-all text-[11px] leading-snug text-emerald-100/65">{user?.email}</p>
             </div>
             <Link
               href={PROFILE_LINK[role] || '#'}
-              className="shrink-0 rounded-lg p-2 text-muted transition hover:bg-mint hover:text-ink"
+              className="shrink-0 rounded-lg p-2 text-emerald-100/75 transition hover:bg-white/10 hover:text-white"
               aria-label="Edit profile"
               title="Edit profile"
             >
@@ -465,7 +464,7 @@ export default function DashboardShell({ role, user, children }) {
               type="button"
               onClick={signOut}
               disabled={signingOut}
-              className="shrink-0 rounded-lg p-2 text-muted transition hover:bg-mint hover:text-ink disabled:opacity-50"
+              className="shrink-0 rounded-lg p-2 text-emerald-100/75 transition hover:bg-white/10 hover:text-white disabled:opacity-50"
               aria-label="Sign out"
               title="Sign out"
             >
@@ -476,7 +475,7 @@ export default function DashboardShell({ role, user, children }) {
       </aside>
 
       {/* Main column */}
-      <div className="flex min-h-screen min-w-0 flex-col lg:pl-[280px]">
+      <div className="flex min-h-screen min-w-0 flex-col lg:pl-[284px]">
         <header className="sticky top-0 z-30 flex h-16 items-center gap-2.5 border-b border-line bg-[#FAFCF9] px-4 sm:gap-3 sm:px-6">
           <button
             type="button"
@@ -625,7 +624,7 @@ export default function DashboardShell({ role, user, children }) {
               <div className="absolute right-0 top-12 z-50 w-64 max-w-[calc(100vw-2rem)] animate-pop overflow-hidden rounded-2xl border border-line bg-graphite shadow-pop">
                 <div className="border-b border-line bg-soft/60 px-4 py-3">
                   <p className="truncate text-sm font-bold text-ink">{user?.name}</p>
-                  <p className="truncate text-xs text-muted">{user?.email}</p>
+                  <p className="break-all text-[11px] leading-snug text-emerald-100/65">{user?.email}</p>
                   <p className="mt-1.5 inline-flex rounded-full bg-mint px-2 py-0.5 text-[11px] font-bold text-softemerald">{ROLE_LABEL[role]}</p>
                   {user?.emailVerified === false ? (
                     <p className="mt-1.5 rounded-md bg-[#FBF3E2] px-2 py-1 text-[11px] font-medium text-[#96690F]">Email not verified yet</p>
