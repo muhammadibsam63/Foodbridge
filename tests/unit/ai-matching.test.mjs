@@ -256,7 +256,11 @@ test('geo: heat aggregation, nearby filter, route endpoints', () => {
 });
 
 test('basic mode: chat/description/match fallbacks are labelled and fact-only', () => {
-  assert.ok(basicChatReply('how do I donate food?').startsWith('[Basic mode'));
+  assert.ok(basicChatReply('how do I donate food?').includes('New Donation'));
+  assert.ok(!basicChatReply('hi').includes('[Basic mode'));
+  assert.ok(basicChatReply('hi').includes('Hello'));
+  assert.ok(basicChatReply('yr ye web kis lye hai').includes('surplus khana'));
+  assert.ok(basicChatReply('what is FoodBridge?').includes('surplus food'));
   assert.ok(basicChatReply('what food is available?').includes('cannot see live listings'));
 
   const desc = basicDonationDescription({

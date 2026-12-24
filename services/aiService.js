@@ -107,30 +107,60 @@ Rules:
 - Do not give medical or legal advice. For emergencies or complaints, direct users to the Contact page.
 - Reply in the same language as the user (English, Urdu or Roman Urdu).`;
 
-// Deterministic FAQ used only when AI is unavailable. Labelled in the reply
-// itself so a stored transcript can never be mistaken for AI output.
+// Deterministic FAQ used only when AI is unavailable. Answers in the
+// asker's language (Roman Urdu in, Roman Urdu out). The mode label is
+// returned separately by modeFields() and shown subtly by the UI, so the
+// reply text itself stays clean and friendly.
 export function basicChatReply(message = '') {
-  const text = String(message).toLowerCase();
-  const prefix = `[${BASIC_LABEL}] `;
-  if (/(donate|donation|khana dena|food dena|give food)/.test(text)) {
-    return `${prefix}To donate: sign in as a donor, open "New Donation", and add the food type, quantity, preparation time, pickup window, storage condition and pickup area. A verified welfare organization can then request it.`;
+  const text = String(message).toLowerCase().trim();
+  const urdu = /\b(kya|kis|kaise|kesay|hai|hain|yr|yar|jan|mujhe|chahiye|karna|karo|batao|wala|wali|liye|lye|assalam|salam|shukriya|theek|acha|nahi|nhi|krna|dena|lena|mangwana|uthana|banana|kharab)\b/.test(text);
+
+  if (/^(hi+|hello+|hey+|salam|assalam|aoa|hola)[!. ]*$/.test(text) || /^(hi|hello|salam) (jan|bhai|bro)/.test(text)) {
+    return urdu
+      ? 'Wa alaikum assalam jan! Main FoodBridge ka assistant hun. Khana donate karna ho, welfare organization ke tor par request bhejni ho ya pickup code samajhna ho — bas pooch lo.'
+      : 'Hello! I am the FoodBridge assistant. Ask me how to donate food, how welfare organizations request it, or how pickup verification works.';
   }
-  if (/(request|organization|welfare|ngo|mangwana|chahiye)/.test(text)) {
-    return `${prefix}Welfare organizations register first and are verified by an admin. After verification they can browse Available Food and send a request; the donor approves it and shares a one-time pickup code for handover.`;
+  if (/(kis liye|kis lye|kya hai|kya krti|kya karti|what is|what does|about|purpose|ye web|ye website|ye app|foodbridge kya)/.test(text)) {
+    return urdu
+      ? 'Ye website Karachi mein surplus khana zaya honay se bachane ke liye hai. Donor (restaurant, hotel ya ghar) extra khana list karta hai, verified welfare organization usay request karti hai, donor approve karke one-time pickup code deta hai, aur khana zarooratmandon tak pohanch jata hai. Rescue Food. Reduce Waste. Feed Hope.'
+      : 'FoodBridge connects surplus food with communities that need it in Karachi. Donors list extra food, verified welfare organizations request it, the donor approves and shares a one-time pickup code, and the food reaches people instead of being wasted. Rescue Food. Reduce Waste. Feed Hope.';
   }
-  if (/(pickup|code|qr|collect|uthana)/.test(text)) {
-    return `${prefix}After a request is approved, the donor marks the food ready and shares a one-time 6-digit pickup code (or QR). The organization enters that code at handover to verify the pickup.`;
+  if (/(donate|donation|khana dena|food dena|give food|donate kaise|donate kesay)/.test(text)) {
+    return urdu
+      ? 'Donate karne ke liye donor account se sign in karo, "New Donation" kholo aur khane ki type, quantity, tayyar honay ka time, pickup window, storage aur pickup area likho. Phir verified welfare organization request bhejegi, tum approve karke pickup code de doge.'
+      : 'To donate: sign in as a donor, open "New Donation", and add the food type, quantity, preparation time, pickup window, storage condition and pickup area. A verified welfare organization can then request it.';
   }
-  if (/(register|sign ?up|account|join|banana)/.test(text)) {
-    return `${prefix}Use the Register page and choose Donor or Welfare Organization. Organizations are verified by an admin before they can request food.`;
+  if (/(pickup|code|qr|collect|uthana|verify)/.test(text)) {
+    return urdu
+      ? 'Request approve honay ke baad donor khana "ready for pickup" mark karta hai aur ek one-time 6-digit pickup code (ya QR) deta hai. Organization handover par wo code enter karke pickup verify karti hai — code sirf ek dafa chalta hai.'
+      : 'After a request is approved, the donor marks the food ready and shares a one-time 6-digit pickup code (or QR). The organization enters that code at handover to verify the pickup.';
   }
-  if (/(safe|safety|fresh|kharab|expire)/.test(text)) {
-    return `${prefix}${SAFETY_DISCLAIMER} Check preparation time, storage and the pickup window on each listing, and inspect food at handover.`;
+  if (/(register|sign ?up|account|join|banana|account kaise)/.test(text)) {
+    return urdu
+      ? 'Register page par jao aur Donor ya Welfare Organization choose karo. Welfare organizations ko admin pehle verify karta hai, us ke baad wo khana request kar sakti hain. Volunteer bhi register ho sakta hai delivery ke liye.'
+      : 'Use the Register page and choose Donor, Welfare Organization or Volunteer. Organizations are verified by an admin before they can request food.';
   }
-  if (/(available|food list|kya hai|listings)/.test(text)) {
-    return `${prefix}I cannot see live listings in basic mode. Please check the Available Food page for current donations.`;
+  if (/(request|organization|welfare|ngo|mangwana|chahiye|khana chahiye)/.test(text)) {
+    return urdu
+      ? 'Welfare organizations pehle register hoti hain aur admin unhein verify karta hai. Verification ke baad wo Available Food dekh kar request bhejti hain; donor approve karke one-time pickup code deta hai.'
+      : 'Welfare organizations register first and are verified by an admin. After verification they can browse Available Food and send a request; the donor approves it and shares a one-time pickup code for handover.';
   }
-  return `${prefix}I can help with donating food, organization requests, pickup codes, registration and food-safety basics. For anything else, please use the Contact page.`;
+  if (/(safe|safety|fresh|kharab|expire|theek hai khana)/.test(text)) {
+    return urdu
+      ? 'Har listing par tayyar honay ka time, storage aur pickup window likha hota hai — handover par khana khud check karna zaroori hai. FoodBridge khane ko safe certify nahi karta, donor details declare karta hai aur organization inspect karti hai.'
+      : `${SAFETY_DISCLAIMER} Check preparation time, storage and the pickup window on each listing, and inspect food at handover.`;
+  }
+  if (/(available|food list|kya hai|listings|khana hai|koi khana)/.test(text)) {
+    return urdu
+      ? 'Live listings main yahan nahi dekh sakta — Available Food page par abhi ki donations area aur quantity ke saath dikh jayengi.'
+      : 'I cannot see live listings in basic mode. Please check the Available Food page for current donations.';
+  }
+  if (/(shukriya|thanks|thank you|jazak)/.test(text)) {
+    return urdu ? 'Koi baat nahi jan, khushi hui madad karke. Aur kuch poochna ho to batao.' : 'You are welcome! Ask me anything else about donating or requesting food.';
+  }
+  return urdu
+    ? 'Main FoodBridge ke baray mein madad kar sakta hun — khana donate karna, welfare request, pickup code, registration ya food safety. In mein se jo poochna hai batao, ya Contact page se team ko message karo.'
+    : 'I can help with donating food, organization requests, pickup codes, registration and food-safety basics. For anything else, please use the Contact page.';
 }
 
 export async function chatReplyDetailed(history, message, context = {}) {
