@@ -5,7 +5,6 @@ import Script from 'next/script';
 import { ToastProvider } from '@/components/ui/Toast';
 import ServiceWorkerRegister from '@/components/pwa/ServiceWorkerRegister';
 import DemoBanner from '@/components/demo/DemoBanner';
-import CustomCursor from '@/components/anim/CustomCursor';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 const manrope = Manrope({
@@ -80,7 +79,6 @@ export default function RootLayout({ children }) {
         {/* Demo bar: renders only when NEXT_PUBLIC_DEMO_MODE=true, in normal
             flow above every layout (public, auth and dashboards). */}
         <DemoBanner />
-        <CustomCursor />
         <ToastProvider>{children}</ToastProvider>
       </body>
     </html>

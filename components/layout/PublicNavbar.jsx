@@ -86,8 +86,8 @@ export default function PublicNavbar() {
       className={cn(
         'sticky top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300',
         solid
-          ? 'border-b border-line bg-obsidian/95 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.9)] backdrop-blur-xl'
-          : 'border-b border-transparent bg-obsidian/60 backdrop-blur-md'
+          ? 'border-b border-line bg-[#FAFCF9] shadow-[0_18px_40px_-24px_rgba(7,92,66,0.45)]'
+          : 'border-b border-line/60 bg-[#FAFCF9]'
       )}
     >
       <div

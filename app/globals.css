@@ -196,37 +196,6 @@
   font-size: 15px;
 }
 
-/* Custom cursor ring (desktop fine-pointer only; native cursor stays visible
-   so text selection and inputs are never affected). */
-.fb-cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 90;
-  width: 34px;
-  height: 34px;
-  margin: -17px 0 0 -17px;
-  border: 1px solid rgba(18, 134, 90, 0.75);
-  border-radius: 999px;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.25s ease, width 0.2s ease, height 0.2s ease, margin 0.2s ease, border-color 0.2s ease;
-}
-.fb-cursor-ring[data-visible='true'] {
-  opacity: 1;
-}
-.fb-cursor-ring[data-hover='true'] {
-  width: 52px;
-  height: 52px;
-  margin: -26px 0 0 -26px;
-  border-color: rgba(18, 134, 90, 0.45);
-}
-@media (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .fb-cursor-ring {
-    display: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

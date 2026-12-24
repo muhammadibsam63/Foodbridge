@@ -1,7 +1,7 @@
 /* FoodBridge service worker.
    Safe caching only: static assets + offline fallback.
    NEVER caches API responses, auth, dashboard or private pages. */
-const VERSION = 'foodbridge-v1';
+const VERSION = 'foodbridge-v2';
 const STATIC_CACHE = `${VERSION}-static`;
 const OFFLINE_URL = '/offline.html';
 const PRECACHE = [
