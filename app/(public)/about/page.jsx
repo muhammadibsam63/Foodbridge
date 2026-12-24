@@ -103,9 +103,6 @@ export default function AboutPage() {
         <div className="container-x">
           <div className="grid gap-6 lg:grid-cols-2">
             <Reveal className="card card-hover relative overflow-hidden p-7 sm:p-9">
-              <span className="pointer-events-none absolute -right-4 -top-6 select-none font-display text-[120px] font-extrabold leading-none text-mint" aria-hidden="true">
-                M
-              </span>
               <span className="relative flex h-14 w-14 items-center justify-center rounded-3xl bg-forest text-white shadow-lift">
                 <Icon icon={faBullseye} className="h-6 w-6" />
               </span>
@@ -247,9 +244,6 @@ export default function AboutPage() {
           <Reveal stagger className="relative mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {WORKFLOW.map((step, index) => (
               <article key={step.title} className="group card card-hover relative overflow-hidden p-6 sm:p-7">
-                <span className="pointer-events-none absolute -right-1 -top-4 select-none font-display text-[84px] font-extrabold leading-none text-mint transition-colors group-hover:text-emerald-100" aria-hidden="true">
-                  {index + 1}
-                </span>
                 <span className="num relative flex h-11 w-11 items-center justify-center rounded-2xl bg-forest font-display text-sm font-extrabold text-white shadow-lift">
                   {String(index + 1).padStart(2, '0')}
                 </span>

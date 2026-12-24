@@ -127,14 +127,6 @@ export default function PublicFooter() {
         aria-hidden="true"
       />
 
-      {/* Editorial background typography — present, never competing */}
-      <p
-        className="pointer-events-none absolute -bottom-[0.32em] left-1/2 w-full -translate-x-1/2 select-none whitespace-nowrap text-center font-display text-[19vw] font-extrabold leading-none tracking-[-0.03em] text-white/[0.035] [mask-image:linear-gradient(180deg,black_30%,transparent_92%)] lg:text-[240px]"
-        aria-hidden="true"
-      >
-        FoodBridge
-      </p>
-
       <div className="container-x relative">
         {/* ── CTA ─────────────────────────────────────────────── */}
         <Reveal>

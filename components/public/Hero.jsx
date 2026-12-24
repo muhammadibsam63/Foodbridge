@@ -81,11 +81,6 @@ export default function Hero({ stats }) {
             ease: 'none',
             scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
           });
-          gsap.to('.fb-hero-ghost', {
-            xPercent: -6,
-            ease: 'none',
-            scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
-          });
         });
       });
       return () => mm.revert();
@@ -109,14 +104,6 @@ export default function Hero({ stats }) {
       <div className="fb-hero-blob pointer-events-none absolute -right-40 -top-44 h-[520px] w-[520px] rounded-full bg-fresh/[0.16] blur-3xl" aria-hidden="true" />
       <div className="fb-hero-blob pointer-events-none absolute -left-44 bottom-10 h-96 w-96 rounded-full bg-emeralddeep/[0.14] blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none absolute left-1/3 top-24 h-56 w-56 rounded-full bg-mint blur-3xl" aria-hidden="true" />
-      {/* Oversized outlined ghost word behind the composition */}
-      <p
-        className="fb-hero-ghost pointer-events-none absolute -bottom-5 left-0 select-none whitespace-nowrap font-display text-[19vw] font-extrabold leading-none tracking-tight text-transparent lg:text-[240px]"
-        style={{ WebkitTextStroke: '1.5px rgba(18,134,90,0.13)' }}
-        aria-hidden="true"
-      >
-        KARACHI
-      </p>
 
       <div className="container-x relative grid items-center gap-14 pb-20 pt-12 sm:pt-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12 lg:pb-24 lg:pt-20">
         <div className="min-w-0 max-w-[680px]">

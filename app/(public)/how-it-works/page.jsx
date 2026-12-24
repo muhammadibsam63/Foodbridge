@@ -282,9 +282,6 @@ export default function HowItWorksPage() {
           />
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
             <Reveal className="card card-hover relative overflow-hidden p-7 sm:p-9">
-              <span className="pointer-events-none absolute -right-3 -top-5 select-none font-display text-[110px] font-extrabold leading-none text-mint" aria-hidden="true">
-                QR
-              </span>
               <span className="relative flex h-14 w-14 items-center justify-center rounded-3xl bg-forest text-white shadow-lift">
                 <Icon icon={faQrcode} className="h-6 w-6" />
               </span>
@@ -305,9 +302,6 @@ export default function HowItWorksPage() {
             </Reveal>
 
             <Reveal delay={0.08} className="card card-hover relative overflow-hidden p-7 sm:p-9">
-              <span className="pointer-events-none absolute -right-3 -top-5 select-none font-display text-[110px] font-extrabold leading-none text-mint" aria-hidden="true">
-                <Icon icon={faLock} className="h-24 w-24" />
-              </span>
               <span className="relative flex h-14 w-14 items-center justify-center rounded-3xl bg-mint text-softemerald">
                 <Icon icon={faLock} className="h-6 w-6" />
               </span>

@@ -171,15 +171,6 @@ export default function HowItWorks({ showAudience = true, heading = true }) {
                       : 'border border-line bg-graphite shadow-card hover:border-gold/35 hover:shadow-lift'
                 )}
               >
-                <span
-                  className={cn(
-                    'pointer-events-none absolute -right-1 -top-5 select-none font-display text-[96px] font-extrabold leading-none',
-                    featured ? 'text-white/[0.08]' : 'text-mint'
-                  )}
-                  aria-hidden="true"
-                >
-                  {index + 1}
-                </span>
                 <div className="relative">
                   <div className="flex items-center justify-between gap-3">
                     <span

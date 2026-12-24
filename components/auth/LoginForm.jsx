@@ -41,11 +41,11 @@ const DEMO_ACCOUNTS = [
     password: 'ibsam321',
     icon: faCrown,
     gradient: 'bg-gradient-to-br from-[#03291E] via-[#05402E] to-[#075C42]',
-    cardShadow: 'shadow-[0_18px_36px_-16px_rgba(3,41,30,0.65)] hover:shadow-[0_28px_50px_-16px_rgba(3,41,30,0.8)]',
-    iconWrap: 'border-amber-200/35 bg-white/10 text-amber-200',
-    chip: 'border-amber-200/40 bg-amber-300/15 text-amber-100',
-    arrow: 'text-[#03291E]',
-    accentLine: 'via-amber-300/80',
+    cardShadow: 'shadow-[0_14px_34px_-18px_rgba(7,92,66,0.35)] hover:shadow-[0_26px_48px_-20px_rgba(18,134,90,0.5)] hover:border-[#12865A]/45',
+    iconWrap: 'border-white/40 text-white',
+    chip: 'border-[#BFE6D2] bg-[#E8F7EF] text-[#075C42]',
+    arrow: 'text-white',
+    accentLine: 'via-[#20A66A]',
   },
   {
     role: 'donor',
@@ -55,11 +55,11 @@ const DEMO_ACCOUNTS = [
     password: 'donor321',
     icon: faHandHoldingHeart,
     gradient: 'bg-gradient-to-br from-[#0B6B47] via-[#12865A] to-[#20A66A]',
-    cardShadow: 'shadow-[0_18px_36px_-16px_rgba(11,107,71,0.55)] hover:shadow-[0_28px_50px_-16px_rgba(11,107,71,0.7)]',
-    iconWrap: 'border-white/25 bg-white/15 text-white',
-    chip: 'border-white/30 bg-white/15 text-white',
-    arrow: 'text-[#0B6B47]',
-    accentLine: 'via-white/70',
+    cardShadow: 'shadow-[0_14px_34px_-18px_rgba(7,92,66,0.35)] hover:shadow-[0_26px_48px_-20px_rgba(18,134,90,0.5)] hover:border-[#12865A]/45',
+    iconWrap: 'border-white/40 text-white',
+    chip: 'border-[#BFE6D2] bg-[#E8F7EF] text-[#075C42]',
+    arrow: 'text-white',
+    accentLine: 'via-[#20A66A]',
   },
   {
     role: 'welfare',
@@ -69,11 +69,11 @@ const DEMO_ACCOUNTS = [
     password: 'welfareorganization321',
     icon: faPeopleGroup,
     gradient: 'bg-gradient-to-br from-[#065F46] via-[#0B7A6E] to-[#0D9488]',
-    cardShadow: 'shadow-[0_18px_36px_-16px_rgba(6,95,70,0.55)] hover:shadow-[0_28px_50px_-16px_rgba(6,95,70,0.7)]',
-    iconWrap: 'border-white/25 bg-white/15 text-white',
-    chip: 'border-white/30 bg-white/15 text-white',
-    arrow: 'text-[#065F46]',
-    accentLine: 'via-white/70',
+    cardShadow: 'shadow-[0_14px_34px_-18px_rgba(7,92,66,0.35)] hover:shadow-[0_26px_48px_-20px_rgba(18,134,90,0.5)] hover:border-[#12865A]/45',
+    iconWrap: 'border-white/40 text-white',
+    chip: 'border-[#BFE6D2] bg-[#E8F7EF] text-[#075C42]',
+    arrow: 'text-white',
+    accentLine: 'via-[#20A66A]',
   },
   {
     role: 'volunteer',
@@ -83,11 +83,11 @@ const DEMO_ACCOUNTS = [
     password: 'volunteer321',
     icon: faTruckFast,
     gradient: 'bg-gradient-to-br from-[#166534] via-[#3E7C1F] to-[#65A30D]',
-    cardShadow: 'shadow-[0_18px_36px_-16px_rgba(22,101,52,0.55)] hover:shadow-[0_28px_50px_-16px_rgba(22,101,52,0.7)]',
-    iconWrap: 'border-white/25 bg-white/15 text-white',
-    chip: 'border-white/30 bg-white/15 text-white',
-    arrow: 'text-[#166534]',
-    accentLine: 'via-white/70',
+    cardShadow: 'shadow-[0_14px_34px_-18px_rgba(7,92,66,0.35)] hover:shadow-[0_26px_48px_-20px_rgba(18,134,90,0.5)] hover:border-[#12865A]/45',
+    iconWrap: 'border-white/40 text-white',
+    chip: 'border-[#BFE6D2] bg-[#E8F7EF] text-[#075C42]',
+    arrow: 'text-white',
+    accentLine: 'via-[#20A66A]',
   },
 ];
 
@@ -292,7 +292,7 @@ export default function LoginForm({ next = '' }) {
             </div>
 
             <div
-              className="relative overflow-hidden rounded-[26px] border border-[#BFE6D2] bg-[linear-gradient(160deg,#F4FCF7_0%,#E8F7EF_48%,#DDF2E5_100%)] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_20px_44px_-26px_rgba(7,92,66,0.45)] sm:p-5"
+              className="relative overflow-hidden rounded-[26px] border border-[#BFE6D2] bg-[linear-gradient(160deg,#FFFFFF_0%,#F7FCF8_48%,#EEF7F0_100%)] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_20px_44px_-26px_rgba(7,92,66,0.45)] sm:p-5"
               aria-label="Demo accounts"
             >
               <span
@@ -326,28 +326,28 @@ export default function LoginForm({ next = '' }) {
                         disabled={busy}
                         aria-busy={selected && demoBusy}
                         aria-label={`Sign in as demo ${account.title}`}
-                        className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[22px] border border-white/20 p-4 text-left text-white transition-all duration-300 hover:-translate-y-1.5 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#075C42] focus-visible:ring-offset-2 active:translate-y-0 active:scale-[0.99] disabled:cursor-not-allowed motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${account.gradient} ${account.cardShadow} ${selected ? 'ring-[3px] ring-white disabled:opacity-100' : 'disabled:opacity-60'}`}
+                        className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[22px] border border-[#DCEEE3] bg-[linear-gradient(165deg,#FFFFFF_0%,#FCFEFC_55%,#F4FBF6_100%)] p-4 text-left text-ink transition-all duration-300 hover:-translate-y-1.5 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#075C42] focus-visible:ring-offset-2 active:translate-y-0 active:scale-[0.99] disabled:cursor-not-allowed motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${account.cardShadow} ${selected ? 'border-[#12865A]/60 ring-[3px] ring-[#12865A]/25 disabled:opacity-100' : 'disabled:opacity-60'}`}
                       >
                         <span
-                          className={`pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent to-transparent ${account.accentLine}`}
+                          className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent to-transparent ${account.accentLine}`}
                           aria-hidden="true"
                         />
                         <span
-                          className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-white/10 blur-2xl transition-colors duration-300 group-hover:bg-white/15"
+                          className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#E8F7EF] blur-2xl transition-colors duration-300 group-hover:bg-[#D8F1E3]"
                           aria-hidden="true"
                         />
                         <span
-                          className="pointer-events-none absolute -bottom-14 -right-8 h-32 w-32 rounded-full border border-white/10"
+                          className="pointer-events-none absolute -bottom-14 -right-8 h-32 w-32 rounded-full border border-[#E2F0E7]"
                           aria-hidden="true"
                         />
                         <span
-                          className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[320%] motion-reduce:hidden"
+                          className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-[#12865A]/[0.07] to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[320%] motion-reduce:hidden"
                           aria-hidden="true"
                         />
                         <span className="relative flex flex-1 flex-col">
                           <span className="flex items-start justify-between gap-3">
                             <span
-                              className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_14px_24px_-12px_rgba(0,0,0,0.45)] backdrop-blur transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105 ${account.iconWrap}`}
+                              className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_14px_24px_-12px_rgba(7,92,66,0.55)] transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105 ${account.gradient} ${account.iconWrap}`}
                             >
                               {selected && demoBusy ? (
                                 <Icon icon={faCircleNotch} className="h-6 w-6 animate-spin" />
@@ -363,7 +363,7 @@ export default function LoginForm({ next = '' }) {
                                 Demo
                               </span>
                               <span
-                                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white shadow-[0_10px_20px_-8px_rgba(0,0,0,0.5)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:scale-105 ${account.arrow}`}
+                                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#12865A] to-[#075C42] shadow-[0_10px_20px_-8px_rgba(7,92,66,0.65)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:scale-105 ${account.arrow}`}
                               >
                                 {selected && demoBusy ? (
                                   <Icon icon={faCircleNotch} className="h-4 w-4 animate-spin" />
@@ -373,27 +373,27 @@ export default function LoginForm({ next = '' }) {
                               </span>
                             </span>
                           </span>
-                          <span className="mt-4 block font-display text-[17px] font-extrabold leading-tight tracking-tight text-white">
+                          <span className="mt-4 block font-display text-[17px] font-extrabold leading-tight tracking-tight text-ink">
                             {account.title}
                           </span>
-                          <span className="mt-1 block text-xs leading-relaxed text-white/75">
+                          <span className="mt-1 block text-xs leading-relaxed text-muted">
                             {selected && demoBusy ? 'Signing in, please wait…' : account.description}
                           </span>
                           <span className="mt-auto block pt-4">
-                            <span className="block space-y-1.5 rounded-2xl border border-white/20 bg-white/10 px-3 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur">
+                            <span className="block space-y-1.5 rounded-2xl border border-[#E2F0E7] bg-[#F2FAF5] px-3 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
                               <span className="flex items-center gap-2">
-                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white/15 text-white">
+                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white text-[#12865A] shadow-[0_2px_6px_-2px_rgba(7,92,66,0.35)]">
                                   <Icon icon={faEnvelope} className="h-3 w-3" />
                                 </span>
-                                <span className="min-w-0 whitespace-nowrap text-[11px] font-semibold leading-snug tracking-[-0.01em] text-white max-[360px]:whitespace-normal max-[360px]:break-all">
+                                <span className="min-w-0 whitespace-nowrap text-[11px] font-semibold leading-snug tracking-[-0.01em] text-ink max-[360px]:whitespace-normal max-[360px]:break-all">
                                   {account.email}
                                 </span>
                               </span>
                               <span className="flex items-center gap-2">
-                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white/15 text-white">
+                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white text-[#12865A] shadow-[0_2px_6px_-2px_rgba(7,92,66,0.35)]">
                                   <Icon icon={faKey} className="h-3 w-3" />
                                 </span>
-                                <span className="min-w-0 whitespace-nowrap text-[11px] font-semibold leading-snug tracking-[-0.01em] text-white/85 max-[360px]:whitespace-normal max-[360px]:break-all">
+                                <span className="min-w-0 whitespace-nowrap text-[11px] font-semibold leading-snug tracking-[-0.01em] text-ink/70 max-[360px]:whitespace-normal max-[360px]:break-all">
                                   {account.password}
                                 </span>
                               </span>

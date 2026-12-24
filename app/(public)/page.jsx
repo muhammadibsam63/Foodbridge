@@ -388,9 +388,6 @@ export default async function HomePage() {
           <Reveal stagger className="relative mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
             {RESCUE_STAGES.map((stage, index) => (
               <article key={stage.title} className="group card card-hover relative overflow-hidden p-5">
-                <span className="pointer-events-none absolute -right-1 -top-3 select-none font-display text-6xl font-extrabold leading-none text-mint" aria-hidden="true">
-                  {index + 1}
-                </span>
                 <span className="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-mint text-softemerald transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105">
                   <Icon icon={stage.icon} className="h-5 w-5" />
                 </span>
