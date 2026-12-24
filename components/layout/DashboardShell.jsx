@@ -477,7 +477,7 @@ export default function DashboardShell({ role, user, children }) {
 
       {/* Main column */}
       <div className="flex min-h-screen min-w-0 flex-col lg:pl-[280px]">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-2.5 border-b border-line bg-obsidian/92 px-4 backdrop-blur-xl sm:gap-3 sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-2.5 border-b border-line bg-obsidian/95 px-4 backdrop-blur-xl sm:gap-3 sm:px-6">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}

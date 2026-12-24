@@ -337,7 +337,7 @@ export default function LoginForm({ next = '' }) {
                       />
                       <span className="relative block">
                         <span className="flex items-start gap-3">
-                          <span className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 ${account.iconWrap}`}>
+                          <span className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 ${account.iconWrap}`}>
                             {selected && demoBusy ? (
                               <Icon icon={faCircleNotch} className="h-[22px] w-[22px] animate-spin" />
                             ) : (
