@@ -163,6 +163,54 @@
   }
 }
 
+/* Homepage trust marquee: track holds two identical groups, -50% loops seamlessly. */
+@keyframes fbMarquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.fb-marquee-track {
+  animation: fbMarquee 30s linear infinite;
+  will-change: transform;
+}
+
+.fb-marquee:hover .fb-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Slow light sweep across dark CTA bands. Parent needs relative + overflow-hidden. */
+@keyframes fbShine {
+  0% {
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  55%,
+  100% {
+    transform: translateX(320%) skewX(-18deg);
+  }
+}
+
+.fb-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 38%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+  animation: fbShine 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fb-marquee-track {
+    animation: none;
+  }
+  .fb-shine::after {
+    display: none;
+  }
+}
+
 .animate-backdrop {
   animation: quizFade 0.2s ease-out both;
 }

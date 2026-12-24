@@ -35,75 +35,59 @@ import { DEMO_PASSWORD, DEMO_ROLE_ACCOUNTS } from '@/components/demo/demoAccount
 const DEMO_ACCOUNTS = [
   {
     role: 'admin',
-    cardBg: 'bg-charcoal/70',
-    accentBar: 'bg-gold',
-    credBox: 'border-line bg-obsidian/60',
-    credIcon: 'bg-charcoal text-gold',
     title: 'Admin',
     description: 'Full command center access',
     email: 'muhammadibsam321@gmail.com',
     password: 'ibsam321',
     icon: faCrown,
-    badgeIcon: faShieldHalved,
-    iconWrap: 'border border-gold/35 bg-graphite text-gold',
-    ring: 'ring-gold/70 border-gold/70',
-    hover: 'hover:border-gold/50 hover:shadow-lift',
-    chip: 'border border-gold/35 bg-[#E8F7EF] text-gold',
-    arrow: 'text-gold',
+    gradient: 'bg-gradient-to-br from-[#03291E] via-[#05402E] to-[#075C42]',
+    cardShadow: 'shadow-[0_18px_36px_-16px_rgba(3,41,30,0.65)] hover:shadow-[0_28px_50px_-16px_rgba(3,41,30,0.8)]',
+    iconWrap: 'border-amber-200/35 bg-white/10 text-amber-200',
+    chip: 'border-amber-200/40 bg-amber-300/15 text-amber-100',
+    arrow: 'text-[#03291E]',
+    accentLine: 'via-amber-300/80',
   },
   {
     role: 'donor',
-    cardBg: 'bg-charcoal/70',
-    accentBar: 'bg-gold',
-    credBox: 'border-line bg-obsidian/60',
-    credIcon: 'bg-charcoal text-gold',
     title: 'Donor',
     description: 'Shahzain · donate surplus food',
     email: 'donar@gmail.com',
     password: 'donor321',
     icon: faHandHoldingHeart,
-    badgeIcon: faLeaf,
-    iconWrap: 'border border-gold/35 bg-graphite text-gold',
-    ring: 'ring-gold/70 border-gold/70',
-    hover: 'hover:border-gold/50 hover:shadow-lift',
-    chip: 'border border-gold/35 bg-[#E8F7EF] text-gold',
-    arrow: 'text-gold',
+    gradient: 'bg-gradient-to-br from-[#0B6B47] via-[#12865A] to-[#20A66A]',
+    cardShadow: 'shadow-[0_18px_36px_-16px_rgba(11,107,71,0.55)] hover:shadow-[0_28px_50px_-16px_rgba(11,107,71,0.7)]',
+    iconWrap: 'border-white/25 bg-white/15 text-white',
+    chip: 'border-white/30 bg-white/15 text-white',
+    arrow: 'text-[#0B6B47]',
+    accentLine: 'via-white/70',
   },
   {
     role: 'welfare',
-    cardBg: 'bg-charcoal/70',
-    accentBar: 'bg-gold',
-    credBox: 'border-line bg-obsidian/60',
-    credIcon: 'bg-charcoal text-gold',
     title: 'Welfare Organization',
     description: 'Muhammad Ali · Al-Noor Community Kitchen',
     email: 'welfareorganization@gmail.com',
     password: 'welfareorganization321',
     icon: faPeopleGroup,
-    badgeIcon: faHandHoldingHeart,
-    iconWrap: 'border border-gold/35 bg-graphite text-gold',
-    ring: 'ring-gold/70 border-gold/70',
-    hover: 'hover:border-gold/50 hover:shadow-lift',
-    chip: 'border border-gold/35 bg-[#E8F7EF] text-gold',
-    arrow: 'text-gold',
+    gradient: 'bg-gradient-to-br from-[#065F46] via-[#0B7A6E] to-[#0D9488]',
+    cardShadow: 'shadow-[0_18px_36px_-16px_rgba(6,95,70,0.55)] hover:shadow-[0_28px_50px_-16px_rgba(6,95,70,0.7)]',
+    iconWrap: 'border-white/25 bg-white/15 text-white',
+    chip: 'border-white/30 bg-white/15 text-white',
+    arrow: 'text-[#065F46]',
+    accentLine: 'via-white/70',
   },
   {
     role: 'volunteer',
-    cardBg: 'bg-charcoal/70',
-    accentBar: 'bg-gold',
-    credBox: 'border-line bg-obsidian/60',
-    credIcon: 'bg-charcoal text-gold',
     title: 'Volunteer',
     description: 'Collect and deliver food to organizations',
     email: 'volunteer@foodbridge.pk',
     password: 'volunteer321',
     icon: faTruckFast,
-    badgeIcon: faHandHoldingHeart,
-    iconWrap: 'border border-gold/35 bg-graphite text-gold',
-    ring: 'ring-gold/70 border-gold/70',
-    hover: 'hover:border-gold/50 hover:shadow-lift',
-    chip: 'border border-gold/35 bg-[#E8F7EF] text-gold',
-    arrow: 'text-gold',
+    gradient: 'bg-gradient-to-br from-[#166534] via-[#3E7C1F] to-[#65A30D]',
+    cardShadow: 'shadow-[0_18px_36px_-16px_rgba(22,101,52,0.55)] hover:shadow-[0_28px_50px_-16px_rgba(22,101,52,0.7)]',
+    iconWrap: 'border-white/25 bg-white/15 text-white',
+    chip: 'border-white/30 bg-white/15 text-white',
+    arrow: 'text-[#166534]',
+    accentLine: 'via-white/70',
   },
 ];
 
@@ -215,13 +199,13 @@ export default function LoginForm({ next = '' }) {
   return (
     <div ref={rootRef}>
       <div data-auth-animate className="text-center sm:text-left">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald/20 bg-mint/70 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-softemerald">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BFE6D2] bg-gradient-to-r from-[#E8F7EF] to-white px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0B6B47] shadow-soft">
           <Icon icon={faLeaf} className="h-3.5 w-3.5" />
           Karachi food rescue network
         </span>
         <h1 className="mt-4 font-display text-[36px] font-extrabold leading-[1.06] tracking-tight text-ink sm:text-[40px]">
           Welcome back to{' '}
-          <span className="bg-gradient-to-r from-goldmuted via-gold to-emeralddeep bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[#075C42] via-[#12865A] to-[#20A66A] bg-clip-text text-transparent">
             FoodBridge
           </span>
         </h1>
@@ -307,90 +291,119 @@ export default function LoginForm({ next = '' }) {
               <span className="h-px flex-1 bg-gradient-to-l from-transparent via-line to-line" />
             </div>
 
-            <div className="rounded-3xl border border-line bg-obsidian/50 p-4 sm:p-5" aria-label="Demo accounts">
-              <h2 className="flex items-center justify-center gap-2 text-center font-display text-[15px] font-extrabold tracking-tight text-ink">
-                <Icon icon={faShieldHalved} className="h-4 w-4 text-emerald" />
-                {DEMO_ENVIRONMENT ? 'Demo Environment — tap a role to sign in' : 'Demo Accounts — tap to sign in'}
-              </h2>
-              <p className="mt-1 text-center text-xs text-muted">
-                {DEMO_ENVIRONMENT
-                  ? 'Presentation accounts on isolated demo data. Real production data is not affected.'
-                  : 'One tap fills the form and opens that dashboard.'}
-              </p>
-              <div className="mt-4 grid gap-3.5 sm:grid-cols-2">
-                {LOGIN_DEMO_ACCOUNTS.map((account) => {
-                  const selected = selectedDemo === account.role;
-                  return (
-                    <button
-                      key={account.role}
-                      type="button"
-                      onClick={() => signInWithDemo(account)}
-                      disabled={busy}
-                      aria-busy={selected && demoBusy}
-                      aria-label={`Sign in as demo ${account.title}`}
-                      className={`group relative h-full w-full overflow-hidden rounded-[20px] border border-line p-4 text-left shadow-soft transition-all duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold disabled:cursor-not-allowed disabled:opacity-70 ${account.cardBg} ${account.hover} ${selected ? `ring-2 ${account.ring}` : ''}`}
-                    >
-                      <span className={`absolute inset-x-0 top-0 h-1 ${account.accentBar}`} aria-hidden="true" />
-                      <span
-                        className="pointer-events-none absolute -right-12 -top-12 h-28 w-28 rounded-full bg-graphite/60 blur-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                        aria-hidden="true"
-                      />
-                      <span className="relative block">
-                        <span className="flex items-start gap-3">
-                          <span className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 ${account.iconWrap}`}>
-                            {selected && demoBusy ? (
-                              <Icon icon={faCircleNotch} className="h-[22px] w-[22px] animate-spin" />
-                            ) : (
-                              <Icon icon={account.icon} className="h-[22px] w-[22px]" />
-                            )}
-                            <span className="absolute -bottom-1 -right-1 flex items-center justify-center rounded-full border-2 border-charcoal bg-forest text-white" style={{ height: 18, width: 18 }}>
-                              <Icon icon={account.badgeIcon} className="h-2 w-2" />
+            <div
+              className="relative overflow-hidden rounded-[26px] border border-[#BFE6D2] bg-[linear-gradient(160deg,#F4FCF7_0%,#E8F7EF_48%,#DDF2E5_100%)] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_20px_44px_-26px_rgba(7,92,66,0.45)] sm:p-5"
+              aria-label="Demo accounts"
+            >
+              <span
+                className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[#20A66A]/15 blur-3xl"
+                aria-hidden="true"
+              />
+              <span
+                className="pointer-events-none absolute -bottom-20 -left-16 h-40 w-40 rounded-full bg-[#075C42]/10 blur-3xl"
+                aria-hidden="true"
+              />
+              <div className="relative">
+                <h2 className="flex items-center justify-center gap-2.5 text-center font-display text-[15px] font-extrabold tracking-tight text-ink">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#075C42] to-[#20A66A] text-white shadow-[0_10px_20px_-8px_rgba(7,92,66,0.7)]">
+                    <Icon icon={faShieldHalved} className="h-4 w-4" />
+                  </span>
+                  {DEMO_ENVIRONMENT ? 'Demo Environment — tap a role to sign in' : 'Demo Accounts — tap to sign in'}
+                </h2>
+                <p className="mt-1.5 text-center text-xs text-muted">
+                  {DEMO_ENVIRONMENT
+                    ? 'Presentation accounts on isolated demo data. Real production data is not affected.'
+                    : 'One tap fills the form and opens that dashboard.'}
+                </p>
+                <div className="mt-4 grid auto-rows-fr gap-3.5 sm:grid-cols-2">
+                  {LOGIN_DEMO_ACCOUNTS.map((account) => {
+                    const selected = selectedDemo === account.role;
+                    return (
+                      <button
+                        key={account.role}
+                        type="button"
+                        onClick={() => signInWithDemo(account)}
+                        disabled={busy}
+                        aria-busy={selected && demoBusy}
+                        aria-label={`Sign in as demo ${account.title}`}
+                        className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[22px] border border-white/20 p-4 text-left text-white transition-all duration-300 hover:-translate-y-1.5 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#075C42] focus-visible:ring-offset-2 active:translate-y-0 active:scale-[0.99] disabled:cursor-not-allowed motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${account.gradient} ${account.cardShadow} ${selected ? 'ring-[3px] ring-white disabled:opacity-100' : 'disabled:opacity-60'}`}
+                      >
+                        <span
+                          className={`pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent to-transparent ${account.accentLine}`}
+                          aria-hidden="true"
+                        />
+                        <span
+                          className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-white/10 blur-2xl transition-colors duration-300 group-hover:bg-white/15"
+                          aria-hidden="true"
+                        />
+                        <span
+                          className="pointer-events-none absolute -bottom-14 -right-8 h-32 w-32 rounded-full border border-white/10"
+                          aria-hidden="true"
+                        />
+                        <span
+                          className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[320%] motion-reduce:hidden"
+                          aria-hidden="true"
+                        />
+                        <span className="relative flex flex-1 flex-col">
+                          <span className="flex items-start justify-between gap-3">
+                            <span
+                              className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_14px_24px_-12px_rgba(0,0,0,0.45)] backdrop-blur transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105 ${account.iconWrap}`}
+                            >
+                              {selected && demoBusy ? (
+                                <Icon icon={faCircleNotch} className="h-6 w-6 animate-spin" />
+                              ) : (
+                                <Icon icon={account.icon} className="h-6 w-6" />
+                              )}
                             </span>
-                          </span>
-                          <span className="min-w-0 flex-1 pt-0.5">
-                            <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                              <span className="font-display text-[15px] font-extrabold leading-tight tracking-tight text-ink">
-                                {account.title}
-                              </span>
-                              <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9.5px] font-extrabold uppercase tracking-[0.12em] ${account.chip}`}>
+                            <span className="flex items-center gap-2">
+                              <span
+                                className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[9.5px] font-extrabold uppercase tracking-[0.14em] backdrop-blur ${account.chip}`}
+                              >
                                 <Icon icon={faShieldHalved} className="h-2.5 w-2.5" />
                                 Demo
                               </span>
+                              <span
+                                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white shadow-[0_10px_20px_-8px_rgba(0,0,0,0.5)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:scale-105 ${account.arrow}`}
+                              >
+                                {selected && demoBusy ? (
+                                  <Icon icon={faCircleNotch} className="h-4 w-4 animate-spin" />
+                                ) : (
+                                  <Icon icon={faArrowRight} className="h-4 w-4" />
+                                )}
+                              </span>
                             </span>
-                            <span className="mt-1 block text-xs leading-snug text-muted">{account.description}</span>
                           </span>
-                          <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-graphite shadow-soft transition-all duration-300 group-hover:translate-x-0.5 ${account.arrow}`}>
-                            {selected && demoBusy ? (
-                              <Icon icon={faCircleNotch} className="h-3.5 w-3.5 animate-spin" />
-                            ) : (
-                              <Icon icon={faArrowRight} className="h-3.5 w-3.5" />
-                            )}
+                          <span className="mt-4 block font-display text-[17px] font-extrabold leading-tight tracking-tight text-white">
+                            {account.title}
+                          </span>
+                          <span className="mt-1 block text-xs leading-relaxed text-white/75">
+                            {selected && demoBusy ? 'Signing in, please wait…' : account.description}
+                          </span>
+                          <span className="mt-auto block pt-4">
+                            <span className="block space-y-1.5 rounded-2xl border border-white/20 bg-white/10 px-3 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur">
+                              <span className="flex items-center gap-2">
+                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white/15 text-white">
+                                  <Icon icon={faEnvelope} className="h-3 w-3" />
+                                </span>
+                                <span className="min-w-0 whitespace-nowrap text-[11px] font-semibold leading-snug tracking-[-0.01em] text-white max-[360px]:whitespace-normal max-[360px]:break-all">
+                                  {account.email}
+                                </span>
+                              </span>
+                              <span className="flex items-center gap-2">
+                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white/15 text-white">
+                                  <Icon icon={faKey} className="h-3 w-3" />
+                                </span>
+                                <span className="min-w-0 whitespace-nowrap text-[11px] font-semibold leading-snug tracking-[-0.01em] text-white/85 max-[360px]:whitespace-normal max-[360px]:break-all">
+                                  {account.password}
+                                </span>
+                              </span>
+                            </span>
                           </span>
                         </span>
-                        <span className={`mt-3.5 block space-y-1.5 rounded-xl border px-3 py-2.5 backdrop-blur ${account.credBox}`}>
-                          <span className="flex items-center gap-2">
-                            <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${account.credIcon}`}>
-                              <Icon icon={faEnvelope} className="h-3 w-3" />
-                            </span>
-                            <span className="min-w-0 text-[11.5px] font-semibold leading-snug tracking-[-0.01em] text-ink">
-                              {account.email.split('@')[0]}
-                              <span className="text-muted">@</span>
-                              <span className="whitespace-nowrap">{account.email.split('@')[1]}</span>
-                            </span>
-                          </span>
-                          <span className="flex items-center gap-2">
-                            <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${account.credIcon}`}>
-                              <Icon icon={faKey} className="h-3 w-3" />
-                            </span>
-                            <span className="min-w-0 break-words text-[11.5px] font-semibold leading-snug tracking-[-0.01em] text-muted">
-                              {account.password}
-                            </span>
-                          </span>
-                        </span>
-                      </span>
-                    </button>
-                  );
-                })}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>

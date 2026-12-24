@@ -89,6 +89,15 @@ const VERIFICATION_STEPS = [
   },
 ];
 
+const MARQUEE_ITEMS = [
+  'Rescue Food',
+  'Reduce Waste',
+  'Feed Hope',
+  'Verified Organizations',
+  'One-Time Pickup Codes',
+  'Karachi',
+];
+
 const COMMUNITY_ROLES = [
   { icon: faStore, title: 'Restaurants, hotels and caterers', text: 'Turn end-of-service surplus into community meals instead of landfill.' },
   { icon: faSeedling, title: 'Bakeries, grocers and households', text: 'Bread, produce and packaged food can be listed in minutes.' },
@@ -117,10 +126,11 @@ export default async function HomePage() {
   const featured = featuredDocs.map((d) => publicDonation({ ...d, donorType: profileMap.get(String(d.donor))?.donorType || null }));
 
   const statItems = [
-    { label: 'Meals rescued', value: stats.mealsDistributed, suffix: '+', note: 'Servings in completed donations' },
-    { label: 'Donations completed', value: stats.completedDonations, suffix: '', note: 'Verified through pickup codes' },
-    { label: 'Active donors', value: stats.activeDonors, suffix: '', note: 'Donors active in the last 90 days' },
+    { icon: faUtensils, label: 'Meals rescued', value: stats.mealsDistributed, suffix: '+', note: 'Servings in completed donations' },
+    { icon: faCircleCheck, label: 'Donations completed', value: stats.completedDonations, suffix: '', note: 'Verified through pickup codes' },
+    { icon: faUsers, label: 'Active donors', value: stats.activeDonors, suffix: '', note: 'Donors active in the last 90 days' },
     {
+      icon: faBuilding,
       label: 'Participating organizations',
       value: stats.participatingOrganizations,
       suffix: '',
@@ -133,32 +143,64 @@ export default async function HomePage() {
       <Preloader />
       <Hero stats={stats} />
 
-      {/* Live impact metrics, overlapping the hero */}
+      {/* Trust marquee: CSS loop, pauses on hover, static under reduced motion.
+          Extra bottom padding lets the forest stats card overlap the mint band. */}
+      <section className="fb-marquee relative overflow-hidden border-y border-emerald-100 bg-mint pb-16 pt-5" aria-label="What FoodBridge stands for">
+        <div className="fb-marquee-track flex w-max">
+          {[0, 1].map((group) => (
+            <div key={group} className="flex shrink-0 items-center" aria-hidden={group === 1 ? 'true' : undefined}>
+              {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, index) => (
+                <span
+                  key={`${item}-${index}`}
+                  className="flex items-center gap-6 pr-6 font-display text-sm font-extrabold uppercase tracking-[0.18em] text-forest sm:gap-8 sm:pr-8 sm:text-base"
+                >
+                  {item}
+                  <Icon icon={faLeaf} className="h-3.5 w-3.5 shrink-0 text-fresh" />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-mint to-transparent sm:w-28" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-mint to-transparent sm:w-28" aria-hidden="true" />
+      </section>
+
+      {/* Live impact metrics: deep-forest band overlapping the marquee */}
       <section className="relative z-10" aria-label="FoodBridge impact in numbers">
         <div className="container-x">
-          <Reveal className="card -mt-12 overflow-hidden shadow-lift">
-            <div className="grid grid-cols-2 lg:grid-cols-4">
+          <Reveal className="fb-shine relative -mt-12 overflow-hidden rounded-[28px] border border-forest-900 bg-gradient-to-br from-forest-900 via-forest to-emerald-800 shadow-lift">
+            <div
+              className="pointer-events-none absolute inset-0 opacity-30"
+              style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.15) 1px, transparent 1px)', backgroundSize: '26px 26px' }}
+              aria-hidden="true"
+            />
+            <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-fresh/25 blur-3xl" aria-hidden="true" />
+            <div className="pointer-events-none absolute -bottom-28 left-10 h-56 w-56 rounded-full bg-emerald/40 blur-3xl" aria-hidden="true" />
+            <div className="relative grid grid-cols-2 lg:grid-cols-4">
               {statItems.map((item, index) => (
                 <div
                   key={item.label}
-                  className={`min-w-0 px-5 py-6 sm:px-7 sm:py-7 ${index % 2 === 1 ? 'border-l border-line' : ''} ${
-                    index > 1 ? 'border-t border-line lg:border-t-0' : ''
-                  } ${index > 0 ? 'lg:border-l lg:border-line' : ''}`}
+                  className={`min-w-0 px-5 py-7 sm:px-7 sm:py-8 ${index % 2 === 1 ? 'border-l border-white/10' : ''} ${
+                    index > 1 ? 'border-t border-white/10 lg:border-t-0' : ''
+                  } ${index > 0 ? 'lg:border-l lg:border-white/10' : ''}`}
                 >
-                  <p className="num font-display text-3xl font-extrabold tracking-tight text-gold sm:text-4xl">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-mint">
+                    <Icon icon={item.icon} className="h-4 w-4" />
+                  </span>
+                  <p className="num mt-4 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
                     <CountUp value={item.value} suffix={item.suffix} />
                   </p>
-                  <p className="mt-1.5 text-sm font-bold text-softemerald">{item.label}</p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-muted">{item.note}</p>
+                  <p className="mt-2 text-sm font-bold text-emerald-50">{item.label}</p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-emerald-50/65">{item.note}</p>
                 </div>
               ))}
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-soft/70 px-5 py-3.5 text-xs text-muted sm:px-7">
+            <div className="relative flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-white/[0.06] px-5 py-3.5 text-xs text-emerald-50/80 sm:px-7">
               <span className="inline-flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-emerald" aria-hidden="true" />
+                <span className="h-2 w-2 animate-pulseSoft rounded-full bg-fresh" aria-hidden="true" />
                 Live numbers from the FoodBridge database. They update as donations are completed.
               </span>
-              <Link href="/impact" className="inline-flex items-center gap-1.5 font-bold text-emerald transition hover:text-softemerald">
+              <Link href="/impact" className="inline-flex items-center gap-1.5 font-bold text-mint transition hover:text-white">
                 See the full impact report
                 <Icon icon={faArrowRight} className="h-3.5 w-3.5" />
               </Link>
@@ -253,7 +295,7 @@ export default async function HomePage() {
           <Reveal className="relative order-2 lg:order-1">
             <div className="absolute -left-4 -top-4 h-36 w-36 rounded-[32px] bg-mint" aria-hidden="true" />
             <div className="absolute -bottom-5 -right-3 h-28 w-28 rounded-full border-2 border-dashed border-emerald/30" aria-hidden="true" />
-            <div className="relative overflow-hidden rounded-[32px] border border-line bg-canvas shadow-lift">
+            <div className="relative overflow-hidden rounded-b-[32px] rounded-t-[160px] border border-line bg-canvas shadow-lift">
               <div className="relative aspect-[4/3.05]">
                 <Image
                   src="/images/impact.jpg"
@@ -537,7 +579,7 @@ export default async function HomePage() {
       </section>
 
       {/* Social impact band */}
-      <section className="relative overflow-hidden border-y border-forest-900 bg-gradient-to-br from-forest-900 via-forest to-emerald-800 py-16 text-white sm:py-20">
+      <section className="fb-shine relative overflow-hidden border-y border-forest-900 bg-gradient-to-br from-forest-900 via-forest to-emerald-800 py-16 text-white sm:py-20">
         <div
           className="pointer-events-none absolute inset-0 opacity-30"
           style={{ backgroundImage: 'radial-gradient(rgba(244,240,231,0.15) 1px, transparent 1px)', backgroundSize: '26px 26px' }}
@@ -551,7 +593,7 @@ export default async function HomePage() {
               <Icon icon={faRecycle} className="h-4 w-4" />
               Social impact
             </span>
-            <h2 className="mt-4 text-balance font-display text-3xl font-extrabold leading-tight text-white sm:text-[42px]">
+            <h2 className="mt-4 text-balance font-display text-[34px] font-extrabold leading-[1.05] tracking-tight text-white sm:text-[48px]">
               Every rescued tray is a small win for the city.
             </h2>
             <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-emerald-50/85">
@@ -642,7 +684,7 @@ export default async function HomePage() {
                 <div className="relative h-44 overflow-hidden bg-charcoal">
                   <Image src={card.image} alt={card.alt} fill sizes="(max-width: 1024px) 92vw, 400px" className="object-cover transition duration-500 group-hover:scale-[1.04]" />
                   <div className="absolute inset-0 bg-gradient-to-t from-forest-900/85 via-forest-900/15 to-transparent" aria-hidden="true" />
-                  <p className="absolute bottom-4 left-5 text-[11px] font-bold uppercase tracking-[0.24em] text-gold">{card.role}</p>
+                  <p className="absolute bottom-4 left-5 text-[11px] font-bold uppercase tracking-[0.24em] text-mint">{card.role}</p>
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="font-display text-xl font-extrabold text-ivory">{card.headline}</h3>
