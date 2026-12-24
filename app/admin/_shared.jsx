@@ -22,7 +22,7 @@ export const ORG_STATUS_TONES = { approved: 'green', pending: 'amber', rejected:
 export function ErrorCard({ message, onRetry }) {
   return (
     <div className="card flex flex-col items-center px-6 py-12 text-center" role="alert">
-      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3A2622] text-[#D89A91]">
+      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FBEAE7] text-[#B23A2E]">
         <Icon icon={faCircleExclamation} className="h-6 w-6" />
       </span>
       <p className="mt-4 max-w-md text-sm font-medium leading-relaxed text-ink">{message || 'Something went wrong while loading this page.'}</p>
@@ -38,7 +38,7 @@ export function ErrorCard({ message, onRetry }) {
 export function DialogError({ message }) {
   if (!message) return null;
   return (
-    <p className="mb-3 flex items-start gap-2 rounded-xl border border-[#5A3A34] bg-[#3A2622] px-3.5 py-2.5 text-sm text-[#D89A91]" role="alert">
+    <p className="mb-3 flex items-start gap-2 rounded-xl border border-[#EFC4BE] bg-[#FBEAE7] px-3.5 py-2.5 text-sm text-[#B23A2E]" role="alert">
       <Icon icon={faCircleExclamation} className="mt-0.5 h-4 w-4 shrink-0" />
       <span>{message}</span>
     </p>

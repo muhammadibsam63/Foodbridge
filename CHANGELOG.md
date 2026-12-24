@@ -30,3 +30,12 @@
 - Initial live platform, four-role dashboards, volunteer role, partial
   distribution, reviews/rewards, reconciliation, PWA/APK, isolated demo
   deployment, homepage speed fix (stats cache, sweep throttle).
+
+## 2.0.1 — 2026-12-25 (theme direction)
+- Owner rejected the obsidian/gold dark UI after seeing it live; restyled
+  to the classic white + green palette (deep forest #075C42, emerald
+  #12865A, fresh #20A66A, mint #E8F7EF, warm white #FAFCF9) across
+  public, auth and all four dashboards via design-token remap plus a
+  hardcoded-hex sweep. All 2.0 features/layouts retained. Hero bottom
+  card no longer clipped by the floating food image. PWA icons/manifest
+  back to green/white.

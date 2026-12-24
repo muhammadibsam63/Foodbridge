@@ -233,7 +233,7 @@ export default function VerifyPickup({ token = '', presetRequestId = '' }) {
           ) : (
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#3A2622] text-[#D89A91]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FBEAE7] text-[#B23A2E]">
                   <Icon icon={faCircleExclamation} className="h-5 w-5" />
                 </span>
                 <div>
@@ -308,7 +308,7 @@ export default function VerifyPickup({ token = '', presetRequestId = '' }) {
                     {selected.expiresAt && selected.status === 'active' ? (
                       <span>Code valid until {formatShortDateTime(selected.expiresAt)} · {timeUntil(selected.expiresAt)}</span>
                     ) : null}
-                    {selected.status === 'expired' ? <span className="font-semibold text-[#5A4A2A]">This code expired — ask the donor for a new one.</span> : null}
+                    {selected.status === 'expired' ? <span className="font-semibold text-[#A9DCC2]">This code expired — ask the donor for a new one.</span> : null}
                   </p>
                 ) : null}
               </div>
@@ -431,7 +431,7 @@ export default function VerifyPickup({ token = '', presetRequestId = '' }) {
                         {!expired && p.expiresAt ? ` · code valid until ${formatShortDateTime(p.expiresAt)}` : ''}
                       </span>
                       {expired ? (
-                        <span className="mt-2 block text-[11px] font-medium text-[#D9B878]">
+                        <span className="mt-2 block text-[11px] font-medium text-[#96690F]">
                           Code expired. Ask the donor to generate a new code.
                         </span>
                       ) : null}

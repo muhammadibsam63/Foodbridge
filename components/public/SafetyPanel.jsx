@@ -18,12 +18,12 @@ import { cn } from '@/utils/cn';
  * only the facts that exist. It never certifies food as safe.
  */
 const LEVEL_META = {
-  ok: { label: 'No concerns from the details given', icon: faCircleCheck, tone: 'border-emeralddeep/50 bg-[#223128] text-[#9DBFA9]' },
-  low: { label: 'Low concern from the details given', icon: faCircleCheck, tone: 'border-emeralddeep/50 bg-[#223128] text-[#9DBFA9]' },
-  caution: { label: 'Needs attention at handover', icon: faTriangleExclamation, tone: 'border-amberbrand/40 bg-[#332B1C] text-[#D9B878]' },
-  medium: { label: 'Needs attention at handover', icon: faTriangleExclamation, tone: 'border-amberbrand/40 bg-[#332B1C] text-[#D9B878]' },
-  high_risk: { label: 'High risk — inspect carefully', icon: faShieldHalved, tone: 'border-mutedred/40 bg-[#3A2622] text-[#D89A91]' },
-  high: { label: 'High risk — inspect carefully', icon: faShieldHalved, tone: 'border-mutedred/40 bg-[#3A2622] text-[#D89A91]' },
+  ok: { label: 'No concerns from the details given', icon: faCircleCheck, tone: 'border-emeralddeep/50 bg-[#E8F7EF] text-[#0B6B47]' },
+  low: { label: 'Low concern from the details given', icon: faCircleCheck, tone: 'border-emeralddeep/50 bg-[#E8F7EF] text-[#0B6B47]' },
+  caution: { label: 'Needs attention at handover', icon: faTriangleExclamation, tone: 'border-amberbrand/40 bg-[#FBF3E2] text-[#96690F]' },
+  medium: { label: 'Needs attention at handover', icon: faTriangleExclamation, tone: 'border-amberbrand/40 bg-[#FBF3E2] text-[#96690F]' },
+  high_risk: { label: 'High risk — inspect carefully', icon: faShieldHalved, tone: 'border-mutedred/40 bg-[#FBEAE7] text-[#B23A2E]' },
+  high: { label: 'High risk — inspect carefully', icon: faShieldHalved, tone: 'border-mutedred/40 bg-[#FBEAE7] text-[#B23A2E]' },
 };
 
 function asList(value) {
@@ -98,7 +98,7 @@ export default function SafetyPanel({ donation, className }) {
       {flags.length ? (
         <ul className="mt-4 space-y-1.5">
           {flags.map((flag) => (
-            <li key={flag} className="flex items-start gap-2 text-sm leading-relaxed text-[#D9B878]">
+            <li key={flag} className="flex items-start gap-2 text-sm leading-relaxed text-[#96690F]">
               <Icon icon={faTriangleExclamation} className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               {flag}
             </li>

@@ -718,7 +718,7 @@ export default function DonationForm({ initial = null, defaultArea = '' }) {
                 {safety.flags?.length ? (
                   <ul className="mt-3 space-y-1.5">
                     {safety.flags.map((flag) => (
-                      <li key={flag} className="flex items-start gap-2 text-[13px] leading-relaxed text-[#D9B878]">
+                      <li key={flag} className="flex items-start gap-2 text-[13px] leading-relaxed text-[#96690F]">
                         <Icon icon={faTriangleExclamation} className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                         {flag}
                       </li>
@@ -838,7 +838,7 @@ export default function DonationForm({ initial = null, defaultArea = '' }) {
                     setValue('imageUrl', '', { shouldDirty: true });
                     setUploadNote('');
                   }}
-                  className="min-h-10 text-danger hover:bg-[#3A2622]"
+                  className="min-h-10 text-danger hover:bg-[#FBEAE7]"
                 >
                   <Icon icon={faTrashCan} className="h-4 w-4" />
                   Remove photo
@@ -899,7 +899,7 @@ export default function DonationForm({ initial = null, defaultArea = '' }) {
             <label
               className={cn(
                 'mt-5 flex cursor-pointer items-start gap-3 rounded-2xl border p-3.5 text-[13px] leading-relaxed transition',
-                errors.safetyAcknowledged ? 'border-danger/50 bg-[#3A2622]' : 'border-line bg-canvas hover:border-emerald/40'
+                errors.safetyAcknowledged ? 'border-danger/50 bg-[#FBEAE7]' : 'border-line bg-canvas hover:border-emerald/40'
               )}
             >
               <input type="checkbox" {...register('safetyAcknowledged')} className="mt-0.5 h-5 w-5 shrink-0 accent-emerald" />

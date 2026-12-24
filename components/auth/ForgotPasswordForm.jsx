@@ -84,9 +84,9 @@ export default function ForgotPasswordForm() {
             ) : null}
             <ErrorBanner message={formError} className="mt-4" />
             {result.resetUrl ? (
-              <div className="mt-4 rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] p-4">
-                <p className="text-[13px] font-semibold text-[#D9B878]">Development mode: email delivery is not configured</p>
-                <p className="mt-1 text-[13px] leading-relaxed text-[#D9B878]">
+              <div className="mt-4 rounded-2xl border border-[#A9DCC2] bg-[#E8F7EF] p-4">
+                <p className="text-[13px] font-semibold text-[#96690F]">Development mode: email delivery is not configured</p>
+                <p className="mt-1 text-[13px] leading-relaxed text-[#96690F]">
                   Use this one-time reset link directly. It expires in 30 minutes.
                 </p>
                 <a href={result.resetUrl} className="link mt-2 inline-block break-all text-sm">

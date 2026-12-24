@@ -38,18 +38,18 @@ export default function ExpiryChip({ endsAt, label = 'Pickup ends', className })
   let tone;
   if (diffMs <= 0) {
     text = 'Pickup window ended';
-    tone = 'border-mutedred/40 bg-[#3A2622] text-[#D89A91]';
+    tone = 'border-mutedred/40 bg-[#FBEAE7] text-[#B23A2E]';
   } else if (mins < 60) {
     text = `${label} in ${Math.max(mins, 1)} min`;
-    tone = 'border-mutedred/40 bg-[#3A2622] text-[#D89A91]';
+    tone = 'border-mutedred/40 bg-[#FBEAE7] text-[#B23A2E]';
   } else if (mins < 360) {
     const h = Math.floor(mins / 60);
     const m = mins % 60;
     text = `${label} in ${h}h${m ? ` ${m}m` : ''}`;
-    tone = 'border-amberbrand/40 bg-[#332B1C] text-[#D9B878]';
+    tone = 'border-amberbrand/40 bg-[#FBF3E2] text-[#96690F]';
   } else if (mins < 1440) {
     text = `${label} in ${Math.round(mins / 60)}h`;
-    tone = 'border-emeralddeep/50 bg-[#223128] text-[#9DBFA9]';
+    tone = 'border-emeralddeep/50 bg-[#E8F7EF] text-[#0B6B47]';
   } else {
     text = `${label} in ${Math.round(mins / 1440)}d`;
     tone = 'border-line bg-charcoal text-cream/80';

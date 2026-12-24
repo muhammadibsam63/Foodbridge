@@ -164,7 +164,7 @@ export default async function FoodDetailPage({ params }) {
                   <span
                     className={cn(
                       'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold shadow-soft backdrop-blur',
-                      closingSoon ? 'bg-[#332B1C]/95 text-[#D9B878]' : 'bg-mint/95 text-softemerald'
+                      closingSoon ? 'bg-[#FBF3E2]/95 text-[#96690F]' : 'bg-mint/95 text-softemerald'
                     )}
                   >
                     <Icon icon={closingSoon ? faHourglassHalf : faClock} className="h-3.5 w-3.5" />
@@ -219,7 +219,7 @@ export default async function FoodDetailPage({ params }) {
                   </div>
                 ) : null}
 
-                <div className="mt-6 flex items-start gap-3 rounded-3xl border border-[#5A4A2A] bg-[#2E2A1E] p-5 text-sm leading-relaxed text-[#D9B878]">
+                <div className="mt-6 flex items-start gap-3 rounded-3xl border border-[#A9DCC2] bg-[#E8F7EF] p-5 text-sm leading-relaxed text-[#96690F]">
                   <Icon icon={faTriangleExclamation} className="mt-0.5 h-5 w-5 shrink-0" />
                   <p>
                     <strong className="font-extrabold">Not safety-certified.</strong> {SAFETY_DISCLAIMER} Details on this
@@ -264,7 +264,7 @@ export default async function FoodDetailPage({ params }) {
                 <p
                   className={cn(
                     'mt-6 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold',
-                    closingSoon ? 'bg-[#332B1C] text-[#D9B878]' : 'bg-mint text-softemerald'
+                    closingSoon ? 'bg-[#FBF3E2] text-[#96690F]' : 'bg-mint text-softemerald'
                   )}
                 >
                   <Icon icon={closingSoon ? faHourglassHalf : faClock} className="h-3.5 w-3.5" />
@@ -370,7 +370,7 @@ export default async function FoodDetailPage({ params }) {
                 </div>
                 <div className="rounded-2xl bg-soft px-2 py-3">
                   <dt className="text-[10px] font-semibold uppercase tracking-wide text-muted">Closes</dt>
-                  <dd className={cn('mt-1 truncate text-[13px] font-extrabold', closingSoon ? 'text-[#D9B878]' : 'text-softemerald')}>
+                  <dd className={cn('mt-1 truncate text-[13px] font-extrabold', closingSoon ? 'text-[#96690F]' : 'text-softemerald')}>
                     {timeUntil(shaped.pickupWindowEnd).replace(' left', '')}
                   </dd>
                 </div>
@@ -415,7 +415,7 @@ export default async function FoodDetailPage({ params }) {
                 </div>
               ) : viewerState.orgVerification !== 'approved' ? (
                 <div className="mt-5">
-                  <div className="flex items-start gap-2.5 rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] p-4 text-sm leading-relaxed text-[#D9B878]">
+                  <div className="flex items-start gap-2.5 rounded-2xl border border-[#A9DCC2] bg-[#E8F7EF] p-4 text-sm leading-relaxed text-[#96690F]">
                     <Icon icon={faTriangleExclamation} className="mt-0.5 h-4 w-4 shrink-0" />
                     <p>
                       {viewerState.orgVerification === 'pending'

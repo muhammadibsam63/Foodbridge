@@ -4,11 +4,11 @@ import { cn } from '@/utils/cn';
 export function LogoMark({ className = 'h-9 w-9' }) {
   return (
     <svg viewBox="0 0 40 40" className={className} aria-hidden="true">
-      <rect width="40" height="40" rx="11" fill="#191A17" stroke="#C8A96B" strokeWidth="1.4" />
-      <path d="M8 26c3.5-8 20.5-8 24 0" fill="none" stroke="#E9E3D7" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M7 29h26" stroke="#ffffff" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M13 26v-3.4M20 22.6v-2.4M27 26v-3.4" stroke="#E9E3D7" strokeWidth="2" strokeLinecap="round" />
-      <path d="M27.5 9.5c2.6.2 4.3 1.5 4.8 4.2-2.9.4-4.6-.9-4.8-4.2z" fill="#C8A96B" />
+      <rect width="40" height="40" rx="11" fill="#E8F7EF" stroke="#12865A" strokeWidth="1.4" />
+      <path d="M8 26c3.5-8 20.5-8 24 0" fill="none" stroke="#12865A" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M7 29h26" stroke="#075C42" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M13 26v-3.4M20 22.6v-2.4M27 26v-3.4" stroke="#12865A" strokeWidth="2" strokeLinecap="round" />
+      <path d="M27.5 9.5c2.6.2 4.3 1.5 4.8 4.2-2.9.4-4.6-.9-4.8-4.2z" fill="#12865A" />
     </svg>
   );
 }

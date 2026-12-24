@@ -330,7 +330,7 @@ Not yet tested: physical phone/iOS Safari, real email delivery, Cloudinary live 
   endpoints under `/api/ai/*`. Basic mode is deterministic and fact-only.
 - Gamification: `lib/gamification.js` + `lib/gamificationData.js`
   aggregates from verified activity; certificate fingerprint code.
-- Frontend: Obsidian/Ivory/Champagne-Gold tokens, Manrope/Inter,
+- Frontend: White + green emerald tokens, Manrope/Inter,
   `AdminOpsPanels`, `ReportDisputeActions`, `GamificationPanel`
   (self-loading), `SafetyPanel`/`ExpiryChip`; PWA icons generated at
   prebuild by `scripts/generate-pwa-icons.mjs` (pure Node PNG encoder).

@@ -66,7 +66,7 @@ export default function AuthShell({ children }) {
   return (
     <div ref={rootRef} className="grid min-h-dvh bg-canvas lg:h-dvh lg:grid-cols-[1.02fr_1fr] lg:overflow-hidden">
       {/* Desktop brand panel */}
-      <aside className="relative hidden overflow-hidden bg-obsidian text-white lg:flex lg:h-full lg:min-h-0 lg:flex-col lg:justify-between">
+      <aside className="relative hidden overflow-hidden bg-forest-900 text-white lg:flex lg:h-full lg:min-h-0 lg:flex-col lg:justify-between">
         <div className="absolute inset-0" aria-hidden="true">
           <Image src="/images/hero.jpg" alt="" fill priority sizes="52vw" className="object-cover opacity-45" />
           <div className="absolute inset-0 bg-gradient-to-br from-forest-900/95 via-forest/85 to-emerald-800/70" />
@@ -91,7 +91,7 @@ export default function AuthShell({ children }) {
         </div>
 
         <div data-shell-brand className="relative px-10 pb-8 xl:px-12">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-cream backdrop-blur">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-50 backdrop-blur">
             <Icon icon={faLeaf} className="h-3 w-3" />
             Food rescue, made simple
           </span>
@@ -100,7 +100,7 @@ export default function AuthShell({ children }) {
             <br />
             Reduce Waste.
             <br />
-            <span className="bg-gradient-to-r from-charcoal via-[#C8A96B] to-fresh bg-clip-text text-transparent">Feed Hope.</span>
+            <span className="bg-gradient-to-r from-charcoal via-[#12865A] to-fresh bg-clip-text text-transparent">Feed Hope.</span>
           </h2>
           <p className="mt-5 max-w-lg text-[15.5px] leading-relaxed text-emerald-50/85">
             Join Karachi&apos;s food rescue network. Donors list surplus food in minutes. Verified welfare
@@ -125,7 +125,7 @@ export default function AuthShell({ children }) {
                 data-shell-point
                 className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-2 text-[13px] font-semibold text-white backdrop-blur"
               >
-                <Icon icon={icon} className="h-4 w-4 text-cream" />
+                <Icon icon={icon} className="h-4 w-4 text-emerald-50" />
                 {label}
               </span>
             ))}
@@ -140,7 +140,7 @@ export default function AuthShell({ children }) {
       {/* Form side */}
       <main className="relative flex min-h-dvh min-w-0 flex-col overflow-x-clip lg:h-full lg:min-h-0 lg:overflow-y-auto">
         {/* Compact mobile brand strip */}
-        <div className="relative overflow-hidden bg-obsidian text-white lg:hidden">
+        <div className="relative overflow-hidden bg-forest-900 text-white lg:hidden">
           <Image src="/images/hero.jpg" alt="" fill priority sizes="100vw" className="object-cover opacity-40" aria-hidden="true" />
           <div className="absolute inset-0 bg-gradient-to-r from-forest-900/95 via-forest/85 to-emerald-800/60" aria-hidden="true" />
           <div
@@ -163,7 +163,7 @@ export default function AuthShell({ children }) {
               </Link>
             </div>
             <p className="mt-4 font-display text-[22px] font-extrabold leading-snug tracking-tight">
-              Rescue Food. Reduce Waste. <span className="text-cream">Feed Hope.</span>
+              Rescue Food. Reduce Waste. <span className="text-emerald-50">Feed Hope.</span>
             </p>
             <div className="mt-3 flex flex-wrap gap-1.5">
               {HIGHLIGHTS.map(({ icon, label }) => (
@@ -171,7 +171,7 @@ export default function AuthShell({ children }) {
                   key={label}
                   className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-semibold backdrop-blur"
                 >
-                  <Icon icon={icon} className="h-3 w-3 text-cream" />
+                  <Icon icon={icon} className="h-3 w-3 text-emerald-50" />
                   {label}
                 </span>
               ))}

@@ -210,7 +210,7 @@ export default function DonorProfilePage() {
                   {!isSubmitting ? <Icon icon={faFloppyDisk} className="h-4 w-4" /> : null}
                   {isSubmitting ? 'Saving…' : 'Save profile'}
                 </Button>
-                <span className={isDirty ? 'text-xs font-semibold text-[#D9B878]' : 'text-xs text-muted'}>
+                <span className={isDirty ? 'text-xs font-semibold text-[#96690F]' : 'text-xs text-muted'}>
                   {isDirty ? 'You have unsaved changes.' : 'No unsaved changes.'}
                 </span>
               </div>
@@ -243,8 +243,8 @@ export default function DonorProfilePage() {
               </div>
             </dl>
             {!data.account?.emailVerified ? (
-              <div className="mt-4 rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] p-4">
-                <p className="text-[13px] leading-relaxed text-[#D9B878]">
+              <div className="mt-4 rounded-2xl border border-[#A9DCC2] bg-[#E8F7EF] p-4">
+                <p className="text-[13px] leading-relaxed text-[#96690F]">
                   Verify your email to keep your account secure. If email delivery is not configured, a development link
                   is shown here.
                 </p>

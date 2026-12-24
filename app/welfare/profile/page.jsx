@@ -72,8 +72,8 @@ function VerificationCard({ org }) {
     <section
       className={cn(
         'card p-5 sm:p-6',
-        org.verificationStatus === 'rejected' && 'border-[#5A3A34]',
-        org.verificationStatus === 'pending' && 'border-[#5A4A2A]',
+        org.verificationStatus === 'rejected' && 'border-[#EFC4BE]',
+        org.verificationStatus === 'pending' && 'border-[#A9DCC2]',
         org.verificationStatus === 'approved' && 'border-emerald-100'
       )}
     >
@@ -83,8 +83,8 @@ function VerificationCard({ org }) {
             className={cn(
               'flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl',
               org.verificationStatus === 'approved' && 'bg-mint text-softemerald',
-              org.verificationStatus === 'rejected' && 'bg-[#3A2622] text-[#D89A91]',
-              org.verificationStatus !== 'approved' && org.verificationStatus !== 'rejected' && 'bg-[#332B1C] text-[#D9B878]'
+              org.verificationStatus === 'rejected' && 'bg-[#FBEAE7] text-[#B23A2E]',
+              org.verificationStatus !== 'approved' && org.verificationStatus !== 'rejected' && 'bg-[#FBF3E2] text-[#96690F]'
             )}
           >
             <Icon icon={meta.icon} className="h-5 w-5" />
@@ -297,7 +297,7 @@ export default function WelfareProfilePage() {
               <FormAlert message={formError} className="mt-4" />
 
               {resubmitting ? (
-                <p className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] px-4 py-3 text-[13px] leading-relaxed text-[#D9B878]">
+                <p className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#A9DCC2] bg-[#E8F7EF] px-4 py-3 text-[13px] leading-relaxed text-[#96690F]">
                   <Icon icon={faTriangleExclamation} className="mt-0.5 h-4 w-4 shrink-0" />
                   Saving this form will resubmit your organization for admin verification. Make sure your details and
                   documents are complete.
@@ -439,7 +439,7 @@ export default function WelfareProfilePage() {
                           <button
                             type="button"
                             onClick={() => setDocs((items) => items.filter((_, i) => i !== index))}
-                            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-graphite text-muted transition hover:border-[#5A3A34] hover:text-danger active:scale-95"
+                            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-graphite text-muted transition hover:border-[#EFC4BE] hover:text-danger active:scale-95"
                             aria-label={`Remove document ${index + 1}`}
                           >
                             <Icon icon={faTrashCan} className="h-4 w-4" />
@@ -456,7 +456,7 @@ export default function WelfareProfilePage() {
                   {!isSubmitting ? <Icon icon={faFloppyDisk} className="h-4 w-4" /> : null}
                   {isSubmitting ? 'Saving…' : resubmitting ? 'Save and resubmit for verification' : 'Save organization profile'}
                 </Button>
-                <span className={isDirty ? 'text-xs font-semibold text-[#D9B878]' : 'text-xs text-muted'}>
+                <span className={isDirty ? 'text-xs font-semibold text-[#96690F]' : 'text-xs text-muted'}>
                   {isDirty ? 'You have unsaved changes.' : 'No unsaved changes.'}
                 </span>
               </div>
@@ -495,8 +495,8 @@ export default function WelfareProfilePage() {
               </div>
             </dl>
             {!data.account?.emailVerified ? (
-              <div className="mt-4 rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] p-4">
-                <p className="text-[13px] leading-relaxed text-[#D9B878]">
+              <div className="mt-4 rounded-2xl border border-[#A9DCC2] bg-[#E8F7EF] p-4">
+                <p className="text-[13px] leading-relaxed text-[#96690F]">
                   Verify your email to keep your account secure. If email delivery is not configured, a development link
                   is shown here.
                 </p>

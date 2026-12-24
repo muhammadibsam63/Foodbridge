@@ -101,7 +101,7 @@ export default function RequestForm({ donationId, maxQuantity, unit, defaults = 
           onChange={(e) => setQuantity(Number(e.target.value))}
           aria-label="Quantity slider"
           className="mt-4 h-2 w-full cursor-pointer appearance-none rounded-full bg-emerald-100 accent-emerald"
-          style={{ background: `linear-gradient(to right, #477A60 ${pct}%, #26362B ${pct}%)` }}
+          style={{ background: `linear-gradient(to right, #075C42 ${pct}%, #E8F7EF ${pct}%)` }}
         />
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {[25, 50, 75, 100].map((share) => {

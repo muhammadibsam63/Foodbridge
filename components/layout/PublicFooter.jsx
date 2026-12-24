@@ -111,10 +111,10 @@ export default function PublicFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-obsidian text-cream/80">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-obsidian text-emerald-50/80">
       {/* Restrained forest wash, soft noise, one quiet glow */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#191A17_0%,#111210_55%,#0D0E0C_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#FFFFFF_0%,#FAFCF9_55%,#FAFCF9_100%)]"
         aria-hidden="true"
       />
       <div
@@ -144,12 +144,12 @@ export default function PublicFooter() {
               aria-hidden="true"
             />
             <div className="relative mx-auto max-w-2xl">
-              <p className="flex items-center justify-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.3em] text-cream/80">
-                <span className="h-1.5 w-1.5 rounded-full bg-fresh shadow-[0_0_10px_2px_rgba(200,169,107,0.6)]" aria-hidden="true" />
+              <p className="flex items-center justify-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.3em] text-emerald-50/80">
+                <span className="h-1.5 w-1.5 rounded-full bg-fresh shadow-[0_0_10px_2px_rgba(18,134,90,0.6)]" aria-hidden="true" />
                 Join the rescue network
               </p>
               <h2 className="mt-4 font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-[44px]">
-                Turn Surplus Into <span className="text-gold">Impact.</span>
+                Turn Surplus Into <span className="text-fresh">Impact.</span>
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-emerald-50/70">
                 One simple donation can turn wasted food into hope for someone who needs it.
@@ -157,7 +157,7 @@ export default function PublicFooter() {
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <Link
                   href="/register/donor"
-                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-bold text-obsidian shadow-gold transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-gold-soft hover:shadow-[0_18px_36px_-12px_rgba(200,169,107,0.95)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#191A17] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-bold text-obsidian shadow-gold transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-gold-soft hover:shadow-[0_18px_36px_-12px_rgba(18,134,90,0.95)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto"
                 >
                   Donate Food
                   <Icon icon={faArrowRight} className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" />
@@ -167,7 +167,7 @@ export default function PublicFooter() {
                   className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-gold/40 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto"
                 >
                   Find Food
-                  <Icon icon={faArrowRight} className="h-3.5 w-3.5 text-cream transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" />
+                  <Icon icon={faArrowRight} className="h-3.5 w-3.5 text-emerald-50 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" />
                 </Link>
               </div>
               <div className="mt-4 flex flex-col justify-center gap-3 sm:flex-row">
@@ -191,11 +191,11 @@ export default function PublicFooter() {
                 <LogoMark className="h-12 w-12 transition-transform duration-300 group-hover:-rotate-3 motion-reduce:transition-none motion-reduce:group-hover:rotate-0" />
               </span>
               <span className="font-display text-2xl font-extrabold tracking-tight text-white">
-                Food<span className="text-gold">Bridge</span>
+                Food<span className="text-fresh">Bridge</span>
               </span>
             </Link>
 
-            <p className="mt-6 font-display text-[13px] font-bold uppercase leading-[1.7] tracking-[0.22em] text-cream">
+            <p className="mt-6 font-display text-[13px] font-bold uppercase leading-[1.7] tracking-[0.22em] text-emerald-50">
               Rescue Food.
               <br />
               Reduce Waste.
@@ -214,7 +214,7 @@ export default function PublicFooter() {
                     href={social.href}
                     {...(social.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     aria-label={social.label}
-                    className="group flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-cream backdrop-blur-sm transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-fresh/50 hover:bg-white/[0.08] hover:shadow-[0_0_18px_-2px_rgba(200,169,107,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                    className="group flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-emerald-50 backdrop-blur-sm transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-fresh/50 hover:bg-white/[0.08] hover:shadow-[0_0_18px_-2px_rgba(18,134,90,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                   >
                     <Icon icon={social.icon} className="h-[18px] w-[18px] transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
                   </a>
@@ -238,7 +238,7 @@ export default function PublicFooter() {
                     {...(contact.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     className="group flex items-center gap-3.5 rounded-2xl border border-white/[0.08] bg-white/[0.035] px-4 py-3.5 backdrop-blur-sm transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-fresh/45 hover:bg-white/[0.065] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-mint/[0.08] text-cream ring-1 ring-white/10 transition-all duration-300 group-hover:scale-105 group-hover:text-white group-hover:shadow-[0_0_16px_-2px_rgba(200,169,107,0.7)] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-mint/[0.08] text-emerald-50 ring-1 ring-white/10 transition-all duration-300 group-hover:scale-105 group-hover:text-white group-hover:shadow-[0_0_16px_-2px_rgba(18,134,90,0.7)] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
                       <Icon icon={contact.icon} className="h-[18px] w-[18px]" />
                     </span>
                     <span className="min-w-0 flex-1">
@@ -251,7 +251,7 @@ export default function PublicFooter() {
                     </span>
                     <Icon
                       icon={faArrowUpRightFromSquare}
-                      className="h-3 w-3 shrink-0 text-emerald-50/30 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-cream motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
+                      className="h-3 w-3 shrink-0 text-emerald-50/30 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-emerald-50 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
                     />
                   </a>
                 </li>
@@ -269,7 +269,7 @@ export default function PublicFooter() {
                 Crafted with passion by
               </p>
               <p className="mt-2.5 font-display text-[34px] font-extrabold leading-none tracking-[0.04em] text-white sm:text-4xl">
-                MD. <span className="text-gold">IBSAM</span>
+                MD. <span className="text-fresh">IBSAM</span>
               </p>
               <p className="mt-2.5 text-[13px] font-medium tracking-wide text-emerald-50/70">
                 Full-Stack Developer <span className="mx-1 text-fresh" aria-hidden="true">|</span> IBSAM® TECH
@@ -282,7 +282,7 @@ export default function PublicFooter() {
               href="https://wa.me/923228742404"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex shrink-0 items-center justify-center gap-2.5 self-start rounded-full border border-fresh/35 bg-fresh/[0.1] px-6 py-3 text-sm font-bold text-cream backdrop-blur-sm transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-fresh/60 hover:bg-fresh/[0.18] hover:text-white hover:shadow-[0_12px_28px_-12px_rgba(200,169,107,0.8)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:self-auto"
+              className="group inline-flex shrink-0 items-center justify-center gap-2.5 self-start rounded-full border border-fresh/35 bg-fresh/[0.1] px-6 py-3 text-sm font-bold text-emerald-50 backdrop-blur-sm transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-fresh/60 hover:bg-fresh/[0.18] hover:text-white hover:shadow-[0_12px_28px_-12px_rgba(18,134,90,0.8)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:self-auto"
             >
               <Icon icon={faWhatsapp} className="h-[18px] w-[18px] transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
               Chat on WhatsApp

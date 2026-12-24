@@ -47,7 +47,7 @@ export function ErrorBanner({ message, children, className }) {
       ref={ref}
       role="alert"
       className={cn(
-        'flex items-start gap-2.5 rounded-2xl border border-[#5A3A34] bg-[#3A2622] px-4 py-3 text-sm font-medium text-[#D89A91]',
+        'flex items-start gap-2.5 rounded-2xl border border-[#EFC4BE] bg-[#FBEAE7] px-4 py-3 text-sm font-medium text-[#B23A2E]',
         className
       )}
     >
@@ -238,8 +238,8 @@ export function StatusMedallion({ icon, tone = 'green', spin = false }) {
 
   const tones = {
     green: 'bg-mint text-softemerald',
-    amber: 'bg-[#332B1C] text-[#D9B878]',
-    red: 'bg-[#3A2622] text-[#D89A91]',
+    amber: 'bg-[#FBF3E2] text-[#96690F]',
+    red: 'bg-[#FBEAE7] text-[#B23A2E]',
     slate: 'bg-soft text-muted',
   };
   return (
@@ -291,7 +291,7 @@ export function PasswordStrength({ value = '' }) {
   const levels = [
     { label: 'Enter a password', bar: 'bg-line', text: 'text-muted' },
     { label: 'Weak password', bar: 'bg-danger', text: 'text-danger' },
-    { label: 'Fair password', bar: 'bg-warn', text: 'text-[#D9B878]' },
+    { label: 'Fair password', bar: 'bg-warn', text: 'text-[#96690F]' },
     { label: 'Good password', bar: 'bg-fresh', text: 'text-emerald' },
     { label: 'Strong password', bar: 'bg-forest', text: 'text-softemerald' },
   ];

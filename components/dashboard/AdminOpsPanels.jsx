@@ -37,7 +37,7 @@ function Panel({ icon, title, hint, children, className }) {
 
 function State({ loading, error, empty, emptyText }) {
   if (loading) return <p className="text-sm text-muted" role="status">Loading…</p>;
-  if (error) return <p className="text-sm font-medium text-[#D89A91]" role="alert">{error}</p>;
+  if (error) return <p className="text-sm font-medium text-[#B23A2E]" role="alert">{error}</p>;
   if (empty) return <p className="text-sm text-muted">{emptyText}</p>;
   return null;
 }
@@ -106,7 +106,7 @@ export function AbuseReportsPanel({ className }) {
           {reports.map((r) => (
             <li key={r._id} className="py-3.5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="badge border-gold/40 bg-[#2E2A1E] text-gold-soft">{String(r.category || '').replaceAll('_', ' ')}</span>
+                <span className="badge border-gold/40 bg-[#E8F7EF] text-gold-soft">{String(r.category || '').replaceAll('_', ' ')}</span>
                 <span className="badge border-line bg-charcoal text-cream/80">{r.status}</span>
                 <span className="text-xs text-muted">
                   {r.targetType} · by {r.reporterInfo?.name || 'a user'} · {r.createdAt ? new Date(r.createdAt).toLocaleString('en-PK', { timeZone: 'Asia/Karachi' }) : ''}
@@ -251,13 +251,13 @@ export function PlatformConfigPanel({ className }) {
         <form onSubmit={save} className="space-y-4">
           <label className="flex min-h-[44px] items-center justify-between gap-4 rounded-2xl border border-line bg-charcoal/60 px-4 py-3">
             <span className="text-sm font-semibold text-cream">Registrations open</span>
-            <input type="checkbox" className="h-5 w-5 accent-[#C8A96B]" checked={!!config.registrationsOpen} onChange={(e) => setConfig({ ...config, registrationsOpen: e.target.checked })} />
+            <input type="checkbox" className="h-5 w-5 accent-[#12865A]" checked={!!config.registrationsOpen} onChange={(e) => setConfig({ ...config, registrationsOpen: e.target.checked })} />
           </label>
           <label className="flex min-h-[44px] items-center justify-between gap-4 rounded-2xl border border-line bg-charcoal/60 px-4 py-3">
             <span className="flex items-center gap-2 text-sm font-semibold text-cream">
               <Icon icon={faTriangleExclamation} className="h-4 w-4 text-gold" /> Maintenance mode (not yet enforced)
             </span>
-            <input type="checkbox" className="h-5 w-5 accent-[#C8A96B]" checked={!!config.maintenanceMode} onChange={(e) => setConfig({ ...config, maintenanceMode: e.target.checked })} />
+            <input type="checkbox" className="h-5 w-5 accent-[#12865A]" checked={!!config.maintenanceMode} onChange={(e) => setConfig({ ...config, maintenanceMode: e.target.checked })} />
           </label>
           <Input id="pc-announcement" label="Announcement (optional)" maxLength={240} value={config.announcement || ''} onChange={(e) => setConfig({ ...config, announcement: e.target.value })} />
           <div className="grid gap-4 sm:grid-cols-3">

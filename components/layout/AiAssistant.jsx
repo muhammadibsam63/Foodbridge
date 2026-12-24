@@ -138,7 +138,7 @@ export default function AiAssistant() {
 
           <div ref={scrollRef} className="scrollbar-thin min-h-0 flex-1 space-y-3.5 overflow-y-auto overscroll-contain bg-canvas/70 px-4 py-4">
             {!configured ? (
-              <div className="rounded-2xl border border-[#5A4A2A] bg-[#332B1C] p-4 text-sm leading-relaxed text-[#D9B878]" role="status">
+              <div className="rounded-2xl border border-[#A9DCC2] bg-[#FBF3E2] p-4 text-sm leading-relaxed text-[#96690F]" role="status">
                 <p className="font-bold">The AI assistant is not available right now.</p>
                 <p className="mt-1">
                   You can still read the{' '}
@@ -213,7 +213,7 @@ export default function AiAssistant() {
             ) : null}
 
             {error ? (
-              <div className="rounded-2xl border border-[#5A3A34] bg-[#3A2622] px-3.5 py-3 text-[13px] leading-relaxed text-[#D89A91]" role="alert">
+              <div className="rounded-2xl border border-[#EFC4BE] bg-[#FBEAE7] px-3.5 py-3 text-[13px] leading-relaxed text-[#B23A2E]" role="alert">
                 <p className="flex items-start gap-2">
                   <Icon icon={faCircleExclamation} className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{error}</span>
@@ -225,7 +225,7 @@ export default function AiAssistant() {
                       setMessages((items) => items.slice(0, -1));
                       send(lastQuestionRef.current);
                     }}
-                    className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg bg-graphite px-3 py-1.5 text-xs font-bold text-[#D89A91] shadow-soft transition hover:bg-[#3A2622] active:scale-[0.97]"
+                    className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg bg-graphite px-3 py-1.5 text-xs font-bold text-[#B23A2E] shadow-soft transition hover:bg-[#FBEAE7] active:scale-[0.97]"
                   >
                     <Icon icon={faRotateLeft} className="h-3 w-3" />
                     Try again

@@ -15,7 +15,7 @@ export default function DemoBanner() {
     <div
       role="note"
       aria-label="Demo mode notice"
-      className="relative z-40 bg-gradient-to-r from-[#D9B878] via-[#9E8351] to-[#D9B878] text-white"
+      className="relative z-40 bg-gradient-to-r from-[#96690F] via-[#075C42] to-[#96690F] text-white"
     >
       <div className="mx-auto flex min-h-9 w-full max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-0.5 px-4 py-1.5 text-center sm:px-6">
         <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.18em]">

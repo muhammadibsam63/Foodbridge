@@ -94,7 +94,7 @@ export default function GamificationPanel({ data, title = 'Recognition', classNa
           </Button>
         ) : null}
         {hasPoints || level ? (
-          <span className="badge border-gold/40 bg-[#2E2A1E] text-gold-soft">
+          <span className="badge border-gold/40 bg-[#E8F7EF] text-gold-soft">
             <Icon icon={faStar} className="h-3 w-3" aria-hidden="true" />
             {hasPoints ? `${points.toLocaleString('en-US')} points` : ''}
             {hasPoints && level ? ' · ' : ''}
@@ -157,7 +157,7 @@ export default function GamificationPanel({ data, title = 'Recognition', classNa
         ) : null}
       </div>
       {certificate ? (
-        <div className="border-t border-gold/30 bg-[#2E2A1E]/50 px-5 py-5 text-center sm:px-6" role="status">
+        <div className="border-t border-gold/30 bg-[#E8F7EF]/50 px-5 py-5 text-center sm:px-6" role="status">
           <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-gold">FoodBridge certificate</p>
           <p className="mt-2 font-display text-xl font-extrabold text-ivory">{certificate.recipientName}</p>
           <p className="num mt-1 text-sm text-cream/85">

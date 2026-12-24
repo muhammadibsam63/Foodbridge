@@ -64,7 +64,7 @@ function DemoOffState() {
           Use a separate deployment (or a local run) with its own isolated demo database, and set these
           environment variables there — never on the production deployment:
         </p>
-        <pre className="mt-4 overflow-x-auto rounded-2xl bg-forest-900 px-5 py-4 text-[13px] leading-relaxed text-cream">
+        <pre className="mt-4 overflow-x-auto rounded-2xl bg-forest-900 px-5 py-4 text-[13px] leading-relaxed text-emerald-50">
 {`DEMO_MODE=true
 NEXT_PUBLIC_DEMO_MODE=true
 DEMO_MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>/foodbridge_demo`}
@@ -133,14 +133,14 @@ export default function AdminDemoPage() {
         title="Demo Controls"
         description="Seed or reset the presentation data. This only affects the isolated demo database — real production data is never touched."
       >
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C69B55]/40 bg-[#2E2A1E] px-3 py-1.5 text-xs font-bold text-[#D9B878]">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#B7791F]/40 bg-[#E8F7EF] px-3 py-1.5 text-xs font-bold text-[#96690F]">
           <Icon icon={faFlask} className="h-3.5 w-3.5" />
           Demo mode is ON
         </span>
       </PageHeader>
 
       {actionError ? (
-        <p className="mb-5 flex items-start gap-2 rounded-2xl border border-[#5A3A34] bg-[#3A2622] px-4 py-3 text-sm font-medium text-[#D89A91]" role="alert">
+        <p className="mb-5 flex items-start gap-2 rounded-2xl border border-[#EFC4BE] bg-[#FBEAE7] px-4 py-3 text-sm font-medium text-[#B23A2E]" role="alert">
           {actionError}
         </p>
       ) : null}

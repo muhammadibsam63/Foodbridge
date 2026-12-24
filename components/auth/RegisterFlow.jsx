@@ -129,7 +129,7 @@ const TYPE_CARDS = [
       'For individuals who can collect surplus food from donors and deliver it to welfare organizations.',
     points: ['Get pickup and delivery tasks near you', 'Update each step from your phone', 'Admin approval before your first task'],
     badge: 'Admin approval',
-    iconClasses: 'bg-[#477A60] text-white',
+    iconClasses: 'bg-[#075C42] text-white',
   },
 ];
 
@@ -371,7 +371,7 @@ export default function RegisterFlow({ initialType = null }) {
             </a>
           </div>
           {isWelfare ? (
-            <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] px-4 py-3 text-sm text-[#D9B878]">
+            <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#A9DCC2] bg-[#E8F7EF] px-4 py-3 text-sm text-[#96690F]">
               <Icon icon={faClock} className="mt-0.5 h-4 w-4 shrink-0" />
               <p>
                 Verification is <strong>pending</strong>. You can browse now, and request food once an admin
@@ -704,7 +704,7 @@ export default function RegisterFlow({ initialType = null }) {
                   error={errors.address?.message}
                   {...register('address')}
                 />
-                <p className="flex items-start gap-2.5 rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] px-4 py-3 text-[13px] leading-relaxed text-[#D9B878]">
+                <p className="flex items-start gap-2.5 rounded-2xl border border-[#A9DCC2] bg-[#E8F7EF] px-4 py-3 text-[13px] leading-relaxed text-[#96690F]">
                   <Icon icon={faShieldHalved} className="mt-0.5 h-4 w-4 shrink-0" />
                   An admin approves every volunteer. Your account stays <strong>pending</strong> until it is
                   approved — organizations can assign you tasks after that.
@@ -843,7 +843,7 @@ export default function RegisterFlow({ initialType = null }) {
                     </p>
                   ) : null}
                 </fieldset>
-                <p className="flex items-start gap-2.5 rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] px-4 py-3 text-[13px] leading-relaxed text-[#D9B878]">
+                <p className="flex items-start gap-2.5 rounded-2xl border border-[#A9DCC2] bg-[#E8F7EF] px-4 py-3 text-[13px] leading-relaxed text-[#96690F]">
                   <Icon icon={faShieldHalved} className="mt-0.5 h-4 w-4 shrink-0" />
                   An admin verifies every organization. Your account stays <strong>pending</strong> until it is
                   approved — you can browse donations in the meantime.
@@ -900,7 +900,7 @@ export default function RegisterFlow({ initialType = null }) {
                   <label
                     className={cn(
                       'flex cursor-pointer items-start gap-3 rounded-2xl border p-4 text-[13.5px] leading-relaxed transition',
-                      errors.agree ? 'border-danger/50 bg-[#3A2622]' : 'border-line bg-canvas hover:border-emerald/40'
+                      errors.agree ? 'border-danger/50 bg-[#FBEAE7]' : 'border-line bg-canvas hover:border-emerald/40'
                     )}
                   >
                     <input

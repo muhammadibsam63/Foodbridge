@@ -163,7 +163,7 @@ export default async function AvailableFoodPage({ searchParams }) {
               <div className="relative px-6 py-12 text-center sm:px-12">
                 <div
                   className="pointer-events-none absolute inset-0 opacity-50"
-                  style={{ backgroundImage: 'radial-gradient(rgba(71,122,96,0.12) 1px, transparent 1px)', backgroundSize: '22px 22px' }}
+                  style={{ backgroundImage: 'radial-gradient(rgba(18,134,90,0.12) 1px, transparent 1px)', backgroundSize: '22px 22px' }}
                   aria-hidden="true"
                 />
                 <div className="relative mx-auto max-w-lg">

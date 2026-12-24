@@ -11,7 +11,7 @@ export default function PageHero({ eyebrow, title, description, image, imageAlt,
     <section className={cn('relative overflow-hidden border-b border-line bg-graphite', className)}>
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.55]"
-        style={{ backgroundImage: 'radial-gradient(rgba(71,122,96,0.13) 1px, transparent 1px)', backgroundSize: '22px 22px' }}
+        style={{ backgroundImage: 'radial-gradient(rgba(18,134,90,0.13) 1px, transparent 1px)', backgroundSize: '22px 22px' }}
         aria-hidden="true"
       />
       <div className="pointer-events-none absolute -right-32 -top-40 h-96 w-96 rounded-full bg-mint blur-3xl" aria-hidden="true" />

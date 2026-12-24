@@ -55,12 +55,12 @@ function encodePng(width, height, rgba) {
 }
 
 const lerp = (a, b, t) => a + (b - a) * t;
-// Obsidian / Ivory / Champagne Gold (FoodBridge 2.0)
-const TOP = [25, 26, 23]; // graphite #191A17
-const BOTTOM = [17, 18, 16]; // obsidian #111210
-const MINT = [233, 227, 215]; // cream #E9E3D7 (bridge arc)
-const WHITE = [244, 240, 231]; // ivory #F4F0E7 (deck)
-const LEAF = [200, 169, 107]; // champagne gold #C8A96B
+// White + green (deep forest / emerald / mint), owner direction 2026-12-25
+const TOP = [18, 134, 90]; // emerald #12865A
+const BOTTOM = [7, 92, 66]; // deep forest #075C42
+const MINT = [232, 247, 239]; // mint #E8F7EF (bridge arc)
+const WHITE = [255, 255, 255]; // white (deck)
+const LEAF = [32, 166, 106]; // fresh #20A66A
 
 /* Colour at normalized point (x,y in 0..1 square) for the brand mark.
    maskable: extra padding so the mark sits in the safe zone.
@@ -125,7 +125,7 @@ function markPixel(x, y, { maskable = false, rounded = true } = {}) {
     const t = ux / L + 0.5;
     if (Math.abs(uy) <= W * Math.sin(Math.PI * t)) {
       paint(LEAF);
-      if (Math.abs(uy) < 0.01) paint([126, 104, 63]); // gold deep vein
+      if (Math.abs(uy) < 0.01) paint([7, 92, 66]); // deep forest vein
     }
   }
 

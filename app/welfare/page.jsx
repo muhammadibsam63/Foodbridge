@@ -161,7 +161,7 @@ export default function WelfareOverviewPage() {
           action={<ViewAllLink href="/welfare/browse" label="Browse all" />}
         >
           {!approved ? (
-            <div className="rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] p-4 text-sm leading-relaxed text-[#D9B878]">
+            <div className="rounded-2xl border border-[#A9DCC2] bg-[#E8F7EF] p-4 text-sm leading-relaxed text-[#96690F]">
               <p className="flex items-start gap-2.5">
                 <Icon icon={faShieldHalved} className="mt-0.5 h-4 w-4 shrink-0" />
                 Recommendations unlock after an admin verifies your organization.

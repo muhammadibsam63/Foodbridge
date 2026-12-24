@@ -33,11 +33,11 @@ const GLYPHS = {
 };
 
 const MARKER_STYLE = {
-  donation: 'background:#477A60',
-  org: 'background:#9E8351',
-  pickup: 'background:#C69B55',
-  destination: 'background:#22231F',
-  volunteer: 'background:#71947B',
+  donation: 'background:#075C42',
+  org: 'background:#075C42',
+  pickup: 'background:#B7791F',
+  destination: 'background:#EFF6F1',
+  volunteer: 'background:#12865A',
 };
 
 function escapeHtml(value) {
@@ -116,9 +116,9 @@ export default function LocationMap({
           const intensity = Math.max(0, Math.min(1, Number(h.intensity) || 0));
           const circle = L.circle([h.coords.lat, h.coords.lng], {
             radius: Number(h.radiusMeters) || 1200,
-            color: '#9E8351',
+            color: '#075C42',
             weight: 1,
-            fillColor: intensity > 0.66 ? '#C36F65' : intensity > 0.33 ? '#C69B55' : '#71947B',
+            fillColor: intensity > 0.66 ? '#C0453A' : intensity > 0.33 ? '#B7791F' : '#12865A',
             fillOpacity: 0.16 + intensity * 0.22,
           }).addTo(map);
           if (h.label) circle.bindPopup(escapeHtml(h.label));
@@ -133,7 +133,7 @@ export default function LocationMap({
               [routeFrom.lat, routeFrom.lng],
               [routeTo.lat, routeTo.lng],
             ],
-            { color: '#C8A96B', weight: 4, opacity: 0.85, dashArray: '2 8', lineCap: 'round' }
+            { color: '#12865A', weight: 4, opacity: 0.85, dashArray: '2 8', lineCap: 'round' }
           ).addTo(map);
           line.bindPopup(escapeHtml(route?.label || 'Pickup to destination (straight-line guide, not road directions)'));
         }
@@ -145,7 +145,7 @@ export default function LocationMap({
             className: '',
             html:
               `<div aria-hidden="true" style="display:flex;align-items:center;justify-content:center;` +
-              `width:36px;height:36px;border-radius:999px;color:#F4F0E7;border:2px solid #C8A96B;` +
+              `width:36px;height:36px;border-radius:999px;color:#14251D;border:2px solid #12865A;` +
               `box-shadow:0 8px 18px rgba(0,0,0,.55);${MARKER_STYLE[type]}">${GLYPHS[type]}</div>`,
             iconSize: [36, 36],
             iconAnchor: [18, 18],
@@ -156,9 +156,9 @@ export default function LocationMap({
           if (parsed.radiusKm) {
             L.circle([m.coords.lat, m.coords.lng], {
               radius: parsed.radiusKm * 1000,
-              color: '#C8A96B',
+              color: '#12865A',
               weight: 1.5,
-              fillColor: '#C8A96B',
+              fillColor: '#12865A',
               fillOpacity: 0.08,
             }).addTo(map);
           }

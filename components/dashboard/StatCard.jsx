@@ -7,8 +7,8 @@ import CountUp from '@/components/anim/CountUp';
 const TONES = {
   mint: 'border border-gold/25 bg-charcoal text-gold',
   forest: 'bg-forest text-white',
-  amber: 'bg-[#332B1C] text-[#D9B878]',
-  red: 'bg-[#3A2622] text-[#D89A91]',
+  amber: 'bg-[#FBF3E2] text-[#96690F]',
+  red: 'bg-[#FBEAE7] text-[#B23A2E]',
   white: 'bg-soft text-softemerald',
 };
 

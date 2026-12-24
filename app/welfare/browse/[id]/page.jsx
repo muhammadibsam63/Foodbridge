@@ -143,7 +143,7 @@ export default async function WelfareFoodDetailPage({ params }) {
                   <span
                     className={cn(
                       'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold backdrop-blur',
-                      closingSoon ? 'bg-[#332B1C] text-[#D9B878]' : 'bg-mint text-softemerald'
+                      closingSoon ? 'bg-[#FBF3E2] text-[#96690F]' : 'bg-mint text-softemerald'
                     )}
                   >
                     <Icon icon={faClock} className="h-3.5 w-3.5" /> {timeUntil(shaped.pickupWindowEnd)}
@@ -178,7 +178,7 @@ export default async function WelfareFoodDetailPage({ params }) {
                 </div>
               ) : null}
 
-              <div className="mt-5 flex items-start gap-3 rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] p-4 text-sm leading-relaxed text-[#D9B878]">
+              <div className="mt-5 flex items-start gap-3 rounded-2xl border border-[#A9DCC2] bg-[#E8F7EF] p-4 text-sm leading-relaxed text-[#96690F]">
                 <Icon icon={faTriangleExclamation} className="mt-0.5 h-5 w-5 shrink-0" />
                 <p>
                   <strong className="font-bold">Not safety-certified.</strong> {SAFETY_DISCLAIMER} Inspect the food before you accept it at handover.
@@ -202,7 +202,7 @@ export default async function WelfareFoodDetailPage({ params }) {
                   <dt className="text-muted">Pickup closes</dt>
                   <dd className="text-right font-semibold text-ink">
                     {formatDateTime(shaped.pickupWindowEnd)}
-                    {isLive ? <span className={cn('block text-xs font-bold', closingSoon ? 'text-[#D9B878]' : 'text-softemerald')}>{timeUntil(shaped.pickupWindowEnd)}</span> : null}
+                    {isLive ? <span className={cn('block text-xs font-bold', closingSoon ? 'text-[#96690F]' : 'text-softemerald')}>{timeUntil(shaped.pickupWindowEnd)}</span> : null}
                   </dd>
                 </div>
               </dl>
@@ -264,7 +264,7 @@ export default async function WelfareFoodDetailPage({ params }) {
             <div className="p-5 sm:p-6">
               {!approved ? (
                 <div>
-                  <div className="rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] p-4 text-sm leading-relaxed text-[#D9B878]">
+                  <div className="rounded-2xl border border-[#A9DCC2] bg-[#E8F7EF] p-4 text-sm leading-relaxed text-[#96690F]">
                     <p className="flex items-start gap-2.5">
                       <Icon icon={faShieldHalved} className="mt-0.5 h-4 w-4 shrink-0" />
                       {org?.verificationStatus === 'rejected'

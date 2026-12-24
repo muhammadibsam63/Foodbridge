@@ -55,7 +55,7 @@ function RecentList({ fetchState, items, emptyText, renderItem }) {
   if (fetchState.loading) {
     return <div className="mt-4 space-y-3">{[0, 1, 2].map((i) => <div key={i} className="skeleton h-12 w-full" />)}</div>;
   }
-  if (fetchState.error) return <p className="mt-4 rounded-xl bg-[#3A2622] px-3.5 py-3 text-sm text-[#D89A91]">{fetchState.error}</p>;
+  if (fetchState.error) return <p className="mt-4 rounded-xl bg-[#FBEAE7] px-3.5 py-3 text-sm text-[#B23A2E]">{fetchState.error}</p>;
   if (!items.length) {
     return <p className="mt-4 rounded-2xl border border-dashed border-line bg-soft/50 px-4 py-8 text-center text-sm text-muted">{emptyText}</p>;
   }

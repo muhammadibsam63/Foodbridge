@@ -252,7 +252,7 @@ export default function NotificationsList() {
               disabled={openingId === item._id}
               className={cn(
                 'group relative flex min-h-[72px] w-full items-start gap-3.5 px-5 py-4 text-left transition hover:bg-charcoal/60 active:bg-charcoal disabled:opacity-70',
-                !item.read && 'bg-[#2E2A1E]/40'
+                !item.read && 'bg-[#E8F7EF]/40'
               )}
             >
               {!item.read ? <span className="absolute inset-y-0 left-0 w-1 bg-gold" aria-hidden="true" /> : null}
@@ -282,7 +282,7 @@ export default function NotificationsList() {
               {openingId === item._id ? (
                 <Spinner className="mt-1.5 h-4 w-4 shrink-0" />
               ) : !item.read ? (
-                <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-gold shadow-[0_0_0_3px_rgba(200,169,107,0.25)]" aria-label="Unread" />
+                <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-gold shadow-[0_0_0_3px_rgba(18,134,90,0.25)]" aria-label="Unread" />
               ) : null}
                 </button>
                 ))}

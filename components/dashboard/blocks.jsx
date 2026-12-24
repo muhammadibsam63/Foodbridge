@@ -55,7 +55,7 @@ export function ViewAllLink({ href, label = 'View all' }) {
 export function ErrorCard({ message, onRetry, backHref, backLabel = 'Go back', className }) {
   return (
     <div className={cn('card px-6 py-12 text-center', className)} role="alert">
-      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#3A2622] text-danger">
+      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FBEAE7] text-danger">
         <Icon icon={faCircleExclamation} className="h-6 w-6" />
       </span>
       <h2 className="mt-4 font-display text-lg font-bold text-ink">Something went wrong</h2>
@@ -91,14 +91,14 @@ export function InfoTile({ icon, label, value, sub, className }) {
 }
 
 const BANNER_TONES = {
-  amber: 'border-[#5A4A2A] bg-[#2E2A1E] text-[#D9B878]',
-  red: 'border-[#5A3A34] bg-[#3A2622] text-[#D89A91]',
+  amber: 'border-[#A9DCC2] bg-[#E8F7EF] text-[#96690F]',
+  red: 'border-[#EFC4BE] bg-[#FBEAE7] text-[#B23A2E]',
   green: 'border-emerald-100 bg-mint/60 text-softemerald',
   slate: 'border-line bg-graphite text-muted',
 };
 const BANNER_ICON_TONES = {
-  amber: 'bg-graphite text-[#D9B878]',
-  red: 'bg-graphite text-[#D89A91]',
+  amber: 'bg-graphite text-[#96690F]',
+  red: 'bg-graphite text-[#B23A2E]',
   green: 'bg-graphite text-softemerald',
   slate: 'bg-soft text-softemerald',
 };
@@ -149,7 +149,7 @@ export function ProgressSteps({ steps = [], className }) {
               step.state === 'done' && 'border-emerald-100 bg-mint/60',
               step.state === 'current' && 'border-emerald/50 bg-graphite shadow-soft ring-2 ring-emerald/10',
               step.state === 'todo' && 'border-line bg-canvas',
-              step.state === 'bad' && 'border-[#5A3A34] bg-[#3A2622]'
+              step.state === 'bad' && 'border-[#EFC4BE] bg-[#FBEAE7]'
             )}
           >
             <p
@@ -158,7 +158,7 @@ export function ProgressSteps({ steps = [], className }) {
                 step.state === 'done' && 'text-softemerald',
                 step.state === 'current' && 'text-emerald',
                 step.state === 'todo' && 'text-muted',
-                step.state === 'bad' && 'text-[#D89A91]'
+                step.state === 'bad' && 'text-[#B23A2E]'
               )}
             >
               <Icon
@@ -179,7 +179,7 @@ export function QuickAction({ href, icon, title, description, tone = 'mint' }) {
   const tones = {
     mint: 'bg-mint text-softemerald',
     forest: 'bg-forest text-white',
-    amber: 'bg-[#332B1C] text-[#D9B878]',
+    amber: 'bg-[#FBF3E2] text-[#96690F]',
     white: 'bg-soft text-softemerald',
   };
   return (
@@ -203,7 +203,7 @@ export function FormAlert({ message, className }) {
   if (!message) return null;
   return (
     <div
-      className={cn('flex items-start gap-2.5 rounded-2xl border border-[#5A3A34] bg-[#3A2622] px-4 py-3.5 text-sm leading-relaxed text-[#D89A91]', className)}
+      className={cn('flex items-start gap-2.5 rounded-2xl border border-[#EFC4BE] bg-[#FBEAE7] px-4 py-3.5 text-sm leading-relaxed text-[#B23A2E]', className)}
       role="alert"
     >
       <Icon icon={faCircleExclamation} className="mt-0.5 h-4 w-4 shrink-0" />

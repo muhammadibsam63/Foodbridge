@@ -50,7 +50,7 @@ export default function DonationCard({ donation, href, showStatus = true }) {
         ) : null}
         <div className="absolute bottom-3 left-3">
           {donation.status === 'completed' ? (
-            <span className="badge border-emeralddeep/50 bg-[#223128]/95 text-[#9DBFA9] backdrop-blur">
+            <span className="badge border-emeralddeep/50 bg-[#E8F7EF]/95 text-[#0B6B47] backdrop-blur">
               <Icon icon={faCircleCheck} className="h-3 w-3" />
               Pickup completed
             </span>

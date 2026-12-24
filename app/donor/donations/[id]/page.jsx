@@ -269,7 +269,7 @@ export default function DonorDonationDetailPage() {
               ) : null}
 
               {d.moderationNote ? (
-                <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#5A3A34] bg-[#3A2622] p-4 text-sm leading-relaxed text-[#D89A91]">
+                <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#EFC4BE] bg-[#FBEAE7] p-4 text-sm leading-relaxed text-[#B23A2E]">
                   <Icon icon={faTriangleExclamation} className="mt-0.5 h-4 w-4 shrink-0" />
                   <p>
                     <strong className="font-semibold">Moderation note:</strong> {d.moderationNote}
@@ -380,7 +380,7 @@ export default function DonorDonationDetailPage() {
                   </Button>
                 </div>
                 {matchesError ? (
-                  <p className="mt-3 rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] px-3.5 py-2.5 text-[12px] leading-relaxed text-[#D9B878]">{matchesError}</p>
+                  <p className="mt-3 rounded-2xl border border-[#A9DCC2] bg-[#E8F7EF] px-3.5 py-2.5 text-[12px] leading-relaxed text-[#96690F]">{matchesError}</p>
                 ) : null}
                 <p className="mt-3 text-[11px] leading-relaxed text-muted">
                   Recommendations are a guide. Organizations still send a request that you approve or decline.

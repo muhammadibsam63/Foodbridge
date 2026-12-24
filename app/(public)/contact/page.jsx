@@ -127,9 +127,9 @@ export default async function ContactPage() {
               </p>
             </Reveal>
 
-            <Reveal delay={0.15} className="rounded-3xl border border-[#5A4A2A] bg-[#2E2A1E] p-5 text-sm leading-relaxed text-[#D9B878] sm:p-6">
+            <Reveal delay={0.15} className="rounded-3xl border border-[#A9DCC2] bg-[#E8F7EF] p-5 text-sm leading-relaxed text-[#96690F] sm:p-6">
               <p className="flex items-start gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-graphite text-[#D9B878] shadow-soft">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-graphite text-[#96690F] shadow-soft">
                   <Icon icon={faTriangleExclamation} className="h-4 w-4" />
                 </span>
                 <span>

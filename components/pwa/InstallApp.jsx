@@ -253,13 +253,13 @@ export function ProminentInstallButton({ variant = 'navbar', className, onNaviga
 
   const styles = {
     navbar:
-      'h-10 gap-2 rounded-xl border border-gold/50 bg-[#2E2A1E] px-3.5 text-[13px] font-bold text-gold shadow-soft hover:bg-gold hover:text-obsidian xl:px-4 xl:text-sm',
+      'h-10 gap-2 rounded-xl border border-gold/50 bg-[#E8F7EF] px-3.5 text-[13px] font-bold text-gold shadow-soft hover:bg-gold hover:text-obsidian xl:px-4 xl:text-sm',
     mobileHeader:
-      'h-11 gap-1.5 rounded-xl border border-gold/50 bg-[#2E2A1E] px-3 text-[13px] font-bold text-gold shadow-soft hover:bg-gold hover:text-obsidian',
+      'h-11 gap-1.5 rounded-xl border border-gold/50 bg-[#E8F7EF] px-3 text-[13px] font-bold text-gold shadow-soft hover:bg-gold hover:text-obsidian',
     mobileMenu:
       'w-full justify-center gap-2.5 rounded-2xl bg-gold px-5 py-3.5 text-[15px] font-bold text-obsidian shadow-gold hover:bg-gold-soft',
     hero:
-      'h-[52px] justify-center gap-2 whitespace-nowrap rounded-2xl border border-gold/60 bg-[#2E2A1E] px-4 text-sm font-extrabold text-gold shadow-soft hover:bg-gold hover:text-obsidian hover:shadow-gold xl:px-6 xl:text-[15px]',
+      'h-[52px] justify-center gap-2 whitespace-nowrap rounded-2xl border border-gold/60 bg-[#E8F7EF] px-4 text-sm font-extrabold text-gold shadow-soft hover:bg-gold hover:text-obsidian hover:shadow-gold xl:px-6 xl:text-[15px]',
   };
 
   if (installed) {
@@ -268,7 +268,7 @@ export function ProminentInstallButton({ variant = 'navbar', className, onNaviga
         className={cn(
           'inline-flex shrink-0 items-center',
           variant === 'hero'
-            ? 'h-[52px] justify-center gap-2 whitespace-nowrap rounded-2xl border border-emeralddeep/60 bg-[#223128] px-4 text-sm font-extrabold text-[#9DBFA9] shadow-soft xl:px-6 xl:text-[15px]'
+            ? 'h-[52px] justify-center gap-2 whitespace-nowrap rounded-2xl border border-emeralddeep/60 bg-[#E8F7EF] px-4 text-sm font-extrabold text-[#0B6B47] shadow-soft xl:px-6 xl:text-[15px]'
             : styles[variant],
           className
         )}
@@ -386,7 +386,7 @@ export function InstallSection() {
       <div className="container-x">
         <div className="relative overflow-hidden rounded-[2rem] border border-gold/25 bg-graphite px-6 py-12 shadow-pop sm:px-10 lg:px-14 lg:py-16">
           <div
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(200,169,107,0.28),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(71,122,96,0.22),transparent_50%),linear-gradient(135deg,#22231F_0%,#191A17_60%,#111210_100%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(18,134,90,0.28),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(18,134,90,0.22),transparent_50%),linear-gradient(135deg,#EFF6F1_0%,#FFFFFF_60%,#FAFCF9_100%)]"
             aria-hidden="true"
           />
           <div
@@ -434,7 +434,7 @@ export function InstallSection() {
                     type="button"
                     onClick={onPrimary}
                     disabled={busy}
-                    className="group inline-flex items-center gap-2.5 rounded-2xl bg-gold px-6 py-3.5 text-sm font-bold text-obsidian shadow-[0_16px_32px_-14px_rgba(200,169,107,0.9)] transition duration-300 hover:-translate-y-0.5 hover:bg-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/40 focus-visible:ring-offset-2 focus-visible:ring-offset-graphite disabled:opacity-60 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                    className="group inline-flex items-center gap-2.5 rounded-2xl bg-gold px-6 py-3.5 text-sm font-bold text-obsidian shadow-[0_16px_32px_-14px_rgba(18,134,90,0.9)] transition duration-300 hover:-translate-y-0.5 hover:bg-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/40 focus-visible:ring-offset-2 focus-visible:ring-offset-graphite disabled:opacity-60 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                   >
                     <Icon icon={platform === 'ios' ? faShareFromSquare : faDownload} className="h-5 w-5" />
                     {busy ? 'Opening install…' : primaryLabel}
@@ -481,7 +481,7 @@ export function InstallSection() {
 
             <div className="mx-auto w-full max-w-[280px]">
               <div className="relative rounded-[2.2rem] border border-white/15 bg-white/[0.05] p-3 shadow-[0_32px_64px_-24px_rgba(0,0,0,0.55)]">
-                <div className="overflow-hidden rounded-[1.8rem] bg-gradient-to-b from-[#477A60] via-forest to-forest-900 px-5 pb-8 pt-10 text-center">
+                <div className="overflow-hidden rounded-[1.8rem] bg-gradient-to-b from-[#075C42] via-forest to-forest-900 px-5 pb-8 pt-10 text-center">
                   <Image
                     src="/icons/icon-512.png"
                     alt="FoodBridge app icon"

@@ -91,7 +91,7 @@ export default function ReportDisputeActions({ donationId, status, canDispute = 
           </Button>
         ) : null}
         {status === 'disputed' ? (
-          <span className="badge border-mutedred/40 bg-[#3A2622] text-[#D89A91]">Under dispute review</span>
+          <span className="badge border-mutedred/40 bg-[#FBEAE7] text-[#B23A2E]">Under dispute review</span>
         ) : null}
       </div>
       {mode ? (
@@ -112,7 +112,7 @@ export default function ReportDisputeActions({ donationId, status, canDispute = 
             onChange={(e) => setText(e.target.value)}
             placeholder="Describe the issue clearly for the administrator reviewing it."
           />
-          {error ? <p className="text-sm font-medium text-[#D89A91]" role="alert">{error}</p> : null}
+          {error ? <p className="text-sm font-medium text-[#B23A2E]" role="alert">{error}</p> : null}
           <div className="flex flex-wrap gap-2">
             <Button type="submit" size="sm" loading={busy}>
               {mode === 'report' ? 'Submit report' : 'Raise dispute'}

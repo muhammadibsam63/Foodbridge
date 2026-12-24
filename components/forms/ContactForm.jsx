@@ -153,7 +153,7 @@ export default function ContactForm() {
           <label htmlFor="contact-message" className="field-label">
             Message
           </label>
-          <span className={cn('num text-xs', messageLength > 1900 ? 'font-semibold text-[#D9B878]' : 'text-muted')}>
+          <span className={cn('num text-xs', messageLength > 1900 ? 'font-semibold text-[#96690F]' : 'text-muted')}>
             {messageLength}/2000
           </span>
         </div>
@@ -171,7 +171,7 @@ export default function ContactForm() {
       </div>
 
       {formError ? (
-        <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-[#5A3A34] bg-[#3A2622] px-4 py-3.5 text-sm leading-relaxed text-[#D89A91]" role="alert">
+        <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-[#EFC4BE] bg-[#FBEAE7] px-4 py-3.5 text-sm leading-relaxed text-[#B23A2E]" role="alert">
           <Icon icon={faCircleExclamation} className="mt-0.5 h-4 w-4 shrink-0" />
           <p>
             <strong className="font-bold">Message not sent.</strong> {formError}

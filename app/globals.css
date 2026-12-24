@@ -4,20 +4,20 @@
 
 /* FOODBRIDGE 2.0 design tokens (mirror of tailwind.config.js). */
 :root {
-  --fb-obsidian: #111210;
-  --fb-graphite: #191a17;
-  --fb-charcoal: #22231f;
-  --fb-ivory: #f4f0e7;
-  --fb-cream: #e9e3d7;
-  --fb-gold: #c8a96b;
-  --fb-gold-muted: #9e8351;
-  --fb-emerald: #477a60;
-  --fb-emerald-soft: #71947b;
-  --fb-red: #c36f65;
-  --fb-amber: #c69b55;
-  --fb-line: #2c2d27;
-  --fb-muted: #a79f8f;
-  color-scheme: dark;
+  --fb-obsidian: #FAFCF9;
+  --fb-graphite: #FFFFFF;
+  --fb-charcoal: #EFF6F1;
+  --fb-ivory: #14251D;
+  --fb-cream: #2E4238;
+  --fb-gold: #12865A;
+  --fb-gold-muted: #075C42;
+  --fb-emerald: #075C42;
+  --fb-emerald-soft: #12865A;
+  --fb-red: #C0453A;
+  --fb-amber: #B7791F;
+  --fb-line: #E4EBE6;
+  --fb-muted: #66746C;
+  color-scheme: light;
 }
 
 @layer base {
@@ -34,8 +34,8 @@
     @apply font-display tracking-tight text-ivory;
   }
   ::selection {
-    background: rgba(200, 169, 107, 0.35);
-    color: #f4f0e7;
+    background: rgba(18, 134, 90, 0.35);
+    color: #14251D;
   }
   :focus-visible {
     outline: 2px solid var(--fb-gold);
@@ -46,9 +46,9 @@
     -webkit-appearance: none;
     margin: 0;
   }
-  /* Native controls (date/time pickers, selects) render dark. */
+  /* Native controls render light. */
   input, select, textarea {
-    color-scheme: dark;
+    color-scheme: light;
   }
 }
 
@@ -67,7 +67,7 @@
     @apply border-danger/70 hover:border-danger focus:border-danger focus:ring-danger/15;
   }
   .field-error {
-    @apply mt-1.5 text-[13px] font-medium text-[#D89A91];
+    @apply mt-1.5 text-[13px] font-medium text-[#B23A2E];
   }
   .field-hint {
     @apply mt-1.5 text-[13px] leading-relaxed text-muted;
@@ -94,7 +94,7 @@
   .skeleton::after {
     content: '';
     @apply absolute inset-0 -translate-x-full;
-    background: linear-gradient(90deg, transparent, rgba(244, 240, 231, 0.08), transparent);
+    background: linear-gradient(90deg, transparent, rgba(18, 134, 90, 0.08), transparent);
     animation: shimmer 1.4s infinite;
   }
   .link {
@@ -108,7 +108,7 @@
   }
   .scrollbar-thin {
     scrollbar-width: thin;
-    scrollbar-color: #3a3b33 transparent;
+    scrollbar-color: #B9D6C4 transparent;
   }
   .section { @apply py-14 sm:py-20 lg:py-24; }
   .section-tight { @apply py-10 sm:py-14; }
@@ -169,7 +169,7 @@
   position: relative;
   z-index: 0;
   isolation: isolate;
-  background: #191a17;
+  background: #FFFFFF;
 }
 .fb-map .leaflet-tile-pane {
   filter: invert(0.92) hue-rotate(180deg) saturate(0.35) brightness(0.92) contrast(0.95);
@@ -177,10 +177,10 @@
 .fb-map .leaflet-control-attribution {
   font-size: 10px;
   background: rgba(17, 18, 16, 0.85);
-  color: #a79f8f;
+  color: #66746C;
 }
 .fb-map .leaflet-control-attribution a {
-  color: #c8a96b;
+  color: #12865A;
 }
 .fb-map-marker {
   display: flex;
@@ -189,9 +189,9 @@
   width: 34px;
   height: 34px;
   border-radius: 999px;
-  background: #477a60;
-  color: #f4f0e7;
-  border: 2px solid #c8a96b;
+  background: #075C42;
+  color: #14251D;
+  border: 2px solid #12865A;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
   font-size: 15px;
 }
@@ -206,7 +206,7 @@
   width: 34px;
   height: 34px;
   margin: -17px 0 0 -17px;
-  border: 1px solid rgba(200, 169, 107, 0.75);
+  border: 1px solid rgba(18, 134, 90, 0.75);
   border-radius: 999px;
   pointer-events: none;
   opacity: 0;
@@ -219,7 +219,7 @@
   width: 52px;
   height: 52px;
   margin: -26px 0 0 -26px;
-  border-color: rgba(200, 169, 107, 0.45);
+  border-color: rgba(18, 134, 90, 0.45);
 }
 @media (pointer: coarse), (prefers-reduced-motion: reduce) {
   .fb-cursor-ring {

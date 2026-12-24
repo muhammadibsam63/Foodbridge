@@ -10,8 +10,8 @@ const VARIANTS = {
   outline: 'border border-line bg-graphite text-ivory hover:border-gold/50 hover:text-gold',
   ghost: 'text-cream hover:bg-charcoal hover:text-ivory',
   white: 'bg-ivory text-obsidian shadow-soft hover:bg-cream',
-  danger: 'bg-mutedred text-obsidian hover:bg-[#D08A80] active:scale-[0.98]',
-  dangerSoft: 'border border-mutedred/40 bg-[#3A2622] text-[#D89A91] hover:bg-[#452E29]',
+  danger: 'bg-mutedred text-obsidian hover:bg-[#B23A2E] active:scale-[0.98]',
+  dangerSoft: 'border border-mutedred/40 bg-[#FBEAE7] text-[#B23A2E] hover:bg-[#FBEAE7]',
 };
 
 const SIZES = {

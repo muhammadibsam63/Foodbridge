@@ -7,7 +7,7 @@
 ## Scope
 
 Full audit and integration of the three FoodBridge 2.0 workstreams
-(backend hardening, AI/maps, Obsidian/Ivory/Champagne-Gold redesign) on top
+(backend hardening, AI/maps, White + green emerald redesign (obsidian/gold rejected by owner 2026-12-25, reverted same day)) on top
 of the live 1.x platform: donation lifecycle, pickup verification, food
 safety, notifications, abuse reporting, admin operations, analytics,
 gamification, AI labelling, maps/privacy, PWA, demo ecosystem, security

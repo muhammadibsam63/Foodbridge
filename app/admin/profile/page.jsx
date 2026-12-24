@@ -128,7 +128,7 @@ export default function AdminProfilePage() {
                   {!isSubmitting ? <Icon icon={faFloppyDisk} className="h-4 w-4" /> : null}
                   {isSubmitting ? 'Saving…' : 'Save profile'}
                 </Button>
-                <span className={isDirty ? 'text-xs font-semibold text-[#D9B878]' : 'text-xs text-muted'}>
+                <span className={isDirty ? 'text-xs font-semibold text-[#96690F]' : 'text-xs text-muted'}>
                   {isDirty ? 'You have unsaved changes.' : 'No unsaved changes.'}
                 </span>
               </div>

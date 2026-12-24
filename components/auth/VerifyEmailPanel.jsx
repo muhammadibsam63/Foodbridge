@@ -131,7 +131,7 @@ export default function VerifyEmailPanel({ token = '' }) {
                   <p>{resendResult.message}</p>
                   {resendResult.verifyUrl ? (
                     <>
-                      <p className="mt-2 text-[13px] font-semibold text-[#D9B878]">
+                      <p className="mt-2 text-[13px] font-semibold text-[#96690F]">
                         Development mode: email delivery is not configured. Use this link directly:
                       </p>
                       <a href={resendResult.verifyUrl} className="link mt-1 inline-block break-all text-sm">

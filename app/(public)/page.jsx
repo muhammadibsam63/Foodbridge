@@ -537,7 +537,7 @@ export default async function HomePage() {
       </section>
 
       {/* Social impact band */}
-      <section className="relative overflow-hidden border-y border-gold/20 bg-[#1B241E] py-16 text-ivory sm:py-20">
+      <section className="relative overflow-hidden border-y border-gold/20 bg-[#EFF6F1] py-16 text-ivory sm:py-20">
         <div
           className="pointer-events-none absolute inset-0 opacity-30"
           style={{ backgroundImage: 'radial-gradient(rgba(244,240,231,0.15) 1px, transparent 1px)', backgroundSize: '26px 26px' }}

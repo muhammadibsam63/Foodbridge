@@ -48,7 +48,7 @@ const DEMO_ACCOUNTS = [
     iconWrap: 'border border-gold/35 bg-graphite text-gold',
     ring: 'ring-gold/70 border-gold/70',
     hover: 'hover:border-gold/50 hover:shadow-lift',
-    chip: 'border border-gold/35 bg-[#2E2A1E] text-gold',
+    chip: 'border border-gold/35 bg-[#E8F7EF] text-gold',
     arrow: 'text-gold',
   },
   {
@@ -66,7 +66,7 @@ const DEMO_ACCOUNTS = [
     iconWrap: 'border border-gold/35 bg-graphite text-gold',
     ring: 'ring-gold/70 border-gold/70',
     hover: 'hover:border-gold/50 hover:shadow-lift',
-    chip: 'border border-gold/35 bg-[#2E2A1E] text-gold',
+    chip: 'border border-gold/35 bg-[#E8F7EF] text-gold',
     arrow: 'text-gold',
   },
   {
@@ -84,7 +84,7 @@ const DEMO_ACCOUNTS = [
     iconWrap: 'border border-gold/35 bg-graphite text-gold',
     ring: 'ring-gold/70 border-gold/70',
     hover: 'hover:border-gold/50 hover:shadow-lift',
-    chip: 'border border-gold/35 bg-[#2E2A1E] text-gold',
+    chip: 'border border-gold/35 bg-[#E8F7EF] text-gold',
     arrow: 'text-gold',
   },
   {
@@ -102,7 +102,7 @@ const DEMO_ACCOUNTS = [
     iconWrap: 'border border-gold/35 bg-graphite text-gold',
     ring: 'ring-gold/70 border-gold/70',
     hover: 'hover:border-gold/50 hover:shadow-lift',
-    chip: 'border border-gold/35 bg-[#2E2A1E] text-gold',
+    chip: 'border border-gold/35 bg-[#E8F7EF] text-gold',
     arrow: 'text-gold',
   },
 ];

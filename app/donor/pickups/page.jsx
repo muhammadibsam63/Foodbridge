@@ -66,7 +66,7 @@ function PickupCard({ item, onReady, busy }) {
     let cancelled = false;
     if (live && item.qrPayload) {
       import('qrcode')
-        .then((mod) => mod.toDataURL(item.qrPayload, { width: 220, margin: 1, color: { dark: '#477A60', light: '#ffffff' } }))
+        .then((mod) => mod.toDataURL(item.qrPayload, { width: 220, margin: 1, color: { dark: '#075C42', light: '#ffffff' } }))
         .then((url) => {
           if (!cancelled) setQr(url);
         })
@@ -182,7 +182,7 @@ function PickupCard({ item, onReady, busy }) {
             ) : null}
 
             {item.status === 'revoked' ? (
-              <p className="mt-4 rounded-2xl border border-[#5A3A34] bg-[#3A2622] px-4 py-3 text-[13px] leading-relaxed text-[#D89A91]">
+              <p className="mt-4 rounded-2xl border border-[#EFC4BE] bg-[#FBEAE7] px-4 py-3 text-[13px] leading-relaxed text-[#B23A2E]">
                 This pickup code was revoked because the donation was cancelled.
               </p>
             ) : null}

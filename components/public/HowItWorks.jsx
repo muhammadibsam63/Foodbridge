@@ -65,7 +65,7 @@ function AudienceCard({ dark = false, title, subtitle, steps, cta }) {
     <Reveal
       className={
         dark
-          ? 'relative overflow-hidden rounded-3xl border border-emeralddeep/40 bg-[#1B241E] p-6 text-ivory shadow-lift sm:p-8'
+          ? 'relative overflow-hidden rounded-3xl border border-emeralddeep/40 bg-[#EFF6F1] p-6 text-ivory shadow-lift sm:p-8'
           : 'card card-hover p-6 sm:p-8'
       }
     >

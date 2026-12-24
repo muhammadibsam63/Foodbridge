@@ -173,7 +173,7 @@ export default function DonorOverviewPage() {
                           </span>
                         </span>
                         {d.pendingRequestsCount > 0 ? (
-                          <span className="num hidden shrink-0 rounded-full bg-[#332B1C] px-2.5 py-1 text-[11px] font-bold text-[#D9B878] sm:inline">
+                          <span className="num hidden shrink-0 rounded-full bg-[#FBF3E2] px-2.5 py-1 text-[11px] font-bold text-[#96690F] sm:inline">
                             {d.pendingRequestsCount} waiting
                           </span>
                         ) : null}

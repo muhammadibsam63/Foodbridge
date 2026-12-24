@@ -24,7 +24,7 @@ import { useToast } from '@/components/ui/Toast';
 import { ErrorCard } from '../_shared';
 
 function FactBox({ label, value, hint, tone = 'mint' }) {
-  const tones = { mint: 'bg-mint text-softemerald', amber: 'bg-[#332B1C] text-[#D9B878]', white: 'bg-canvas text-softemerald', forest: 'bg-forest text-white' };
+  const tones = { mint: 'bg-mint text-softemerald', amber: 'bg-[#FBF3E2] text-[#96690F]', white: 'bg-canvas text-softemerald', forest: 'bg-forest text-white' };
   return (
     <div className="rounded-2xl border border-line bg-graphite p-4 transition hover:border-emerald/30 hover:shadow-lift">
       <p className="text-xs font-medium text-muted">{label}</p>
@@ -38,7 +38,7 @@ function FactBox({ label, value, hint, tone = 'mint' }) {
 
 function InsightList({ title, items, icon, tone = 'mint' }) {
   if (!items?.length) return null;
-  const tones = { mint: 'bg-mint text-softemerald', amber: 'bg-[#332B1C] text-[#D9B878]', forest: 'bg-forest text-white', white: 'bg-canvas text-softemerald' };
+  const tones = { mint: 'bg-mint text-softemerald', amber: 'bg-[#FBF3E2] text-[#96690F]', forest: 'bg-forest text-white', white: 'bg-canvas text-softemerald' };
   return (
     <section className="card card-hover p-5 sm:p-6">
       <h3 className="flex items-center gap-2.5 font-display text-[16px] font-bold text-ink">
@@ -124,13 +124,13 @@ export default function AdminAiInsightsPage() {
       </PageHeader>
 
       {!aiConfigured ? (
-        <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-[#5A4A2A] bg-[#2E2A1E] p-5 sm:flex-row sm:items-start">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-graphite text-[#D9B878]">
+        <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-[#A9DCC2] bg-[#E8F7EF] p-5 sm:flex-row sm:items-start">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-graphite text-[#96690F]">
             <Icon icon={faTriangleExclamation} className="h-5 w-5" />
           </span>
           <div>
-            <h2 className="text-[15px] font-bold text-[#D9B878]">AI is not configured on this server</h2>
-            <p className="mt-1 text-sm leading-relaxed text-[#D9B878]">
+            <h2 className="text-[15px] font-bold text-[#96690F]">AI is not configured on this server</h2>
+            <p className="mt-1 text-sm leading-relaxed text-[#96690F]">
               Set <code className="rounded bg-graphite/70 px-1.5 py-0.5 font-mono text-xs">OPENROUTER_API_KEY</code> (or{' '}
               <code className="rounded bg-graphite/70 px-1.5 py-0.5 font-mono text-xs">GEMINI_API_KEY</code>) in your environment
               and restart the server to enable AI insight generation. The verified platform facts below are always
@@ -141,7 +141,7 @@ export default function AdminAiInsightsPage() {
       ) : null}
 
       {genError && aiConfigured ? (
-        <p className="mb-6 flex items-start gap-2 rounded-xl border border-[#5A3A34] bg-[#3A2622] px-4 py-3 text-sm text-[#D89A91]" role="alert">
+        <p className="mb-6 flex items-start gap-2 rounded-xl border border-[#EFC4BE] bg-[#FBEAE7] px-4 py-3 text-sm text-[#B23A2E]" role="alert">
           <Icon icon={faTriangleExclamation} className="mt-0.5 h-4 w-4 shrink-0" /> {genError}
         </p>
       ) : null}

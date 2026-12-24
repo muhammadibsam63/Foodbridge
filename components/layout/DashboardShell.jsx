@@ -54,9 +54,9 @@ const ROLE_LABEL = { volunteer: 'Volunteer', ...BASE_ROLE_LABEL };
    donor = contribution (gold), welfare = discovery (emerald),
    volunteer = delivery (amber), admin = operations (ivory). */
 const ROLE_IDENTITY = {
-  donor: { tagline: 'Contribution', accent: 'text-gold', dot: 'bg-gold', chip: 'border-gold/40 bg-[#2E2A1E] text-gold' },
-  welfare: { tagline: 'Discovery', accent: 'text-softemerald', dot: 'bg-softemerald', chip: 'border-emeralddeep/50 bg-[#223128] text-[#9DBFA9]' },
-  volunteer: { tagline: 'Delivery', accent: 'text-amberbrand', dot: 'bg-amberbrand', chip: 'border-amberbrand/40 bg-[#332B1C] text-[#D9B878]' },
+  donor: { tagline: 'Contribution', accent: 'text-gold', dot: 'bg-gold', chip: 'border-gold/40 bg-[#E8F7EF] text-gold' },
+  welfare: { tagline: 'Discovery', accent: 'text-softemerald', dot: 'bg-softemerald', chip: 'border-emeralddeep/50 bg-[#E8F7EF] text-[#0B6B47]' },
+  volunteer: { tagline: 'Delivery', accent: 'text-amberbrand', dot: 'bg-amberbrand', chip: 'border-amberbrand/40 bg-[#FBF3E2] text-[#96690F]' },
   admin: { tagline: 'Operations', accent: 'text-ivory', dot: 'bg-ivory', chip: 'border-line bg-charcoal text-cream' },
 };
 import { gsap, useGSAP } from '@/components/anim/gsap';
@@ -387,11 +387,11 @@ export default function DashboardShell({ role, user, children }) {
         <div className="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-emeralddeep/[0.12] blur-3xl" aria-hidden="true" />
 
         <div className="relative flex h-16 shrink-0 items-center justify-between border-b border-white/10 px-5">
-          <Logo href={homeHref} variant="light" />
+          <Logo href={homeHref} />
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
-            className="rounded-lg p-2 text-white/70 transition hover:bg-white/10 hover:text-white lg:hidden"
+            className="rounded-lg p-2 text-muted transition hover:bg-mint hover:text-ink lg:hidden"
             aria-label="Close navigation"
           >
             <Icon icon={faXmark} className="h-5 w-5" />
@@ -444,18 +444,18 @@ export default function DashboardShell({ role, user, children }) {
           ))}
         </nav>
 
-        <div className="relative border-t border-white/10 p-3">
-          <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.07] px-3 py-2.5">
+        <div className="relative border-t border-line p-3">
+          <div className="flex items-center gap-3 rounded-2xl border border-line bg-mint/70 px-3 py-2.5">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/35 bg-charcoal text-sm font-bold text-gold">
               {initialsText}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold text-white">{user?.name}</p>
-              <p className="truncate text-xs text-white/55">{user?.email}</p>
+              <p className="truncate text-sm font-semibold text-ink">{user?.name}</p>
+              <p className="truncate text-xs text-muted">{user?.email}</p>
             </div>
             <Link
               href={PROFILE_LINK[role] || '#'}
-              className="shrink-0 rounded-lg p-2 text-white/60 transition hover:bg-white/10 hover:text-white"
+              className="shrink-0 rounded-lg p-2 text-muted transition hover:bg-mint hover:text-ink"
               aria-label="Edit profile"
               title="Edit profile"
             >
@@ -465,7 +465,7 @@ export default function DashboardShell({ role, user, children }) {
               type="button"
               onClick={signOut}
               disabled={signingOut}
-              className="shrink-0 rounded-lg p-2 text-white/60 transition hover:bg-white/10 hover:text-white disabled:opacity-50"
+              className="shrink-0 rounded-lg p-2 text-muted transition hover:bg-mint hover:text-ink disabled:opacity-50"
               aria-label="Sign out"
               title="Sign out"
             >
@@ -528,7 +528,7 @@ export default function DashboardShell({ role, user, children }) {
             >
               <Icon icon={faBell} className="h-[18px] w-[18px]" />
               {notifCount > 0 ? (
-                <span className="num absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold text-white ring-2 ring-obsidian">
+                <span className="num absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold text-white ring-2 ring-white">
                   {notifCount > 9 ? '9+' : notifCount}
                 </span>
               ) : null}
@@ -628,7 +628,7 @@ export default function DashboardShell({ role, user, children }) {
                   <p className="truncate text-xs text-muted">{user?.email}</p>
                   <p className="mt-1.5 inline-flex rounded-full bg-mint px-2 py-0.5 text-[11px] font-bold text-softemerald">{ROLE_LABEL[role]}</p>
                   {user?.emailVerified === false ? (
-                    <p className="mt-1.5 rounded-md bg-[#332B1C] px-2 py-1 text-[11px] font-medium text-[#D9B878]">Email not verified yet</p>
+                    <p className="mt-1.5 rounded-md bg-[#FBF3E2] px-2 py-1 text-[11px] font-medium text-[#96690F]">Email not verified yet</p>
                   ) : null}
                 </div>
                 <div className="p-1.5">
@@ -665,7 +665,7 @@ export default function DashboardShell({ role, user, children }) {
                     type="button"
                     onClick={signOut}
                     disabled={signingOut}
-                    className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-medium text-danger transition hover:bg-[#3A2622] disabled:opacity-50"
+                    className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-medium text-danger transition hover:bg-[#FBEAE7] disabled:opacity-50"
                   >
                     <Icon icon={faRightFromBracket} className="h-4 w-4" />
                     {signingOut ? 'Signing out…' : 'Sign out'}

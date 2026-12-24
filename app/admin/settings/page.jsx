@@ -93,7 +93,7 @@ export default function AdminSettingsPage() {
             </div>
 
             {formError ? (
-              <div className="mt-4 flex items-start gap-2 rounded-xl border border-[#5A3A34] bg-[#3A2622] px-3.5 py-3 text-sm text-[#D89A91]" role="alert">
+              <div className="mt-4 flex items-start gap-2 rounded-xl border border-[#EFC4BE] bg-[#FBEAE7] px-3.5 py-3 text-sm text-[#B23A2E]" role="alert">
                 <Icon icon={faTriangleExclamation} className="mt-0.5 h-4 w-4 shrink-0" />
                 <p>{formError}</p>
               </div>
@@ -177,7 +177,7 @@ export default function AdminSettingsPage() {
                 {isSubmitting ? 'Saving…' : 'Save settings'}
               </Button>
               {isDirty ? (
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#D9B878]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#96690F]">
                   <span className="h-1.5 w-1.5 rounded-full bg-warn" aria-hidden="true" />
                   You have unsaved changes.
                 </span>

@@ -134,7 +134,7 @@ export default function DemoGuidePage() {
           </Button>
           <span
             className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold ${
-              demoOn ? 'border-[#C69B55]/40 bg-[#2E2A1E] text-[#D9B878]' : 'border-line bg-graphite text-muted'
+              demoOn ? 'border-[#B7791F]/40 bg-[#E8F7EF] text-[#96690F]' : 'border-line bg-graphite text-muted'
             }`}
           >
             <Icon icon={faFlask} className="h-3.5 w-3.5" />
@@ -154,7 +154,7 @@ export default function DemoGuidePage() {
           <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {DEMO_ROLE_ACCOUNTS.map((account) => (
               <article key={account.role} className="card card-hover flex flex-col p-6">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-forest via-emerald to-fresh text-white shadow-[0_10px_20px_-8px_rgba(71,122,96,0.8)]">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-forest via-emerald to-fresh text-white shadow-[0_10px_20px_-8px_rgba(18,134,90,0.8)]">
                   <Icon icon={ROLE_ICONS[account.role]} className="h-[22px] w-[22px]" />
                 </span>
                 <h3 className="mt-4 font-display text-lg font-extrabold tracking-tight text-ink">{account.title}</h3>
@@ -252,8 +252,8 @@ export default function DemoGuidePage() {
           </div>
 
           <div className="mt-10 grid gap-5 lg:grid-cols-2">
-            <div className="rounded-3xl border border-[#C69B55]/30 bg-[#2E2A1E] p-6 sm:p-7">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#332B1C] text-[#D9B878]">
+            <div className="rounded-3xl border border-[#B7791F]/30 bg-[#E8F7EF] p-6 sm:p-7">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FBF3E2] text-[#96690F]">
                 <Icon icon={faRotateLeft} className="h-5 w-5" />
               </span>
               <h3 className="mt-4 font-display text-lg font-extrabold tracking-tight text-ink">Reset before every presentation</h3>

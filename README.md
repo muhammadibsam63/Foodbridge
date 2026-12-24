@@ -225,13 +225,13 @@ FoodBridge does not certify food as safe. Donors declare the details. Receiving 
 
 ## FoodBridge 2.0 (2026-12-24)
 
-Obsidian/Ivory/Champagne-Gold redesign, disputed lifecycle with status
+White + green emerald redesign (obsidian/gold rejected by owner 2026-12-25, reverted same day), disputed lifecycle with status
 history, hashed pickup codes with lockout and legacy migration,
 food-safety declarations, notification categories/preferences, abuse
 reports and disputes with admin queues, admin health/AI-usage/platform
 config, gamification with certificates, mode-labelled AI with basic
 fallback, demand/matching/fraud/report endpoints, privacy-aware maps,
-`/transparency`, and regenerated PWA icons. See `AUDIT_REPORT.md`,
+`/transparency`, and regenerated PWA icons (green/white). See `AUDIT_REPORT.md`,
 `FEATURE_STATUS.md`, `IMPLEMENTATION_PLAN.md` and `CHANGELOG.md` for the
 honest status, including blockers: email (Resend) and Cloudinary are not
 configured, Gemini is age-verification blocked (OpenRouter is used),
