@@ -109,7 +109,7 @@ const TYPE_CARDS = [
       'For restaurants, hotels, caterers, bakeries, grocery stores, event organizers and households.',
     points: ['List surplus food in minutes', 'Approve pickup requests yourself', 'Signed in right after registering'],
     badge: 'Start in minutes',
-    iconClasses: 'bg-forest text-cream',
+    iconClasses: 'bg-forest text-white',
   },
   {
     type: 'welfare',

@@ -201,14 +201,14 @@ function PickupCard({ item, onReady, busy }) {
           <div className="relative w-full shrink-0 overflow-hidden rounded-3xl bg-gradient-to-br from-forest-900 via-forest to-emerald p-5 text-white shadow-lift lg:w-[264px]">
             <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-fresh/25 blur-2xl" aria-hidden="true" />
             <div className="relative">
-              <p className="text-center text-[11px] font-bold uppercase tracking-[0.18em] text-cream">One-time pickup code</p>
+              <p className="text-center text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-50">One-time pickup code</p>
               <p className="num mt-2 text-center font-display text-[38px] font-extrabold leading-none tracking-[0.22em] text-white">{item.code}</p>
               {qr ? (
                 <div className="mx-auto mt-4 w-fit rounded-2xl bg-graphite p-2.5 shadow-soft">
                   <img src={qr} alt="Pickup QR code" width={144} height={144} className="h-36 w-36" />
                 </div>
               ) : (
-                <div className="mx-auto mt-4 flex h-36 w-36 items-center justify-center rounded-2xl bg-white/10 text-cream">
+                <div className="mx-auto mt-4 flex h-36 w-36 items-center justify-center rounded-2xl bg-white/10 text-emerald-50">
                   <Icon icon={faQrcode} className="h-10 w-10" />
                 </div>
               )}
@@ -229,7 +229,7 @@ function PickupCard({ item, onReady, busy }) {
                 <Icon icon={faRotateRight} className="h-4 w-4" />
                 {busy ? 'Generating…' : 'Generate a new code'}
               </button>
-              <p className="mt-3 text-center text-[12px] font-medium leading-relaxed text-cream">
+              <p className="mt-3 text-center text-[12px] font-medium leading-relaxed text-emerald-50">
                 {item.expiresAt ? `Valid until ${formatShortDateTime(item.expiresAt)} (${timeUntil(item.expiresAt)})` : ''}
               </p>
               <p className="mt-2 flex items-start gap-1.5 rounded-xl bg-white/10 px-3 py-2.5 text-[11px] leading-relaxed text-white/80">

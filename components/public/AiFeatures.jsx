@@ -67,7 +67,7 @@ export default function AiFeatures() {
             </p>
             <div className="mt-7 overflow-hidden rounded-3xl bg-forest p-6 text-white shadow-lift">
               <p className="flex items-center gap-2 font-display text-[15px] font-extrabold text-white">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-cream">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-emerald-50">
                   <Icon icon={faBan} className="h-4 w-4" />
                 </span>
                 What AI never does

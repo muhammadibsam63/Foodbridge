@@ -252,7 +252,7 @@ export default async function WelfareFoodDetailPage({ params }) {
         <aside className="space-y-5 xl:sticky xl:top-24">
           <section className="card overflow-hidden">
             <div className="bg-gradient-to-br from-forest to-emerald px-6 py-5 text-white">
-              <p className="eyebrow !text-cream">
+              <p className="eyebrow !text-emerald-50">
                 <Icon icon={faShieldHalved} className="h-3.5 w-3.5" /> Verified handover
               </p>
               <h2 className="mt-1.5 font-display text-xl font-extrabold text-white">Request this donation</h2>

@@ -346,7 +346,7 @@ export default async function HomePage() {
           <Reveal stagger className="relative mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
             {RESCUE_STAGES.map((stage, index) => (
               <article key={stage.title} className="group card card-hover relative overflow-hidden p-5">
-                <span className="pointer-events-none absolute -right-1 -top-3 select-none font-display text-6xl font-extrabold leading-none text-cream" aria-hidden="true">
+                <span className="pointer-events-none absolute -right-1 -top-3 select-none font-display text-6xl font-extrabold leading-none text-mint" aria-hidden="true">
                   {index + 1}
                 </span>
                 <span className="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-mint text-softemerald transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105">
@@ -432,7 +432,7 @@ export default async function HomePage() {
                   </span>
                   <div>
                     <h3 className="font-display text-lg font-extrabold text-white">For donors</h3>
-                    <p className="text-[13px] text-cream/90">Restaurants, caterers, hotels, bakeries and households</p>
+                    <p className="text-[13px] text-emerald-50/90">Restaurants, caterers, hotels, bakeries and households</p>
                   </div>
                 </div>
               </div>
@@ -462,7 +462,7 @@ export default async function HomePage() {
                   </span>
                   <div>
                     <h3 className="font-display text-lg font-extrabold text-white">For welfare organizations</h3>
-                    <p className="text-[13px] text-cream/90">Charities, community kitchens and relief teams</p>
+                    <p className="text-[13px] text-emerald-50/90">Charities, community kitchens and relief teams</p>
                   </div>
                 </div>
               </div>
@@ -537,7 +537,7 @@ export default async function HomePage() {
       </section>
 
       {/* Social impact band */}
-      <section className="relative overflow-hidden border-y border-gold/20 bg-[#EFF6F1] py-16 text-ivory sm:py-20">
+      <section className="relative overflow-hidden border-y border-forest-900 bg-gradient-to-br from-forest-900 via-forest to-emerald-800 py-16 text-white sm:py-20">
         <div
           className="pointer-events-none absolute inset-0 opacity-30"
           style={{ backgroundImage: 'radial-gradient(rgba(244,240,231,0.15) 1px, transparent 1px)', backgroundSize: '26px 26px' }}
@@ -547,7 +547,7 @@ export default async function HomePage() {
         <div className="pointer-events-none absolute -bottom-32 left-10 h-72 w-72 rounded-full bg-fresh/25 blur-3xl" aria-hidden="true" />
         <div className="container-x relative grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <Reveal>
-            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-cream">
+            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-emerald-50/80">
               <Icon icon={faRecycle} className="h-4 w-4" />
               Social impact
             </span>
@@ -582,7 +582,7 @@ export default async function HomePage() {
                 <p className="num font-display text-3xl font-extrabold text-white sm:text-4xl">
                   <CountUp value={item.value} suffix={item.suffix} />
                 </p>
-                <p className="mt-1.5 text-sm font-medium text-cream/90">{item.label}</p>
+                <p className="mt-1.5 text-sm font-medium text-emerald-50/85">{item.label}</p>
               </div>
             ))}
             <p className="col-span-2 text-xs leading-relaxed text-emerald-50/60">
@@ -641,7 +641,7 @@ export default async function HomePage() {
               <article key={card.role} className="group card card-hover flex flex-col overflow-hidden">
                 <div className="relative h-44 overflow-hidden bg-charcoal">
                   <Image src={card.image} alt={card.alt} fill sizes="(max-width: 1024px) 92vw, 400px" className="object-cover transition duration-500 group-hover:scale-[1.04]" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/15 to-transparent" aria-hidden="true" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-forest-900/85 via-forest-900/15 to-transparent" aria-hidden="true" />
                   <p className="absolute bottom-4 left-5 text-[11px] font-bold uppercase tracking-[0.24em] text-gold">{card.role}</p>
                 </div>
                 <div className="flex flex-1 flex-col p-6">

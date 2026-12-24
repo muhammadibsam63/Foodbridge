@@ -100,7 +100,7 @@ export default function AuthShell({ children }) {
             <br />
             Reduce Waste.
             <br />
-            <span className="bg-gradient-to-r from-charcoal via-[#12865A] to-fresh bg-clip-text text-transparent">Feed Hope.</span>
+            <span className="bg-gradient-to-r from-mint via-[#A9DCC2] to-fresh bg-clip-text text-transparent">Feed Hope.</span>
           </h2>
           <p className="mt-5 max-w-lg text-[15.5px] leading-relaxed text-emerald-50/85">
             Join Karachi&apos;s food rescue network. Donors list surplus food in minutes. Verified welfare

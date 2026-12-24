@@ -5,7 +5,7 @@ import { cn } from '@/utils/cn';
 
 const VARIANTS = {
   primary: 'bg-gold text-obsidian shadow-gold hover:bg-gold-soft active:scale-[0.98]',
-  dark: 'bg-emeralddeep text-ivory shadow-soft hover:bg-forest-600 active:scale-[0.98]',
+  dark: 'bg-emeralddeep text-white shadow-soft hover:bg-forest-600 active:scale-[0.98]',
   secondary: 'border border-line bg-charcoal text-cream hover:border-gold/40 hover:text-gold active:scale-[0.98]',
   outline: 'border border-line bg-graphite text-ivory hover:border-gold/50 hover:text-gold',
   ghost: 'text-cream hover:bg-charcoal hover:text-ivory',

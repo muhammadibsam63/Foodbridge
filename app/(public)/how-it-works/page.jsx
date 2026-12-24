@@ -161,7 +161,7 @@ function Journey({ id, eyebrow, title, description, steps, cta, image, imageAlt,
 
         <Reveal stagger className={`relative grid gap-4 ${flip ? 'lg:order-1' : ''}`}>
           <div
-            className={`pointer-events-none absolute bottom-8 left-[27px] top-8 w-px ${dark ? 'bg-gradient-to-b from-charcoal/50 via-charcoal/20 to-transparent' : 'bg-gradient-to-b from-emerald/50 via-emerald/20 to-transparent'}`}
+            className={`pointer-events-none absolute bottom-8 left-[27px] top-8 w-px ${dark ? 'bg-gradient-to-b from-mint/50 via-mint/20 to-transparent' : 'bg-gradient-to-b from-emerald/50 via-emerald/20 to-transparent'}`}
             aria-hidden="true"
           />
           {steps.map((step, index) => (
@@ -282,7 +282,7 @@ export default function HowItWorksPage() {
           />
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
             <Reveal className="card card-hover relative overflow-hidden p-7 sm:p-9">
-              <span className="pointer-events-none absolute -right-3 -top-5 select-none font-display text-[110px] font-extrabold leading-none text-cream" aria-hidden="true">
+              <span className="pointer-events-none absolute -right-3 -top-5 select-none font-display text-[110px] font-extrabold leading-none text-mint" aria-hidden="true">
                 QR
               </span>
               <span className="relative flex h-14 w-14 items-center justify-center rounded-3xl bg-forest text-white shadow-lift">
@@ -305,7 +305,7 @@ export default function HowItWorksPage() {
             </Reveal>
 
             <Reveal delay={0.08} className="card card-hover relative overflow-hidden p-7 sm:p-9">
-              <span className="pointer-events-none absolute -right-3 -top-5 select-none font-display text-[110px] font-extrabold leading-none text-cream" aria-hidden="true">
+              <span className="pointer-events-none absolute -right-3 -top-5 select-none font-display text-[110px] font-extrabold leading-none text-mint" aria-hidden="true">
                 <Icon icon={faLock} className="h-24 w-24" />
               </span>
               <span className="relative flex h-14 w-14 items-center justify-center rounded-3xl bg-mint text-softemerald">

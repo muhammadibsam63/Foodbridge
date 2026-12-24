@@ -144,7 +144,7 @@ export function InstallButton({ className }) {
     return (
       <span
         className={cn(
-          'inline-flex items-center gap-2.5 rounded-2xl border border-gold/30 bg-mint/10 px-5 py-3.5 text-sm font-bold text-cream',
+          'inline-flex items-center gap-2.5 rounded-2xl border border-gold/30 bg-mint/10 px-5 py-3.5 text-sm font-bold text-emerald-50',
           className
         )}
       >
@@ -180,7 +180,7 @@ export function InstallButton({ className }) {
           className
         )}
       >
-        <Icon icon={faMobileScreenButton} className="h-5 w-5 text-cream" />
+        <Icon icon={faMobileScreenButton} className="h-5 w-5 text-emerald-50" />
         {busy ? 'Opening install…' : 'Install App'}
       </button>
       <IosInstallModal open={iosOpen} onClose={() => setIosOpen(false)} />
@@ -209,10 +209,10 @@ export function InstallOptionsModal({ open, onClose, platform }) {
             download="foodbridge.apk"
             className="flex items-center gap-3.5 rounded-2xl bg-gold px-5 py-4 text-left text-obsidian transition hover:bg-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
-            <Icon icon={faAndroid} className="h-6 w-6 shrink-0 text-cream" />
+            <Icon icon={faAndroid} className="h-6 w-6 shrink-0 text-white" />
             <span>
               <span className="block text-sm font-bold">Download Android APK</span>
-              <span className="mt-0.5 block text-xs leading-relaxed text-emerald-50/85">
+              <span className="mt-0.5 block text-xs leading-relaxed text-white/85">
                 Direct install for Android phones and tablets. Allow “install unknown apps” if asked.
               </span>
             </span>
@@ -305,7 +305,7 @@ export function ProminentInstallButton({ variant = 'navbar', className, onNaviga
       >
         <Icon
           icon={faMobileScreenButton}
-          className={cn('h-4 w-4 transition-transform duration-300 group-hover:scale-110', variant === 'hero' ? 'text-emerald' : 'text-cream')}
+          className={cn('h-4 w-4 transition-transform duration-300 group-hover:scale-110', 'text-emerald')}
         />
         {busy ? 'Opening…' : 'Install App'}
         {variant === 'hero' ? <Icon icon={faDownload} className="h-3.5 w-3.5 text-emerald" /> : null}
@@ -328,7 +328,7 @@ export function ApkDownloadButton({ className }) {
         className
       )}
     >
-      <Icon icon={faAndroid} className="h-5 w-5 text-cream" />
+      <Icon icon={faAndroid} className="h-5 w-5 text-emerald-50" />
       Download Android APK
     </a>
   );
@@ -384,9 +384,9 @@ export function InstallSection() {
   return (
     <section id="install-app" className="section scroll-mt-24 bg-canvas">
       <div className="container-x">
-        <div className="relative overflow-hidden rounded-[2rem] border border-gold/25 bg-graphite px-6 py-12 shadow-pop sm:px-10 lg:px-14 lg:py-16">
+        <div className="relative overflow-hidden rounded-[2rem] border border-forest-900 bg-gradient-to-br from-forest-900 via-forest to-emerald-800 px-6 py-12 shadow-pop sm:px-10 lg:px-14 lg:py-16">
           <div
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(18,134,90,0.28),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(18,134,90,0.22),transparent_50%),linear-gradient(135deg,#EFF6F1_0%,#FFFFFF_60%,#FAFCF9_100%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(18,134,90,0.28),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(18,134,90,0.22),transparent_50%),linear-gradient(135deg,rgba(32,166,106,0.25)_0%,transparent_60%,rgba(4,56,42,0.6)_100%)]"
             aria-hidden="true"
           />
           <div
@@ -399,7 +399,7 @@ export function InstallSection() {
           />
           <div className="relative grid items-center gap-10 lg:grid-cols-[1.25fr_0.75fr]">
             <div>
-              <p className="inline-flex items-center gap-2 rounded-full border border-gold/25 bg-white/[0.06] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-cream">
+              <p className="inline-flex items-center gap-2 rounded-full border border-gold/25 bg-white/[0.06] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-50">
                 <Icon icon={faMobileScreenButton} className="h-3.5 w-3.5" />
                 FoodBridge App
               </p>
@@ -417,7 +417,7 @@ export function InstallSection() {
                     key={chip.label}
                     className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 text-xs font-semibold text-emerald-50/90"
                   >
-                    <Icon icon={chip.icon} className="h-3.5 w-3.5 text-cream" />
+                    <Icon icon={chip.icon} className="h-3.5 w-3.5 text-emerald-50" />
                     {chip.label}
                   </li>
                 ))}
@@ -451,7 +451,7 @@ export function InstallSection() {
                     download="foodbridge.apk"
                     className="inline-flex items-center gap-2.5 rounded-2xl border border-white/20 bg-white/[0.06] px-6 py-3.5 text-sm font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:border-gold/50 hover:bg-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/40 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                   >
-                    <Icon icon={faAndroid} className="h-5 w-5 text-cream" />
+                    <Icon icon={faAndroid} className="h-5 w-5 text-emerald-50" />
                     Download Android APK
                   </a>
                 ) : null}
@@ -465,15 +465,15 @@ export function InstallSection() {
 
               <ul className="mt-8 grid gap-3 text-sm text-emerald-50/80 sm:grid-cols-3">
                 <li className="flex items-start gap-2.5">
-                  <Icon icon={faBolt} className="mt-0.5 h-4 w-4 shrink-0 text-cream" />
+                  <Icon icon={faBolt} className="mt-0.5 h-4 w-4 shrink-0 text-emerald-50" />
                   Full-screen, fast app experience
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Icon icon={faWifi} className="mt-0.5 h-4 w-4 shrink-0 text-cream" />
+                  <Icon icon={faWifi} className="mt-0.5 h-4 w-4 shrink-0 text-emerald-50" />
                   Helpful offline screen when connection drops
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Icon icon={faShieldHalved} className="mt-0.5 h-4 w-4 shrink-0 text-cream" />
+                  <Icon icon={faShieldHalved} className="mt-0.5 h-4 w-4 shrink-0 text-emerald-50" />
                   Private data is never cached on the device
                 </li>
               </ul>
@@ -494,7 +494,7 @@ export function InstallSection() {
                   <p className="mt-1.5 text-xs leading-relaxed text-emerald-50/75">
                     Good food deserves a better destination.
                   </p>
-                  <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-cream">
+                  <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-50">
                     <Icon icon={installed ? faCircleCheck : faDownload} className="h-3 w-3" />
                     {installed ? 'Installed' : 'Free to install'}
                   </span>

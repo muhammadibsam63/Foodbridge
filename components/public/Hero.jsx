@@ -171,7 +171,7 @@ export default function Hero({ stats }) {
                   className="object-cover"
                 />
               </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/10 to-transparent" aria-hidden="true" />
+              <div className="absolute inset-0 bg-gradient-to-t from-forest-900/70 via-forest-900/10 to-transparent" aria-hidden="true" />
               <div className="absolute bottom-4 left-4 right-4 flex items-center gap-3 sm:left-44 rounded-2xl border border-white/10 bg-obsidian/80 px-4 py-3 backdrop-blur">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gold/30 bg-charcoal text-gold">
                   <Icon icon={faHandHoldingHeart} className="h-[18px] w-[18px]" />

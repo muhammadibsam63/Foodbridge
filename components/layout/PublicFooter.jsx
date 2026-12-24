@@ -111,10 +111,10 @@ export default function PublicFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-obsidian text-emerald-50/80">
+    <footer className="relative overflow-hidden border-t border-forest-900 bg-forest-900 text-emerald-50/80">
       {/* Restrained forest wash, soft noise, one quiet glow */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#FFFFFF_0%,#FAFCF9_55%,#FAFCF9_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#064A35_0%,#04382A_55%,#03291E_100%)]"
         aria-hidden="true"
       />
       <div
@@ -123,7 +123,7 @@ export default function PublicFooter() {
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-charcoal/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-fresh/40 to-transparent"
         aria-hidden="true"
       />
 

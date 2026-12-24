@@ -239,13 +239,13 @@ export default function AdminAiInsightsPage() {
             <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-forest-900 via-forest to-emerald p-6 text-white sm:p-7">
               <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-fresh/25 blur-3xl" aria-hidden="true" />
               <div className="relative flex flex-wrap items-center justify-between gap-2">
-                <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-cream">
+                <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-50">
                   <Icon icon={faWandMagicSparkles} className="h-3.5 w-3.5" /> AI analysis
                 </p>
-                {generatedAt ? <p className="text-xs text-cream/80">Generated {relativeTime(generatedAt)}</p> : null}
+                {generatedAt ? <p className="text-xs text-emerald-50/80">Generated {relativeTime(generatedAt)}</p> : null}
               </div>
               <h2 className="relative mt-4 max-w-3xl font-display text-xl font-bold leading-snug sm:text-2xl">{insights.headline || 'Platform analysis'}</h2>
-              <p className="relative mt-3 text-[13px] leading-relaxed text-cream/85">
+              <p className="relative mt-3 text-[13px] leading-relaxed text-emerald-50/85">
                 Based only on the verified facts shown above. Treat suggestions as ideas for review, not instructions.
               </p>
             </section>

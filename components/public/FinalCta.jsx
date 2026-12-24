@@ -11,7 +11,7 @@ export default function FinalCta({
   return (
     <section className="bg-obsidian pb-16 pt-2 sm:pb-20">
       <div className="container-x">
-        <Reveal className="relative overflow-hidden rounded-[32px] border border-gold/25 bg-graphite px-6 py-12 text-center shadow-lift sm:px-12 sm:py-16">
+        <Reveal className="relative overflow-hidden rounded-[32px] border border-forest-900 bg-gradient-to-br from-forest-900 via-forest to-emerald-800 px-6 py-12 text-center shadow-lift sm:px-12 sm:py-16">
           <div
             className="pointer-events-none absolute inset-0 opacity-40"
             style={{ backgroundImage: 'radial-gradient(rgba(244,240,231,0.16) 1px, transparent 1px)', backgroundSize: '24px 24px' }}
@@ -20,7 +20,7 @@ export default function FinalCta({
           <div className="pointer-events-none absolute -left-20 -top-24 h-64 w-64 rounded-full bg-emerald/50 blur-3xl" aria-hidden="true" />
           <div className="pointer-events-none absolute -bottom-28 -right-10 h-72 w-72 rounded-full bg-fresh/30 blur-3xl" aria-hidden="true" />
           <div className="relative mx-auto max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-cream">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-emerald-50">
               <Icon icon={faHandHoldingHeart} className="h-3.5 w-3.5" />
               Rescue Food. Reduce Waste. Feed Hope.
             </span>
@@ -40,7 +40,7 @@ export default function FinalCta({
                 Register Organization
               </Button>
             </div>
-            <p className="mt-6 inline-flex items-center gap-2 text-[13px] font-medium text-cream/90">
+            <p className="mt-6 inline-flex items-center gap-2 text-[13px] font-medium text-emerald-50/90">
               <Icon icon={faShieldHalved} className="h-4 w-4" />
               Only admin-verified welfare organizations can request food.
             </p>

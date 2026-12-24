@@ -137,7 +137,7 @@ export function Tooltip({ label, children }) {
       {children}
       <span
         role="tooltip"
-        className="pointer-events-none absolute -top-9 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-lg border border-line bg-charcoal px-2.5 py-1 text-xs font-medium text-white opacity-0 shadow-pop transition duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
+        className="pointer-events-none absolute -top-9 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-lg border border-forest-900 bg-forest-900 px-2.5 py-1 text-xs font-medium text-white opacity-0 shadow-pop transition duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
       >
         {label}
       </span>

@@ -103,7 +103,7 @@ export default function AboutPage() {
         <div className="container-x">
           <div className="grid gap-6 lg:grid-cols-2">
             <Reveal className="card card-hover relative overflow-hidden p-7 sm:p-9">
-              <span className="pointer-events-none absolute -right-4 -top-6 select-none font-display text-[120px] font-extrabold leading-none text-cream" aria-hidden="true">
+              <span className="pointer-events-none absolute -right-4 -top-6 select-none font-display text-[120px] font-extrabold leading-none text-mint" aria-hidden="true">
                 M
               </span>
               <span className="relative flex h-14 w-14 items-center justify-center rounded-3xl bg-forest text-white shadow-lift">
@@ -137,7 +137,7 @@ export default function AboutPage() {
                 style={{ backgroundImage: 'radial-gradient(rgba(244,240,231,0.15) 1px, transparent 1px)', backgroundSize: '24px 24px' }}
                 aria-hidden="true"
               />
-              <span className="relative flex h-14 w-14 items-center justify-center rounded-3xl bg-white/10 text-cream">
+              <span className="relative flex h-14 w-14 items-center justify-center rounded-3xl bg-white/10 text-emerald-50">
                 <Icon icon={faEye} className="h-6 w-6" />
               </span>
               <h2 className="relative mt-6 font-display text-2xl font-extrabold text-white sm:text-3xl">Our vision</h2>
@@ -148,11 +148,11 @@ export default function AboutPage() {
               <div className="relative mt-7 grid gap-3 sm:grid-cols-2">
                 <div className="rounded-2xl border border-white/10 bg-white/[0.07] p-4 backdrop-blur-sm">
                   <p className="font-display text-sm font-extrabold text-white">For donors</p>
-                  <p className="mt-1 text-[13px] leading-relaxed text-cream/85">A simple, trustworthy way to give surplus food.</p>
+                  <p className="mt-1 text-[13px] leading-relaxed text-emerald-50/85">A simple, trustworthy way to give surplus food.</p>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-white/[0.07] p-4 backdrop-blur-sm">
                   <p className="font-display text-sm font-extrabold text-white">For organizations</p>
-                  <p className="mt-1 text-[13px] leading-relaxed text-cream/85">A dependable source of meals with clear records.</p>
+                  <p className="mt-1 text-[13px] leading-relaxed text-emerald-50/85">A dependable source of meals with clear records.</p>
                 </div>
               </div>
             </Reveal>
@@ -247,7 +247,7 @@ export default function AboutPage() {
           <Reveal stagger className="relative mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {WORKFLOW.map((step, index) => (
               <article key={step.title} className="group card card-hover relative overflow-hidden p-6 sm:p-7">
-                <span className="pointer-events-none absolute -right-1 -top-4 select-none font-display text-[84px] font-extrabold leading-none text-cream transition-colors group-hover:text-emerald-100" aria-hidden="true">
+                <span className="pointer-events-none absolute -right-1 -top-4 select-none font-display text-[84px] font-extrabold leading-none text-mint transition-colors group-hover:text-emerald-100" aria-hidden="true">
                   {index + 1}
                 </span>
                 <span className="num relative flex h-11 w-11 items-center justify-center rounded-2xl bg-forest font-display text-sm font-extrabold text-white shadow-lift">

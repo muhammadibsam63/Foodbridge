@@ -386,7 +386,7 @@ export default function DashboardShell({ role, user, children }) {
         <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-gold/[0.07] blur-3xl" aria-hidden="true" />
         <div className="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-emeralddeep/[0.12] blur-3xl" aria-hidden="true" />
 
-        <div className="relative flex h-16 shrink-0 items-center justify-between border-b border-white/10 px-5">
+        <div className="relative flex h-16 shrink-0 items-center justify-between border-b border-line px-5">
           <Logo href={homeHref} />
           <button
             type="button"
@@ -408,7 +408,7 @@ export default function DashboardShell({ role, user, children }) {
         <nav className="scrollbar-thin relative flex-1 overflow-y-auto px-3 py-3">
           {navGroups.map((group) => (
             <div key={group.group} className="mb-4 last:mb-1">
-              <p className="px-3.5 pb-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-white/40">{group.group}</p>
+              <p className="px-3.5 pb-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-muted">{group.group}</p>
               <div className="space-y-0.5">
                 {group.items.map((item) => {
                   const active = item === currentItem;

@@ -211,7 +211,7 @@ export default function DemoGuidePage() {
               </li>
             ))}
             <li className="flex flex-col justify-center rounded-3xl bg-gradient-to-br from-forest-900 via-forest to-emerald p-6 text-white shadow-lift">
-              <Icon icon={faClipboardCheck} className="h-7 w-7 text-cream" />
+              <Icon icon={faClipboardCheck} className="h-7 w-7 text-emerald-50" />
               <h3 className="mt-3 font-display text-lg font-extrabold tracking-tight">That is the full loop</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-emerald-50/85">
                 Surplus food becomes verified meals, and every step is recorded. Reset the data and run it again for
