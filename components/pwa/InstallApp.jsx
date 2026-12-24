@@ -259,7 +259,7 @@ export function ProminentInstallButton({ variant = 'navbar', className, onNaviga
     mobileMenu:
       'w-full justify-center gap-2.5 rounded-2xl bg-gold px-5 py-3.5 text-[15px] font-bold text-obsidian shadow-gold hover:bg-gold-soft',
     hero:
-      'h-[52px] justify-center gap-2 whitespace-nowrap rounded-2xl border border-gold/60 bg-[#E8F7EF] px-4 text-sm font-extrabold text-gold shadow-soft hover:bg-gold hover:text-obsidian hover:shadow-gold xl:px-6 xl:text-[15px]',
+      'h-[56px] justify-center gap-2 whitespace-nowrap rounded-full border border-gold/60 bg-[#E8F7EF] px-6 text-sm font-extrabold text-gold shadow-soft transition duration-300 hover:-translate-y-0.5 hover:bg-gold hover:text-obsidian hover:shadow-gold',
   };
 
   if (installed) {
@@ -268,7 +268,7 @@ export function ProminentInstallButton({ variant = 'navbar', className, onNaviga
         className={cn(
           'inline-flex shrink-0 items-center',
           variant === 'hero'
-            ? 'h-[52px] justify-center gap-2 whitespace-nowrap rounded-2xl border border-emeralddeep/60 bg-[#E8F7EF] px-4 text-sm font-extrabold text-[#0B6B47] shadow-soft xl:px-6 xl:text-[15px]'
+            ? 'h-[56px] justify-center gap-2 whitespace-nowrap rounded-full border border-emeralddeep/60 bg-[#E8F7EF] px-6 text-sm font-extrabold text-[#0B6B47] shadow-soft'
             : styles[variant],
           className
         )}

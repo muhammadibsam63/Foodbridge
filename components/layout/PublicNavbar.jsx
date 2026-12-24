@@ -98,7 +98,7 @@ export default function PublicNavbar() {
       >
         <Logo markClassName="h-10 w-10" />
 
-        <nav className="hidden items-center gap-0.5 xl:gap-1 lg:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-0 xl:gap-1 lg:flex" aria-label="Main navigation">
           {LINKS.map((link) => (
             <Link
               key={link.href}
@@ -121,7 +121,7 @@ export default function PublicNavbar() {
             </span>
           ) : user ? (
             <>
-              <span className="hidden items-center gap-2 rounded-full border border-line bg-charcoal py-1 pl-1 pr-3 text-xs font-semibold text-cream xl:inline-flex">
+              <span className="hidden items-center gap-2 rounded-full border border-line bg-charcoal py-1 pl-1 pr-3 text-xs font-semibold text-cream 2xl:inline-flex">
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gold text-[11px] font-bold text-obsidian">
                   {(user.name || ROLE_LABEL[user.role] || 'F').trim().charAt(0).toUpperCase()}
                 </span>

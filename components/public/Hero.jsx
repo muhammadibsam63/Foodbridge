@@ -18,21 +18,11 @@ import Button from '@/components/ui/Button';
 import Magnetic from '@/components/anim/Magnetic';
 import { gsap, useGSAP } from '@/components/anim/gsap';
 import { formatNumber } from '@/utils/format';
-import { cn } from '@/utils/cn';
 import { ProminentInstallButton } from '@/components/pwa/InstallApp';
 
-const WORDS = [
-  { t: 'Good' },
-  { t: 'Food' },
-  { t: 'Deserves' },
-  { t: 'A' },
-  { t: 'Better', accent: true },
-  { t: 'Destination.', accent: true },
-];
-
 const TRUST_POINTS = [
-  { icon: faShieldHalved, text: 'Verified welfare organizations only' },
-  { icon: faQrcode, text: 'One-time pickup codes and QR' },
+  { icon: faShieldHalved, text: 'Verified organizations only' },
+  { icon: faQrcode, text: 'One-time pickup codes' },
   { icon: faLocationDot, text: 'Exact addresses stay private' },
 ];
 
@@ -47,37 +37,29 @@ export default function Hero({ stats }) {
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-        tl.from('.fb-hero-word', { yPercent: 115, opacity: 0, duration: 0.9, stagger: 0.07 })
-          .from('.fb-hero-fade', { y: 22, opacity: 0, duration: 0.65, stagger: 0.09 }, '-=0.55')
+        tl.from('.fb-hero-line', { yPercent: 110, opacity: 0, duration: 0.95, stagger: 0.12 })
+          .from('.fb-hero-fade', { y: 24, opacity: 0, duration: 0.7, stagger: 0.1 }, '-=0.6')
           .from(
             '.fb-hero-visual',
-            { opacity: 0, y: 36, scale: 0.97, duration: 1, ease: 'power2.out', clearProps: 'opacity,transform' },
-            '-=0.8'
+            { opacity: 0, y: 40, scale: 0.98, duration: 1.05, ease: 'power2.out', clearProps: 'opacity,transform' },
+            '-=0.85'
           )
-          .from('.fb-hero-float', { y: 24, opacity: 0, duration: 0.55, stagger: 0.12, clearProps: 'opacity,transform' }, '-=0.5')
+          .from('.fb-hero-float', { y: 26, opacity: 0, duration: 0.6, clearProps: 'opacity,transform' }, '-=0.45')
           .add(() => {
-            // Gentle idle bob once the entrance has settled.
-            gsap.to('.fb-hero-float', {
-              y: -8,
-              duration: 2.8,
-              ease: 'sine.inOut',
-              yoyo: true,
-              repeat: -1,
-              stagger: 0.45,
-            });
+            gsap.to('.fb-hero-float', { y: -7, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1 });
           });
         gsap.to('.fb-hero-blob', {
-          y: 26,
-          x: -14,
-          duration: 9,
+          y: 24,
+          x: -12,
+          duration: 10,
           ease: 'sine.inOut',
           yoyo: true,
           repeat: -1,
-          stagger: 1.6,
+          stagger: 1.8,
         });
         mm.add('(min-width: 1024px)', () => {
           gsap.to('.fb-hero-photo', {
-            yPercent: 6,
+            yPercent: 5,
             ease: 'none',
             scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
           });
@@ -89,26 +71,26 @@ export default function Hero({ stats }) {
   );
 
   return (
-    <section ref={root} className="relative overflow-hidden bg-gradient-to-b from-mint/70 via-obsidian to-obsidian">
-      {/* Dot grid, fading out toward the fold */}
+    <section ref={root} className="relative overflow-hidden bg-gradient-to-b from-mint/80 via-obsidian to-obsidian">
+      {/* Soft dot grid, fading toward the fold */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-70"
+        className="pointer-events-none absolute inset-0 opacity-60"
         style={{
-          backgroundImage: 'radial-gradient(rgba(18,134,90,0.14) 1px, transparent 1.5px)',
+          backgroundImage: 'radial-gradient(rgba(18,134,90,0.13) 1px, transparent 1.5px)',
           backgroundSize: '26px 26px',
-          maskImage: 'linear-gradient(180deg, black, transparent 78%)',
-          WebkitMaskImage: 'linear-gradient(180deg, black, transparent 78%)',
+          maskImage: 'linear-gradient(180deg, black, transparent 72%)',
+          WebkitMaskImage: 'linear-gradient(180deg, black, transparent 72%)',
         }}
         aria-hidden="true"
       />
-      <div className="fb-hero-blob pointer-events-none absolute -right-40 -top-44 h-[520px] w-[520px] rounded-full bg-fresh/[0.16] blur-3xl" aria-hidden="true" />
-      <div className="fb-hero-blob pointer-events-none absolute -left-44 bottom-10 h-96 w-96 rounded-full bg-emeralddeep/[0.14] blur-3xl" aria-hidden="true" />
-      <div className="pointer-events-none absolute left-1/3 top-24 h-56 w-56 rounded-full bg-mint blur-3xl" aria-hidden="true" />
+      <div className="fb-hero-blob pointer-events-none absolute -right-44 -top-48 h-[560px] w-[560px] rounded-full bg-fresh/[0.15] blur-3xl" aria-hidden="true" />
+      <div className="fb-hero-blob pointer-events-none absolute -left-48 bottom-0 h-[420px] w-[420px] rounded-full bg-emeralddeep/[0.13] blur-3xl" aria-hidden="true" />
 
-      <div className="container-x relative grid items-center gap-14 pb-20 pt-12 sm:pt-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12 lg:pb-24 lg:pt-20">
-        <div className="min-w-0 max-w-[680px]">
+      <div className="container-x relative grid items-center gap-16 pb-24 pt-14 sm:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-28 lg:pt-24">
+        {/* Copy */}
+        <div className="min-w-0 max-w-[640px]">
           <div className="fb-hero-fade flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-graphite/85 px-3.5 py-1.5 text-xs font-semibold text-cream shadow-soft backdrop-blur">
+            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-graphite/90 px-3.5 py-1.5 text-xs font-semibold text-cream shadow-soft">
               <span className="relative flex h-2 w-2" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-softemerald opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-softemerald" />
@@ -121,34 +103,48 @@ export default function Hero({ stats }) {
             </span>
           </div>
 
-          <h1 className="mt-7 font-display text-[clamp(2.8rem,8.5vw,5.6rem)] font-extrabold leading-[0.99] tracking-[-0.03em] text-ivory">
-            {WORDS.map((word, index) => (
-              <span key={index} className="-mb-2 inline-block overflow-hidden pb-2 align-bottom">
-                <span
-                  className={cn(
-                    'fb-hero-word inline-block',
-                    word.accent && 'bg-gradient-to-r from-gold-deep via-gold to-fresh bg-clip-text text-transparent'
-                  )}
-                >
-                  {word.t}
-                  {index < WORDS.length - 1 ? ' ' : ''}
-                </span>
+          <h1 className="mt-8 font-display text-[clamp(2.9rem,6.4vw,5rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-ivory">
+            <span className="block overflow-hidden pb-1">
+              <span className="fb-hero-line block">Good Food</span>
+            </span>
+            <span className="block overflow-hidden pb-1">
+              <span className="fb-hero-line block">Deserves A</span>
+            </span>
+            <span className="block overflow-hidden pb-1">
+              <span className="fb-hero-line block bg-gradient-to-r from-gold-deep via-gold to-fresh bg-clip-text text-transparent">
+                Better
               </span>
-            ))}
+            </span>
+            <span className="block overflow-hidden pb-3">
+              <span className="fb-hero-line relative inline-block">
+                <span className="bg-gradient-to-r from-gold-deep via-gold to-fresh bg-clip-text text-transparent">
+                  Destination.
+                </span>
+                <svg
+                  className="absolute -bottom-1 left-0 w-full text-fresh/70"
+                  viewBox="0 0 320 12"
+                  fill="none"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path d="M3 9C80 3 200 2 317 7" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+                </svg>
+              </span>
+            </span>
           </h1>
 
-          <p className="fb-hero-fade mt-6 max-w-lg text-[17px] leading-relaxed text-muted sm:text-[19px] sm:leading-relaxed">
-            Connecting surplus food with communities that need it most. Together, we reduce food waste and create
-            meaningful impact across Karachi.
+          <p className="fb-hero-fade mt-6 max-w-[520px] text-[17px] leading-relaxed text-muted sm:text-lg sm:leading-relaxed">
+            We connect surplus food from donors with verified welfare organizations across Karachi — safely, quickly,
+            and with a complete record of every pickup.
           </p>
 
-          <div className="fb-hero-fade mt-9">
-            <div className="grid grid-cols-2 gap-2.5 min-[600px]:flex min-[600px]:flex-nowrap min-[600px]:items-center min-[600px]:gap-3">
-              <Magnetic className="col-span-2 min-[600px]:col-auto">
+          <div className="fb-hero-fade mt-10">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Magnetic>
                 <Button
                   href="/register/donor"
                   size="lg"
-                  className="fb-shine relative h-[54px] w-full overflow-hidden whitespace-nowrap rounded-full px-4 text-sm font-bold transition duration-300 hover:-translate-y-0.5 min-[600px]:w-auto xl:px-7 xl:text-[15px]"
+                  className="fb-shine relative h-[56px] overflow-hidden whitespace-nowrap rounded-full px-6 text-sm font-bold shadow-lift transition duration-300 hover:-translate-y-0.5"
                 >
                   <Icon icon={faHandHoldingHeart} className="h-4 w-4 shrink-0" />
                   Donate Food
@@ -159,14 +155,14 @@ export default function Hero({ stats }) {
                 href="/available-food"
                 size="lg"
                 variant="outline"
-                className="h-[54px] w-full whitespace-nowrap rounded-full bg-graphite/85 px-4 text-sm font-bold shadow-soft backdrop-blur transition duration-300 hover:-translate-y-0.5 min-[600px]:w-auto xl:px-7 xl:text-[15px]"
+                className="h-[56px] whitespace-nowrap rounded-full bg-graphite/90 px-6 text-sm font-bold shadow-soft transition duration-300 hover:-translate-y-0.5"
               >
                 <Icon icon={faBowlFood} className="h-4 w-4 shrink-0 text-gold" />
                 Explore Donations
               </Button>
-              <ProminentInstallButton variant="hero" className="w-full min-[600px]:w-auto" />
+              <ProminentInstallButton variant="hero" />
             </div>
-            <p className="mt-3.5 flex flex-wrap items-center gap-2 text-[12.5px] font-medium text-muted">
+            <p className="mt-4 flex flex-wrap items-center gap-2 text-[12.5px] font-medium text-muted">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-mint px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-gold-deep">
                 <Icon icon={faMobileScreenButton} className="h-3 w-3" />
                 Free app
@@ -175,117 +171,85 @@ export default function Hero({ stats }) {
             </p>
           </div>
 
-          <ul className="fb-hero-fade mt-10 grid gap-2.5 sm:grid-cols-3 sm:gap-3">
+          <ul className="fb-hero-fade mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line/80 pt-6">
             {TRUST_POINTS.map((item) => (
-              <li
-                key={item.text}
-                className="flex items-start gap-2.5 rounded-2xl border border-line bg-graphite/80 p-3.5 text-[13px] font-semibold leading-snug text-cream shadow-soft backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-gold/35"
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-forest to-fresh text-white shadow-soft">
-                  <Icon icon={item.icon} className="h-4 w-4" />
+              <li key={item.text} className="flex items-center gap-2.5 text-[13px] font-semibold text-cream">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-mint text-gold-deep">
+                  <Icon icon={item.icon} className="h-3.5 w-3.5" />
                 </span>
-                <span className="pt-1">{item.text}</span>
+                {item.text}
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="fb-hero-visual relative mx-auto mb-16 w-full max-w-[540px] lg:mb-10 lg:justify-self-end">
-          {/* Offset arch frames behind the photo */}
+        {/* Visual */}
+        <div className="fb-hero-visual relative mx-auto w-full max-w-[520px] lg:justify-self-end">
+          {/* Decorative dashed ring + soft halo */}
           <div
-            className="pointer-events-none absolute inset-0 translate-x-4 translate-y-4 rounded-b-[40px] rounded-t-[999px] border-2 border-gold/25 sm:translate-x-6 sm:translate-y-6"
+            className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full border-2 border-dashed border-gold/30 sm:h-56 sm:w-56"
             aria-hidden="true"
           />
-          <div
-            className="pointer-events-none absolute inset-0 -translate-x-3 translate-y-3 rounded-b-[40px] rounded-t-[999px] bg-mint sm:-translate-x-5"
-            aria-hidden="true"
-          />
-          <div className="relative overflow-hidden rounded-b-[40px] rounded-t-[999px] border border-line bg-graphite p-2.5 shadow-lift">
-            <div className="relative aspect-[4/4.05] overflow-hidden rounded-b-[32px] rounded-t-[999px] bg-charcoal sm:aspect-[4/3.9]">
-              <div className="fb-hero-photo absolute inset-0 scale-[1.08]">
-                <Image
-                  src="/images/hero.jpg"
-                  alt="Volunteers packing boxes of surplus food for distribution"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 92vw, 520px"
-                  className="object-cover"
-                />
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-forest-900/75 via-forest-900/10 to-transparent" aria-hidden="true" />
-              <div className="absolute bottom-4 left-4 right-4 flex items-center gap-3 rounded-2xl border border-white/20 bg-forest-900/55 px-4 py-3 backdrop-blur-md sm:left-36">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white">
-                  <Icon icon={faHandHoldingHeart} className="h-[18px] w-[18px]" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-[13px] font-bold text-white">Real donations. Real pickups.</p>
-                  <p className="text-[11px] leading-snug text-emerald-50/80">
-                    Every number on this site comes from live FoodBridge records.
-                  </p>
+          <div className="pointer-events-none absolute inset-6 rounded-full bg-fresh/20 blur-3xl" aria-hidden="true" />
+
+          {/* Gradient-ring arch frame */}
+          <div className="relative rounded-b-[44px] rounded-t-[999px] bg-gradient-to-b from-fresh via-gold/60 to-forest p-[3px] shadow-lift">
+            <div className="overflow-hidden rounded-b-[41px] rounded-t-[999px] bg-graphite p-2">
+              <div className="relative aspect-[4/4.15] overflow-hidden rounded-b-[34px] rounded-t-[999px] bg-charcoal sm:aspect-[4/3.95]">
+                <div className="fb-hero-photo absolute inset-0 scale-[1.07]">
+                  <Image
+                    src="/images/hero.jpg"
+                    alt="Volunteers packing boxes of surplus food for distribution"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 92vw, 520px"
+                    className="object-cover"
+                  />
                 </div>
-                <Link
-                  href="/impact"
-                  className="ml-auto hidden shrink-0 items-center gap-1 rounded-lg text-xs font-bold text-mint transition hover:text-white sm:inline-flex"
-                >
-                  Impact
-                  <Icon icon={faArrowRight} className="h-3 w-3" />
-                </Link>
+                <div className="absolute inset-0 bg-gradient-to-t from-forest-900/45 via-transparent to-transparent" aria-hidden="true" />
+
+                {/* Small verified badge, fully inside the photo */}
+                <span className="absolute right-6 top-20 sm:right-10 sm:top-24 inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-forest-900/60 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-white backdrop-blur-md sm:top-20">
+                  <Icon icon={faShieldHalved} className="h-3 w-3 text-mint" />
+                  Verified network
+                </span>
               </div>
             </div>
           </div>
 
-          <div className="absolute -bottom-12 left-1 z-10 hidden w-36 rotate-[-4deg] overflow-hidden rounded-3xl border-4 border-graphite shadow-pop sm:block lg:-left-6 lg:w-40">
-            <div className="relative aspect-[4/3] bg-charcoal">
-              <Image src="/images/cooked.jpg" alt="Freshly cooked food ready to be shared" fill sizes="160px" className="object-cover" />
-            </div>
-          </div>
-
-          <div className="fb-hero-float absolute left-3 top-10 w-[min(242px,calc(100%-1.5rem))] rounded-2xl border border-white/60 bg-graphite/90 p-3.5 shadow-pop backdrop-blur-xl sm:-left-4 sm:top-14 lg:-left-8">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-forest to-fresh text-white shadow-soft">
-                <Icon icon={faShieldHalved} className="h-4 w-4" />
-              </span>
-              <div className="min-w-0">
-                <p className="text-[13px] font-bold leading-snug text-ivory">
-                  {verifiedOrgs > 0 ? `${formatNumber(verifiedOrgs)} verified organizations` : 'Verified organizations'}
-                </p>
-                <p className="text-[11px] leading-snug text-muted">Approved by admin review before requesting</p>
-              </div>
-            </div>
-            <div className="mt-3 flex items-center justify-between rounded-lg bg-mint/80 px-2.5 py-1.5 text-[11px] font-semibold text-cream">
-              <span className="inline-flex items-center gap-1.5">
-                <Icon icon={faLocationDot} className="h-3 w-3 text-gold" />
-                Approximate area shown publicly
-              </span>
-              <span className="h-2 w-2 shrink-0 rounded-full bg-softemerald" aria-hidden="true" />
-            </div>
-          </div>
-
-          <div className="fb-hero-float absolute right-3 top-24 hidden items-center gap-1.5 rounded-full border border-white/25 bg-forest-900/55 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-white backdrop-blur-md sm:inline-flex lg:right-5">
-            <Icon icon={faLocationDot} className="h-3 w-3 text-mint" />
-            Karachi
-          </div>
-
-          <div className="fb-hero-float absolute -bottom-7 right-3 flex max-w-[calc(100%-1.5rem)] items-center gap-3 rounded-2xl border border-white/60 bg-graphite/95 px-4 py-3 shadow-pop backdrop-blur-xl sm:right-6">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-gold to-fresh text-white shadow-gold">
-              <Icon icon={faQrcode} className="h-5 w-5" />
+          {/* ONE clean floating glass stat card (real data) */}
+          <div className="fb-hero-float absolute -bottom-8 left-4 right-4 flex items-center gap-4 rounded-3xl border border-white/70 bg-graphite/95 px-5 py-4 shadow-pop backdrop-blur-xl sm:left-8 sm:right-auto sm:min-w-[320px]">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-forest to-fresh text-white shadow-lift">
+              <Icon icon={faHandHoldingHeart} className="h-5 w-5" />
             </span>
-            {completed > 0 ? (
-              <div className="min-w-0">
-                <p className="num font-display text-xl font-extrabold leading-none text-ivory">
-                  {formatNumber(completed)}
-                  <span className="ml-1.5 align-middle text-[11px] font-semibold text-muted">donations completed</span>
-                </p>
-                <p className="mt-1 text-[11px] font-medium text-muted">
-                  {meals > 0 ? `${formatNumber(meals)}+ meals rescued so far` : 'Each confirmed with a one-time pickup code'}
-                </p>
-              </div>
-            ) : (
-              <div className="min-w-0">
-                <p className="font-display text-[15px] font-extrabold leading-tight text-ivory">Pickup verified by code</p>
-                <p className="mt-0.5 text-[11px] font-medium text-muted">One-time code or QR at every handover</p>
-              </div>
-            )}
+            <div className="min-w-0 flex-1">
+              {completed > 0 ? (
+                <>
+                  <p className="num font-display text-[22px] font-extrabold leading-none text-ivory">
+                    {formatNumber(completed)} donations completed
+                  </p>
+                  <p className="mt-1.5 text-[12.5px] font-medium leading-snug text-muted">
+                    {meals > 0
+                      ? `${formatNumber(meals)}+ meals rescued across Karachi`
+                      : 'Every handover confirmed with a one-time code'}
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="font-display text-[17px] font-extrabold leading-tight text-ivory">Real donations. Real pickups.</p>
+                  <p className="mt-1 text-[12.5px] font-medium leading-snug text-muted">
+                    Every number here comes from live FoodBridge records.
+                  </p>
+                </>
+              )}
+            </div>
+            <Link
+              href="/impact"
+              aria-label="See the full impact report"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-mint text-gold-deep transition hover:bg-gold hover:text-white"
+            >
+              <Icon icon={faArrowRight} className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </div>
