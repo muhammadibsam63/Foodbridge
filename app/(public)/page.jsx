@@ -26,7 +26,6 @@ import Icon from '@/components/ui/Icon';
 import { connectDB } from '@/lib/mongodb';
 import Donation from '@/models/Donation';
 import DonorProfile from '@/models/DonorProfile';
-import { expireStaleDonations } from '@/lib/lifecycle';
 import { getPublicStats } from '@/services/analyticsService';
 import { publicDonation } from '@/lib/shapes';
 import { AREA_NAMES, CATEGORIES } from '@/lib/constants';
@@ -98,8 +97,11 @@ const COMMUNITY_ROLES = [
 ];
 
 export default async function HomePage() {
+  // No expiry sweep here: it ran twice per homepage visit (page + stats)
+  // and made the homepage take ~8s. Featured donations already filter
+  // pickupWindowEnd > now, stats are cached 60s, and the throttled sweep
+  // still runs on browse/request/pickup paths to close expired records.
   await connectDB();
-  await expireStaleDonations();
 
   const [stats, featuredDocs] = await Promise.all([
     getPublicStats(),

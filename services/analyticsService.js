@@ -41,9 +41,33 @@ function monthLabel(key) {
   return new Intl.DateTimeFormat('en', { month: 'short', year: '2-digit', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, 1)));
 }
 
+// Public stats are read on every homepage/impact visit but change only when
+// a donation completes, so cache them in-process for 60s (numbers stay
+// near-live; concurrent visitors share one computation). This also drops
+// the expiry sweep that used to run here — the homepage ran it twice per
+// visit (page + stats), which was the main cause of the ~8s homepage.
+// Expiry correctness is query-level (pickupWindowEnd filters) plus the
+// throttled sweep on browse/request/pickup paths.
+const PUBLIC_STATS_TTL_MS = 60 * 1000;
+const publicStatsCache = (globalThis.__foodbridgePublicStats ||= { value: null, expiresAt: 0, inFlight: null });
+
 export async function getPublicStats() {
+  if (publicStatsCache.value && Date.now() < publicStatsCache.expiresAt) return publicStatsCache.value;
+  if (publicStatsCache.inFlight) return publicStatsCache.inFlight;
+  publicStatsCache.inFlight = computePublicStats()
+    .then((stats) => {
+      publicStatsCache.value = stats;
+      publicStatsCache.expiresAt = Date.now() + PUBLIC_STATS_TTL_MS;
+      return stats;
+    })
+    .finally(() => {
+      publicStatsCache.inFlight = null;
+    });
+  return publicStatsCache.inFlight;
+}
+
+async function computePublicStats() {
   await connectDB();
-  await expireStaleDonations();
 
   const since90 = new Date(Date.now() - 90 * 86400000);
   const [completedDonations, totalListed, activeDonorIds, approvedOrganizations, participatingOrgIds, byUnit, verifiedPickups] =

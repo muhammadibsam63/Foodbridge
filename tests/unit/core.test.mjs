@@ -39,3 +39,12 @@ test('csv neutralizes formula injection and quotes commas', () => {
   assert.ok(csv.includes("'=SUM"), csv);
   assert.ok(csv.includes('"a,b"'), csv);
 });
+
+import { buildLiveDonationQuery } from '../../lib/search.js';
+
+test('live donation query excludes expired pickup windows (sweep-independent)', () => {
+  const now = new Date('2026-12-24T12:00:00Z');
+  const { query } = buildLiveDonationQuery({ now });
+  assert.deepEqual(query.status, { $in: ['available', 'requested'] });
+  assert.equal(query.pickupWindowEnd.$gt.getTime(), now.getTime());
+});
